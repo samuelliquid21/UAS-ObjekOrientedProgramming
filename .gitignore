@@ -1,0 +1,32 @@
+# ==== Secrets (JANGAN pernah di-commit) ====
+.env
+.env.*
+!.env.example
+
+# ==== Java / Maven ====
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# ==== JavaFX native/log ====
+hs_err_pid*.log
+replay_pid*.log
+
+# ==== IDE ====
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+out/
+bin/
+
+# ==== OS ====
+.DS_Store
+Thumbs.db
+
+# ==== Log & dump lokal ====
+*.log
+*.sql.bak
