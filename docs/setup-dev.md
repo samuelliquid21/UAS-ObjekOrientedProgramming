@@ -16,6 +16,7 @@ Panduan menyiapkan environment dari nol sampai aplikasi bisa di-build & dijalank
 | JavaFX SDK | 21+ | Untuk menjalankan `javafx:run` |
 | PostgreSQL | 14+ | Database |
 | Git | terbaru | Kolaborasi |
+| Browser HP | modern | Untuk klien mobile |
 
 Cek versi:
 ```bash
@@ -82,6 +83,9 @@ psql -U mallfood -d mallfood_db -f database/seed.sql
 Verifikasi:
 ```bash
 psql -U mallfood -d mallfood_db -c "\dt"
+# harus ada 11 tabel: restoran, menu_item, tambahan, pengguna, kiosk,
+#                     grup_pesanan, pesanan, item_pesanan, pembayaran,
+#                     notifikasi, pencairan
 ```
 
 > **Tanpa `database/*.sql`?** Buat tabel manual dari `docs/database.md` (bagian 3).
@@ -101,8 +105,20 @@ DB_NAME=mallfood_db
 DB_USER=mallfood
 DB_PASSWORD=ganti_password_lokal
 DB_SSLMODE=prefer
+
+# HTTP server untuk web HP + Layar Antrean TV
+APP_HOST=0.0.0.0
+APP_PORT=8080
+
+# Pajak & komisi (dalam persen)
+PAJAK_PERSEN=10
+KOMISI_PERSEN=10
 ```
+
 > `.env` **tidak** di-commit. Jangan taruh password asli di repo.
+> `APP_HOST=0.0.0.0` wajib agar HP di jaringan yang sama bisa mengakses.
+
+**Catatan O-04:** konfigurasi dibaca dari **environment variable** (bukan library dotenv). `AppConfig` membaca `System.getenv(...)` lalu, bila kosong, membaca `.env` sederhana buatan sendiri (parsing `key=value`, tanpa dependency).
 
 ---
 
@@ -113,6 +129,8 @@ Minimal memuat:
 - dependency: **`org.openjfx:javafx-controls`**, **`javafx-fxml`**
 - dependency: **`org.postgresql:postgresql`**
 - plugin: **`org.openjfx:javafx-maven-plugin`** dengan `mainClass` = `com.mallfood.app.Main`
+
+**Tidak perlu** dependency HTTP/JSON — `com.sun.net.httpserver.HttpServer` sudah ada di JDK, dan JSON ditulis manual di `api/Json.java`.
 
 Contoh kerangka (bukan final — sesuaikan versi):
 ```xml
@@ -126,7 +144,8 @@ Contoh kerangka (bukan final — sesuaikan versi):
   <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><version>42.7.3</version></dependency>
 </dependencies>
 ```
-> Jika butuh baca `.env`, gunakan library ringan (mis. dotenv) **hanya bila disepakati** — catat di `open-decisions.md`.
+
+> **Opsional (harus disepakati):** `junit-jupiter` dengan scope `test` untuk unit test. Catat di `docs/open-decisions.md` sebelum dipakai.
 
 ---
 
@@ -141,6 +160,20 @@ Struktur yang diharapkan:
 ```
 src/main/java/com/mallfood/app/Main.java
 src/main/resources/com/mallfood/view/*.fxml
+src/main/resources/com/mallfood/mobile/*.html
+```
+
+Setelah start, cek:
+```bash
+curl http://localhost:8080/api/resto
+curl http://localhost:8080/api/antrean
+```
+Harus mengembalikan JSON daftar resto dan data antrean TV.
+
+Buka di browser:
+```
+Web HP   : http://localhost:8080
+Layar TV : http://localhost:8080/antrean
 ```
 
 ---
@@ -156,6 +189,9 @@ src/main/resources/com/mallfood/view/*.fxml
 | `database does not exist` | Jalankan `CREATE DATABASE mallfood_db;` |
 | FXML tidak ketemu | Cek path resource `com/mallfood/view/...` |
 | Port 5432 dipakai | Ganti `DB_PORT` atau hentikan service lain |
+| Port 8080 dipakai | Ganti `APP_PORT` di `.env` |
+| HP tidak bisa akses | `APP_HOST` harus `0.0.0.0`; cek firewall |
+| `Address already in use` saat start | Ada instance aplikasi lain → tutup dulu |
 
 ---
 
@@ -164,7 +200,11 @@ src/main/resources/com/mallfood/view/*.fxml
 - [ ] `java -version` = 17+
 - [ ] `mvn -version` OK
 - [ ] PostgreSQL jalan & `mallfood_db` ada
-- [ ] Tabel + seed terisi
+- [ ] 11 tabel + seed terisi
 - [ ] `.env` terisi (tidak di-commit)
 - [ ] `mvn javafx:run` menampilkan jendela
+- [ ] `curl http://localhost:8080/api/resto` mengembalikan JSON
+- [ ] `curl http://localhost:8080/api/antrean` mengembalikan JSON
+- [ ] HP bisa membuka `http://<IP>:8080`
+- [ ] TV bisa membuka `http://<IP>:8080/antrean`
 - [ ] Bisa `git pull` tanpa konflik

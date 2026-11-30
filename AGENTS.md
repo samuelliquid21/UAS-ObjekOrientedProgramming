@@ -8,34 +8,62 @@ Dokumen ini mengikat **semua** yang menyentuh kode proyek **MallFood**, termasuk
 
 ## 1. Konteks Proyek (jangan salah paham)
 
-- Aplikasi **desktop JavaFX** (FXML + CSS + Controller).
-- Domain: **1 Mall, multi-resto, self-pickup di Gate 1**.
-- **Tidak ada kurir. Tidak ada delivery. Tidak ada login/peran.**
-- 1 pesanan = **1 restoran**.
-- Status pesanan: `DIPROSES` → `SIAP_GATE_1` → `SELESAI`.
-- Database **PostgreSQL**, realtime via `LISTEN/NOTIFY`.
-- Ada **3 layar utama** + 1 layar **Monitor** (bonus demo realtime).
+MallFood adalah **sistem self-order food court** untuk **1 mall, banyak restoran**.
 
-Jika permintaan bertentangan dengan ini (mis. menambah kurir), **berhenti dan tanyakan**.
+**Lima tampilan, satu inti logika:**
+
+| Tampilan | Teknologi | Login |
+|---|---|---|
+| **Kiosk** (10 layar, 5 langkah) | JavaFX | tidak |
+| **Panel Resto** (5 layar) | JavaFX | ya |
+| **Panel Admin** (4 layar) | JavaFX | ya |
+| **Web HP** (tracking pesanan) | HTML/CSS/JS via `api/` | tidak |
+| **Layar Antrean TV** | HTML/CSS/JS via `api/` | tidak |
+
+**Alur inti:** pelanggan memesan di kiosk/HP → **satu keranjang boleh berisi menu dari beberapa resto** → **bayar sekali** → dapat **satu nomor antrean** → **belanja dulu** → resto menandai siap → **muncul di layar TV + notifikasi** → ambil di **counter resto** masing-masing.
+
+**Aturan domain yang tidak boleh dilanggar:**
+
+- **1 grup pesanan = 1 keranjang = 1 nomor antrean = 1 pembayaran.**
+- **1 `Pesanan` di dalam grup = 1 restoran.**
+- Pengambilan di **counter restoran** (`restoran.counter`), bukan satu titik seragam.
+- **Tidak ada kurir/delivery.**
+- Pelanggan **tidak** punya akun. Hanya resto & admin yang login.
+- **Pajak 10%** dihitung di tingkat grup (`GrupPesanan.hitungPajak()`).
+- Status per resto: `MENUNGGU_BAYAR` → `BARU` → `DIPROSES` → `SIAP` → `DIAMBIL` (+ `DIBATALKAN`).
+- Metode bayar: `QRIS`, `KARTU`, `KASIR`.
+
+Jika permintaan bertentangan dengan ini (mis. menambah kurir, menghapus nomor antrean, memindahkan pajak ke tiap resto), **berhenti dan tanyakan**.
 
 ---
 
 ## 2. Arsitektur Berlapis (WAJIB)
 
 ```
-view (JavaFX) → service (bisnis) → repository (SQL) → PostgreSQL
-                        ↑
-                      model (OOP murni)
+view/ (JavaFX)  ─┐
+                 ├─► service (bisnis) ─► repository (SQL) ─► PostgreSQL
+api/ (HTTP)     ─┘            ↑
+                            model (OOP murni)
 ```
 
 **Aturan keras:**
 
-1. **Tidak ada logika bisnis di `view/`.** Controller hanya: baca input, panggil `service`, tampilkan hasil/error. Tidak menghitung total, tidak memutuskan status.
-2. **Tidak ada SQL di `view/` maupun `service/`.** Semua akses database lewat `repository/`.
-3. **Model (`model/`) tidak tahu database/JavaFX.** Hanya state + behavior.
-4. **Service bergantung pada abstraksi** (`MetodePembayaran` interface, `MenuItem` abstract), bukan class konkret.
+1. **Tidak ada logika bisnis di `view/` maupun `api/`.** Controller & handler hanya: baca input, panggil `service`, tampilkan hasil/error.
+2. **Tidak ada SQL di `view/`, `api/`, maupun `service/`.** Semua akses database lewat `repository/`.
+3. **Model (`model/`) tidak tahu database, JavaFX, maupun HTTP.** Hanya state + behavior.
+4. **Service bergantung pada abstraksi** (`MetodePembayaran` interface, `MenuItem` abstract, `*Repository` interface), bukan class konkret.
+5. **Kelima tampilan memakai service yang sama.** Kalau ada aturan bisnis yang ditulis dua kali (mis. pajak di kiosk dan di handler API), itu bug arsitektur.
 
-**Cara cepat mendeteksi pelanggaran:** jika `Controller` berisi `SELECT`/`INSERT` atau `for` menghitung total → salah. Jika `model` meng-import `javafx`/`java.sql` → salah.
+**Cara cepat mendeteksi pelanggaran:**
+
+| Gejala | Artinya |
+|---|---|
+| `Controller` berisi `SELECT`/`INSERT` | SQL di view — salah |
+| `Controller` berisi `for` menghitung total/pajak | Logika bisnis di view — salah |
+| `model` meng-import `javafx`/`java.sql`/`com.sun.net.httpserver` | Model tidak murni — salah |
+| Handler API menghitung kembalian sendiri | Duplikasi aturan bisnis — salah |
+| `service` memanggil `Jdbc*Repository` langsung | Melanggar DIP — salah |
+| Angka `0.10` muncul di controller | Pajak/komisi hardcode — salah, pakai `AppConfig` |
 
 ---
 
@@ -43,48 +71,58 @@ view (JavaFX) → service (bisnis) → repository (SQL) → PostgreSQL
 
 | Folder | Lapisan | Isi | Tidak boleh berisi |
 |---|---|---|---|
-| `app/` | Backend | `Main`, `DatabaseConfig`, `AppContext` (wiring) | Logika bisnis |
-| `model/` | Backend | `MenuItem`, `Makanan`, `Minuman`, `Restoran`, `ItemKeranjang`, `Pesanan` | SQL, JavaFX |
-| `model/enums/` | Backend | `StatusPesanan`, `TipeMenu`, `MetodeBayar` | Logika |
-| `service/` | Backend | `OrderService` (alur pesanan, validasi) | SQL, JavaFX |
-| `repository/` | Backend | interface + implementasi JDBC | Logika bisnis |
-| `exception/` | Backend | `StokHabisException`, `InputTidakValidException`, `PembayaranKurangException` | — |
-| `realtime/` | Backend | `OrderNotifier` (LISTEN/NOTIFY) | — |
-| `view/` | Frontend | Controller JavaFX + komponen | Logika bisnis, SQL |
-| `resources/.../view/` | Frontend | `.fxml`, `.css` | Kode Java |
+| `app/` | Backend | `Main`, `AppContext`, `AppConfig`, `DatabaseConfig` | Logika bisnis |
+| `model/` | Backend | `MenuItem`, `Makanan`, `Minuman`, `Tambahan`, `Restoran`, `Kiosk`, `ItemKeranjang`, `GrupPesanan`, `Pesanan`, `Pengguna`, `Admin`, `AkunResto`, `Pencairan`, `MetodePembayaran` + 3 implementasi | SQL, JavaFX, HTTP |
+| `model/enums/` | Backend | `StatusPesanan`, `StatusBayar`, `StatusPencairan`, `TipePesanan`, `TipeMenu`, `MetodeBayar`, `PeranPengguna`, `SumberPesanan` | Logika |
+| `service/` | Backend | `OrderService`, `AuthService`, `MenuService`, `LaporanService`, `PencairanService` | SQL, JavaFX, HTTP |
+| `repository/` | Backend | interface + implementasi JDBC (`impl/`) | Logika bisnis |
+| `exception/` | Backend | `StokHabisException`, `InputTidakValidException`, `PembayaranKurangException`, `AksesDitolakException` | — |
+| `realtime/` | Backend | `OrderNotifier`, `NotifikasiListener` | — |
+| `api/` | Backend | `ApiServer`, `SseBroadcaster`, `Json`, `handler/` | Logika bisnis, SQL |
+| `view/kiosk/` | Frontend | Controller kiosk (10 layar) | Logika bisnis, SQL |
+| `view/resto/` | Frontend | Controller resto (5 layar) | Logika bisnis, SQL |
+| `view/admin/` | Frontend | Controller admin (4 layar) | Logika bisnis, SQL |
+| `view/components/` | Frontend | Komponen reusable | Logika bisnis |
+| `resources/.../view/` | Frontend | `.fxml`, `mallfood.css` | Kode Java |
+| `resources/.../mobile/` | Frontend | `index.html`, `status.html`, `antrean.html`, `app.js`, `antrean.js`, `style.css` | Logika bisnis (panggil API saja) |
 
 ---
 
 ## 4. Konvensi Java
 
 - **Bahasa identifier**: Indonesia untuk domain (`Pesanan`, `hitungTotal`) atau Inggris untuk teknis (`OrderService`) — **pilih satu dan konsisten per lapisan**. Teks UI: **Indonesia**.
-- Class: `PascalCase` (`ItemKeranjang`). Method/variabel: `camelCase` (`hitungTotal`). Konstanta: `UPPER_SNAKE_CASE`. Package: huruf kecil (`com.mallfood.service`).
+- Class: `PascalCase` (`GrupPesanan`). Method/variabel: `camelCase` (`hitungPajak`). Konstanta: `UPPER_SNAKE_CASE`. Package: huruf kecil (`com.mallfood.service`).
 - Semua method publik: tipe parameter & return eksplisit.
 - Field `private` (encapsulation); akses lewat getter/setter + validasi.
 - `final` untuk field yang tidak berubah.
 - Tidak ada `System.out.println` untuk logika; gunakan exception + tampilkan di UI.
 - Komentar hanya untuk logika rumit.
+- **Uang pakai `BigDecimal` atau `double` yang konsisten** — jangan campur di satu perhitungan.
 
 ---
 
-## 5. Aturan JavaFX (Frontend)
+## 5. Aturan JavaFX (Frontend Desktop)
 
 - UI dipisah: **`.fxml` di `resources/.../view/`**, **gaya di `.css`**, **logika di `*Controller`**.
 - Controller memakai `@FXML` untuk binding; event handler hanya memanggil service.
 - **Threading**: operasi lambat (DB) tidak boleh memblokir JavaFX Application Thread. Gunakan `Task`/`Service` JavaFX atau jalankan lalu `Platform.runLater(...)` untuk update UI.
 - Validasi format input **boleh** di controller; validasi bisnis **wajib** di service.
 - Error ditampilkan lewat dialog/label ramah (bukan `printStackTrace`).
-- Ikuti `docs/ui-design.md` (palet, font, spacing, komponen) — jangan bikin gaya sendiri.
+- Ikuti `docs/ui-design.md` (palet navy/primary, font, spacing, komponen) — jangan bikin gaya sendiri.
+- **Kiosk**: target sentuh minimal 56 px, tanpa hover, reset sesi setelah idle, nomor antrean font 160 px.
+- **Resto/Admin**: tabel pakai `TableView` dengan `cellFactory` untuk badge status.
 
 Contoh pola benar:
 
 ```java
-@FXML private void onBuatPesanan() {
+@FXML private void onBayar() {
     try {
-        Pesanan pesanan = orderService.checkout(
-            keranjang, metodeTerpilih, nominalInput);
-        tampilkanStatus(pesanan);
-    } catch (PembayaranKurangException | InputTidakValidException | StokHabisException ex) {
+        GrupPesanan grup = orderService.checkout(
+            keranjang, metodeTerpilih, nominalInput, noHp, TipePesanan.BAWA_PULANG,
+            SumberPesanan.KIOSK);
+        tampilkanNomorAntrean(grup);
+    } catch (PembayaranKurangException | InputTidakValidException
+             | StokHabisException ex) {
         tampilkanError(ex.getMessage());
     }
 }
@@ -93,61 +131,83 @@ Contoh pola benar:
 Contoh salah:
 
 ```java
-@FXML private void onBuatPesanan() {
+@FXML private void onBayar() {
     double total = 0;                       // SALAH: bisnis di controller
     for (ItemKeranjang i : keranjang) total += i.getSubtotal();
+    double pajak = total * 0.10;            // SALAH: pajak hardcode
     // ... SQL ...                          // SALAH: SQL di controller
 }
 ```
 
 ---
 
-## 6. Prinsip OOP yang Harus Terlihat
+## 6. Aturan Lapisan API (Web HP & TV)
 
-- **Encapsulation**: field `private`, akses tervalidasi.
-- **Inheritance**: `MenuItem` → `Makanan`, `Minuman`; `MetodePembayaran` → `PembayaranTunai`, `PembayaranTransfer`.
-- **Polymorphism**: `hitungHarga()` / `getDeskripsi()` di-override; `prosesBayar()` beda per metode.
-- **Abstract class**: `MenuItem`.
-- **Interface**: `MetodePembayaran`.
-- **Collection**: `List<MenuItem>`, `List<ItemKeranjang>`, `List<Pesanan>`.
-- **Exception**: `StokHabisException`, `InputTidakValidException`, `PembayaranKurangException`.
+- Handler **hanya** tiga langkah: baca request → panggil service → tulis JSON.
+- **Tidak ada dependency baru** untuk JSON/HTTP. Pakai `com.sun.net.httpserver` dan `api/Json.java`.
+- Semua teks dari database yang dikirim ke HTML **wajib di-escape** (di server atau pakai `textContent` di JS). **Jangan** `innerHTML` dengan data server.
+- Endpoint tulis (`POST /api/pesanan`) tetap melewati validasi service — tidak ada validasi ganda di handler.
+- SSE untuk notifikasi; **wajib** ada fallback polling 3 detik.
+- Layar TV **hanya** mengirim data publik: nomor antrean, nama resto, counter, status. **Jangan** kirim nomor HP atau total.
 
 ---
 
-## 7. SOLID yang Wajib Terlihat
+## 7. Prinsip OOP yang Harus Terlihat
+
+- **Encapsulation**: field `private`, akses tervalidasi.
+- **Inheritance** (2 hierarki): `MenuItem` → `Makanan`, `Minuman`; `Pengguna` → `Admin`, `AkunResto`.
+- **Polymorphism**: `hitungHarga()`, `getDeskripsi()`, `prosesBayar()`, `bolehUbahStatus()`.
+- **Abstract class**: `MenuItem`, `Pengguna`.
+- **Interface**: `MetodePembayaran`, `NotifikasiListener`, `*Repository`.
+- **Composition**: `GrupPesanan` → `Pesanan` → `ItemKeranjang`; `Restoran` → `MenuItem`.
+- **Collection**: `List<MenuItem>`, `List<Pesanan>`, `List<ItemKeranjang>`, `Map<StatusPesanan, Set<StatusPesanan>>`.
+- **Exception**: `StokHabisException`, `InputTidakValidException`, `PembayaranKurangException`, `AksesDitolakException`.
+
+---
+
+## 8. SOLID yang Wajib Terlihat
 
 | Prinsip | Bukti |
 |---|---|
-| **S** | `Pesanan`/`ItemKeranjang` urus data & total; `Pembayaran*` urus aturan bayar; `OrderService` urus alur; `Controller` urus tampilan |
-| **O** | Tambah `PaketHemat` atau `PembayaranQRIS` cukup class baru, tanpa ubah `Pesanan`/`OrderService` |
-| **L** | `Makanan`/`Minuman` bisa menggantikan `MenuItem` |
-| **I** | Interface `MetodePembayaran` kecil & fokus |
-| **D** | `OrderService`/`Pesanan` bergantung pada interface/abstract, bukan konkret |
+| **S** | `Pesanan` (subtotal), `GrupPesanan` (nomor antrean & pajak), `Pembayaran*` (aturan bayar), `OrderService` (alur), Controller (tampilan) |
+| **O** | Tambah `PembayaranDompetDigital` atau tipe menu baru cukup class baru, tanpa ubah `Pesanan`/`OrderService` |
+| **L** | `Makanan`/`Minuman` bisa menggantikan `MenuItem`; `Admin`/`AkunResto` bisa menggantikan `Pengguna` |
+| **I** | `MetodePembayaran` & `NotifikasiListener` kecil dan fokus |
+| **D** | `OrderService` bergantung pada interface repository & abstraksi model |
+
+**Bukti DIP paling kuat:** lima tampilan berbeda (kiosk, resto, admin, web HP, TV) memakai `OrderService` yang sama.
 
 ---
 
-## 8. Keamanan (WAJIB)
+## 9. Keamanan (WAJIB)
 
 - **Selalu** `PreparedStatement`; jangan menyusun SQL dengan konkatenasi string (anti SQL injection).
+- **Password wajib di-hash** (`PBKDF2WithHmacSHA256` + salt acak). Jangan pernah menyimpan plaintext, termasuk di seed.
 - Jangan commit `.env`/kredensial. Hanya `.env.example` placeholder.
-- Jangan menaruh data pribadi asli di seed/dokumen/test.
-- Validasi input (jumlah > 0, nominal bayar ≥ total) dan tangani exception.
-- Realtime `pg_notify` hanya mengirim `kode_pesanan` + `status` (bukan data sensitif).
+- Jangan menaruh data pribadi asli di seed/dokumen/test. Nomor HP disamarkan.
+- Validasi input (jumlah > 0, nominal bayar ≥ total, stok cukup) dan tangani exception.
+- Otorisasi **di service**, bukan di UI: `AkunResto` hanya boleh mengubah pesanan restonya sendiri.
+- Realtime `pg_notify` hanya mengirim `kode_pesanan` + `kode_resto` + `status` (bukan data sensitif, bukan nomor HP).
+- Halaman web: escape semua data dari server sebelum masuk DOM.
 
 ---
 
-## 9. Verifikasi Sebelum Selesai
+## 10. Verifikasi Sebelum Selesai
 
 1. `mvn -q clean javafx:run` berjalan (setelah `pom.xml` dibuat tim dari `docs/setup-dev.md`).
-2. Skenario: pilih resto → menu → keranjang → checkout → bayar → status → selesai.
-3. Uji exception: stok habis, input salah, bayar kurang.
-4. Uji realtime: buat pesanan di satu jendela → muncul di Monitor.
-5. GUI konsisten dengan `docs/ui-design.md`.
-6. Tidak ada SQL/logika bisnis di `view/`.
+2. Skenario kiosk: Layar Utama → tipe pesanan → menu lintas resto → keranjang (pajak 10%) → notifikasi → bayar → nomor antrean.
+3. Skenario resto: login → pesanan masuk 3 kolom → terima → tandai siap → diambil.
+4. Skenario web: buka `http://<ip>:8080` → pesan → tracking per resto → status live.
+5. Skenario TV: buka `http://<ip>:8080/antrean` → nomor muncul saat `DIPROSES` dan `SIAP`.
+6. Skenario admin: login → dashboard → kelola restoran/kiosk → pencairan.
+7. Uji exception: stok habis, input salah, bayar kurang, akses lintas resto.
+8. Uji realtime: buat pesanan di kiosk → muncul di panel resto tanpa refresh.
+9. GUI konsisten dengan `docs/ui-design.md`.
+10. Tidak ada SQL/logika bisnis di `view/` dan `api/`.
 
 ---
 
-## 10. Cara Membantu Tim (untuk AI/agent)
+## 11. Cara Membantu Tim (untuk AI/agent)
 
 - **Jangan mengerjakan seluruh tugas mahasiswa.** Berikan **arahan, penjelasan, contoh kecil, dan checklist**; biarkan tim menulis kode utama.
 - Saat diminta kode, kerjakan **per bagian kecil** sesuai WBS dan jelaskan alasannya.
@@ -156,9 +216,14 @@ Contoh salah:
 
 ---
 
-## 11. Larangan
+## 12. Larangan
 
-- Jangan menambah dependency tanpa persetujuan/dicatat.
+- Jangan menambah dependency tanpa persetujuan/dicatat di `docs/open-decisions.md`.
 - Jangan membuat folder dasar baru di luar struktur.
 - Jangan menaruh logika di `Main` selain bootstrap.
-- Jangan menambah kurir/delivery/login tanpa keputusan di `open-decisions.md`.
+- Jangan menambah kurir/delivery/multi-mall.
+- Jangan menghapus nomor antrean atau menggantinya dengan kode pesanan di UI pelanggan.
+- Jangan menyimpan password plaintext.
+- Jangan menulis SQL di `view/`, `api/`, atau `service/`.
+- Jangan mengirim nomor HP/total ke layar TV.
+- Jangan hardcode `0.10` (pajak/komisi) di luar `AppConfig`.

@@ -1,8 +1,20 @@
 # model/ — Domain OOP Murni (Backend)
 
-Isi: `MenuItem` (abstract), `Makanan`, `Minuman`, `Restoran`, `ItemKeranjang`, `Pesanan`, `MetodePembayaran` (interface), `PembayaranTunai`, `PembayaranTransfer`.
+Isi:
+
+| Kelompok | Class |
+|---|---|
+| Menu | `MenuItem` (abstract), `Makanan`, `Minuman`, `Tambahan` |
+| Katalog | `Restoran`, `Kiosk` |
+| Keranjang & pesanan | `ItemKeranjang`, `GrupPesanan`, `Pesanan` |
+| Akun | `Pengguna` (abstract), `Admin`, `AkunResto` |
+| Pembayaran | `MetodePembayaran` (interface), `PembayaranQRIS`, `PembayaranKartu`, `PembayaranKasir` |
+| Keuangan | `Pencairan` |
 
 Aturan:
-- **Tidak** boleh import `javafx` atau `java.sql`.
+- **Tidak** boleh import `javafx`, `java.sql`, atau `com.sun.net.httpserver`.
 - Encapsulation (field private + getter/setter tervalidasi).
-- Relasi & diagram: `docs/technical-spec.md`.
+- Dua hierarki inheritance wajib terlihat: `MenuItem` dan `Pengguna`.
+- **`GrupPesanan` → `Pesanan` → `ItemKeranjang` adalah composition** — ini yang mewujudkan "satu keranjang, banyak resto, satu pembayaran".
+- Pajak 10% di `GrupPesanan.hitungPajak()`; komisi 10% di `Pencairan.hitungKomisi()`.
+- Relasi & diagram: `docs/technical-spec.md` bagian 3.
