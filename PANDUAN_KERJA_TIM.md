@@ -14,7 +14,7 @@ MallFood = sistem **self-order food court** (1 mall, banyak restoran).
 - Resto & admin login; pelanggan **tidak** punya akun.
 - Pajak **10%** dihitung di tingkat grup. Status: `MENUNGGU_BAYAR → BARU → DIPROSES → SIAP → DIAMBIL`.
 - Tampilan: **Kiosk, Panel Resto, Panel Admin** (desktop Swing + FlatLaf) + **web status/papan TV** di `http://localhost:8080`.
-- Data: **20 restoran** (Muyami Sushi, Sakura Ramen, dll.), **100 menu**, **21 akun asli** — tanpa transaksi dummy.
+- Data: **20 restoran** (Muyami Sushi, Sakura Ramen, dll.), **400 menu (20 per resto)**, **21 akun asli** — tanpa transaksi dummy.
 
 ---
 
@@ -58,7 +58,7 @@ bash database/setup-db.sh
 ./run.sh
 ```
 
-Aplikasi terbuka dengan **3 tab**: Kiosk, Resto, Admin.
+Aplikasi terbuka dengan **4 tab**: Kiosk, Panel Resto, Panel Admin, Layar Antrean. Web per resto: `http://localhost:8080/r/R01`, antrean: `/antrean/R01`.
 
 ### Akun login
 | Akun | Password | Masuk sebagai |
@@ -88,15 +88,16 @@ psql -U sardenggan -d mallfood_db -c "SELECT count(*) FROM restoran;"
 | Folder / file | Isi | PIC |
 |---|---|---|
 | `src/main/java/com/mallfood/model/` + `model/enums/` | 17 class + 8 enum domain (OOP murni) | **Amel (A1)** |
-| `src/main/java/com/mallfood/view/KioskPanel.java` | GUI kiosk | **Amel (A1)** |
+| `src/main/java/com/mallfood/view/KioskPanel.java` | GUI kiosk 5 langkah | **Amel (A1)** |
 | `database/schema.sql`, `seed.sql`, `setup-db.sh` | 11 tabel + data awal | **Samuel (A2)** |
 | `src/main/java/com/mallfood/repository/` + `impl/` | interface + JDBC (`PreparedStatement`) | **Samuel (A2)** |
 | `src/main/java/com/mallfood/app/` | `Main`, config, `SmokeTest`, `E2ETest` | **Samuel (A2)** |
 | `src/main/java/com/mallfood/service/` | `OrderService`, `AuthService`, `MenuService` | **Demas (A3)** |
 | `src/main/java/com/mallfood/exception/` | 4 exception kustom | **Demas (A3)** |
-| `src/main/java/com/mallfood/view/RestoPanel.java`, `AdminPanel.java` | GUI resto & admin | **Reyhan (A4)** |
-| `web/` (HTML/CSS/JS) + `src/main/java/com/mallfood/api/` | web status + papan TV + API (bonus) | **Samuel + Reyhan** |
-| `docs/laporan.md`, `docs/slide-outline.md` | kerangka laporan & slide | semua |
+| `src/main/java/com/mallfood/view/RestoPanel.java`, `AdminPanel.java`, `AntreanPanel.java` | GUI resto, admin, layar antrean | **Reyhan (A4)** |
+| `web/` (HTML/CSS/JS) + `src/main/java/com/mallfood/api/` | web per resto (`/r/{kode}`) + papan TV per resto + API | **Samuel + Reyhan** |
+| `view/theme/UiTheme.java` | token warna/font + komponen custom | **Samuel + Reyhan** |
+| `docs/laporan.md`, `docs/slide-outline.md` | laporan & slide | semua |
 
 ---
 
@@ -123,7 +124,7 @@ psql -U sardenggan -d mallfood_db -c "SELECT count(*) FROM restoran;"
 - [ ] Siap presentasi: kenapa semua tampilan memakai `OrderService` yang sama.
 
 ### Reyhan — A4 (GUI Resto/Admin + Slide + Video)
-- [ ] Baca `view/RestoPanel.java` & `AdminPanel.java` (login role, ubah status).
+- [ ] Baca `view/RestoPanel.java`, `AdminPanel.java`, `AntreanPanel.java` (login role, kanban, kasir, kelola menu).
 - [ ] Rapikan tampilan (FlatLaf) bila perlu.
 - [ ] Susun **slide** (`docs/slide-outline.md`).
 - [ ] **Rekam video demo** (semua anggota tampil, tunjukkan alur lengkap).
@@ -139,10 +140,10 @@ psql -U sardenggan -d mallfood_db -c "SELECT count(*) FROM restoran;"
 
 | Tanggal | Target |
 |---|---|
-| 14 Des | Class diagram + web status/papan TV (HTML/CSS) |
-| 15 Des | API + DB web, tes alur |
-| 16 Des | Laporan lengkap |
-| 17 Des | Slide + video + uji akhir |
+| 14 Des | ✅ Baseline UI + web per resto + 400 menu di-push (`c6c3cad`) |
+| 15 Des | Class diagram (Amel) + ERD (Samuel) + screenshot |
+| 16 Des | Laporan lengkap + slide |
+| 17 Des | Video + uji akhir + review UI di layar asli |
 | **18 Des (23.59 WIB)** | **Submit LeADS** + buffer |
 
 ---
