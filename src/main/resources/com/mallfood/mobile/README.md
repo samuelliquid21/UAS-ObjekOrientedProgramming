@@ -1,23 +1,17 @@
-# resources/com/mallfood/mobile/ — Web HP & Layar TV (Frontend)
+# resources/com/mallfood/mobile/ — dipindah ke `web/`
+
+Aset web sekarang ada di **folder `web/`** di root proyek (lihat `STRUKTUR_PROYEK.md`),
+supaya jelas terpisah dari source Java desktop.
+
+- `web/index.html` — katalog resto + cek status
+- `web/status.html` — tracking per resto
+- `web/antrean.html` — papan antrean TV
+- `web/style.css`, `web/app.js`, `web/antrean.js`
 
 Dilayani oleh `api/ApiServer.java`:
 
-- `http://<IP>:8080/` → web HP
-- `http://<IP>:8080/antrean` → Layar Antrean TV
+- `http://localhost:8080/` → katalog + cek status
+- `http://localhost:8080/status?nomor=A-001` → tracking
+- `http://localhost:8080/antrean` → papan TV
 
-Isi:
-- `index.html` — katalog resto, menu, keranjang, checkout (M1 + M2).
-- `status.html` — tracking pesanan per resto (M3).
-- `antrean.html` — Layar Antrean TV (T1).
-- `app.js` — fetch API, render, SSE, Web Notification.
-- `antrean.js` — auto-refresh layar TV.
-- `style.css` — mengikuti `docs/ui-design.md` bagian 9.
-
-Aturan:
-- **Tanpa logika bisnis.** Semua aturan (subtotal, pajak 10%, stok, pembayaran) dihitung server.
-- Jangan memakai `innerHTML` untuk data dari server — pakai `textContent` (anti XSS).
-- Notifikasi: minta izin `Notification.requestPermission()` saat checkout.
-- Wajib ada fallback polling 3 detik jika SSE putus.
-- Tanpa CDN wajib — harus tetap jalan offline di jaringan lokal.
-- **Satu kartu per resto** di `status.html` — status tiap resto bisa berbeda.
-- Layar TV **tidak** menampilkan nomor HP atau total.
+Folder ini hanya menyimpan README lama; **jangan** menambah file web di sini.

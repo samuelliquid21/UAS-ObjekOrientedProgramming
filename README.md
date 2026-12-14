@@ -10,7 +10,7 @@ Proyek **UAS Pemrograman Berorientasi Objek (PBO)**. Sistem **self-order food co
 
 | Item | Nilai |
 |---|---|
-| Bentuk | **5 tampilan**: Kiosk (JavaFX), Panel Resto (JavaFX), Panel Admin (JavaFX), Web HP, Layar TV |
+| Bentuk | **5 tampilan**: Kiosk (Swing), Panel Resto (Swing), Panel Admin (Swing), Web HP, Layar TV |
 | Domain | 1 mall, multi-resto, self-pickup di counter resto |
 | Keranjang | **Satu keranjang multi-resto, satu pembayaran** |
 | Identitas pelanggan | **Nomor antrean** (`A-024`), tanpa akun |
@@ -78,7 +78,7 @@ uas-pbo/
 │   ├── exception/              # BACKEND: 4 exception kustom
 │   ├── realtime/               # BACKEND: OrderNotifier (LISTEN/NOTIFY)
 │   ├── api/                    # BACKEND: HTTP server + handler (web HP & TV)
-│   └── view/                   # FRONTEND JavaFX
+│   └── view/                   # FRONTEND Swing
 │       ├── kiosk/              #   10 layar
 │       ├── resto/              #   5 layar
 │       ├── admin/              #   4 layar
@@ -91,7 +91,7 @@ uas-pbo/
 
 | Lapisan | Folder | Isi |
 |---|---|---|
-| **Frontend desktop** | `view/` + `resources/.../view/` | FXML, CSS, Controller JavaFX |
+| **Frontend desktop** | `view/` + `resources/.../view/` | FXML, CSS, Controller Swing |
 | **Frontend web** | `resources/.../mobile/` + `api/` | HTML/JS + handler HTTP |
 | **Backend** | `model/`, `service/`, `repository/`, `realtime/`, `exception/`, `app/` | OOP, bisnis, data, realtime |
 
@@ -129,7 +129,7 @@ cp .env.example .env
 #    isi DB_HOST, DB_NAME, DB_USER, DB_PASSWORD, APP_PORT
 
 # 4) Build & jalankan
-mvn clean javafx:run
+mvn clean Swing:run
 ```
 
 **Buka di browser (satu jaringan Wi-Fi):**
@@ -153,7 +153,7 @@ Layar TV   : http://<IP-laptop>:8080/antrean
 | [docs/ui-design.md](docs/ui-design.md) | Blueprint Figma + wireframe 22 layar |
 | [docs/wbs.md](docs/wbs.md) | WBS, owner, estimasi hari, jadwal harian |
 | [docs/deployment.md](docs/deployment.md) | Cara menjalankan & demo 5 tampilan |
-| [docs/setup-dev.md](docs/setup-dev.md) | Setup JDK/JavaFX/PostgreSQL/Maven |
+| [docs/setup-dev.md](docs/setup-dev.md) | Setup JDK/Swing/PostgreSQL/Maven |
 | [docs/git-workflow.md](docs/git-workflow.md) | Alur git pull/push tim |
 | [docs/open-decisions.md](docs/open-decisions.md) | Keputusan desain final & terbuka |
 | [docs/laporan.md](docs/laporan.md) | Template laporan UAS |

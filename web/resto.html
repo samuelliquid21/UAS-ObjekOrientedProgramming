@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resto — MallFood</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="resto">
+  <header class="topbar">
+    <a class="brand" href="/">MallFood</a>
+    <nav>
+      <a href="/">Restoran</a>
+      <a href="/status">Cek Status</a>
+      <a href="/antrean">Papan Antrean</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="resto-closed" class="closed-panel hidden">
+      <div class="closed-icon">!</div>
+      <h1>Website resto ditutup</h1>
+      <p id="closed-message" class="muted"></p>
+      <a class="btn ghost" href="/">Lihat resto lain</a>
+    </section>
+
+    <section id="resto-content" class="hidden">
+      <div class="resto-hero">
+        <div class="resto-avatar" id="resto-initial">MF</div>
+        <div class="resto-hero-body">
+          <p class="eyebrow">MallFood · <span id="resto-counter"></span></p>
+          <h1 id="resto-name">Restoran</h1>
+          <p id="resto-meta" class="muted"></p>
+          <p id="resto-desc" class="muted"></p>
+          <p class="web-url" id="resto-web-url"></p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>Antrean resto ini</h2>
+          <span class="muted">Diperbarui otomatis tiap 3 detik</span>
+        </div>
+        <div id="resto-queue" class="queue-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>Menu</h2>
+          <span class="muted">20 menu pilihan</span>
+        </div>
+        <div id="resto-menu" class="grid menu-grid"></div>
+      </section>
+
+      <section class="panel track-panel">
+        <div>
+          <h2>Cek status pesanan</h2>
+          <p class="muted">Masukkan nomor antrean dari kiosk untuk melihat progres.</p>
+        </div>
+        <form id="track-form" class="track-form">
+          <input id="nomor" name="nomor" placeholder="Contoh: A-001" autocomplete="off" required>
+          <button class="btn primary" type="submit">Cek Status</button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">MallFood • UAS PBO • <span id="year"></span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cek Status — MallFood</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="status">
+  <header class="topbar">
+    <a class="brand" href="/">MallFood</a>
+    <nav>
+      <a href="/">Pesan</a>
+      <a href="/status" class="active">Cek Status</a>
+      <a href="/antrean">Papan Antrean</a>
+    </nav>
+  </header>
+
+  <main class="container narrow">
+    <section class="hero small">
+      <p class="eyebrow">Tracking Pesanan</p>
+      <h1>Cek status pesananmu</h1>
+      <form id="track-form" class="track-form">
+        <input id="nomor" name="nomor" placeholder="Contoh: A-001" autocomplete="off" required>
+        <button class="btn primary" type="submit">Cek</button>
+      </form>
+      <p id="status-hint" class="muted">Masukkan nomor antrean yang kamu terima setelah membayar.</p>
+    </section>
+
+    <section id="tracking" class="tracking hidden"></section>
+    <div id="empty" class="empty hidden"></div>
+  </main>
+
+  <footer class="footer">MallFood • UAS PBO • <span id="year"></span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

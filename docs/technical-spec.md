@@ -14,9 +14,9 @@ Sistem **self-order food court**: satu mall, banyak resto, **satu keranjang mult
 
 | Klien | Teknologi | Fungsi | Login |
 |---|---|---|---|
-| **Kiosk** | JavaFX | 10 layar, 5 langkah pemesanan | tidak |
-| **Panel Resto** | JavaFX | Pesanan masuk, kasir POS, kelola menu | ya |
-| **Panel Admin** | JavaFX | Dashboard, restoran, kiosk, pencairan | ya |
+| **Kiosk** | Swing | 10 layar, 5 langkah pemesanan | tidak |
+| **Panel Resto** | Swing | Pesanan masuk, kasir POS, kelola menu | ya |
+| **Panel Admin** | Swing | Dashboard, restoran, kiosk, pencairan | ya |
 | **Web HP** | HTML/CSS/JS via `api/` | Tracking pesanan per resto | tidak |
 | **Layar TV** | HTML/CSS/JS via `api/` | Antrean: disiapkan & siap diambil | tidak |
 
@@ -31,7 +31,7 @@ Sistem **self-order food court**: satu mall, banyak resto, **satu keranjang mult
 
 Satu proses JVM menjalankan tiga hal:
 
-1. **JavaFX Application Thread** — kiosk / panel resto / panel admin.
+1. **Swing Application Thread** — kiosk / panel resto / panel admin.
 2. **HTTP Server** (`com.sun.net.httpserver.HttpServer`) — halaman web HP + layar TV + API.
 3. **Order Notifier** — thread yang `LISTEN pesanan_channel`.
 
@@ -41,7 +41,7 @@ Semua memakai **satu `AppContext`** dan **satu pool koneksi**.
 ┌────────────────────────────────────────────────────────────────────┐
 │                          SATU PROSES JVM                           │
 │                                                                    │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐    JavaFX                  │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐    Swing                  │
 │  │  Kiosk   │ │  Resto   │ │  Admin   │                            │
 │  └────┬─────┘ └────┬─────┘ └────┬─────┘                            │
 │       └────────────┴────────────┘                                  │
@@ -77,7 +77,7 @@ Semua memakai **satu `AppContext`** dan **satu pool koneksi**.
 
 | Alasan | Penjelasan |
 |---|---|
-| Kesederhanaan demo | Cukup `mvn javafx:run`, tidak perlu deploy server |
+| Kesederhanaan demo | Cukup `mvn Swing:run`, tidak perlu deploy server |
 | Satu sumber logika | Desktop, web HP, dan TV memakai service yang sama |
 | Tanpa dependency baru | `HttpServer` sudah ada di JDK |
 | Mudah dijelaskan | Satu diagram, satu alur data |
@@ -94,14 +94,14 @@ Semua memakai **satu `AppContext`** dan **satu pool koneksi**.
 | Klien desktop | `view/kiosk|resto|admin/` | FXML + Controller | service, model, exception |
 | Klien web | `api/` + `resources/.../mobile/` | HTTP handler + aset web | service, model, exception |
 
-**Aturan keras:** `model/` tidak boleh meng-import `javafx`, `java.sql`, atau `com.sun.net.httpserver`.
+**Aturan keras:** `model/` tidak boleh meng-import `Swing`, `java.sql`, atau `com.sun.net.httpserver`.
 
 ### 2.4 Struktur paket
 
 ```
 com.mallfood
 ├── app/
-│   ├── Main.java                 # start HTTP + notifier + JavaFX
+│   ├── Main.java                 # start HTTP + notifier + Swing
 │   ├── AppContext.java           # wiring repository → service
 │   ├── AppConfig.java            # env / .env
 │   └── DatabaseConfig.java       # DriverManager
@@ -531,7 +531,7 @@ UI refresh kolom status
 
 1. Payload `pg_notify` **hanya** `kode_pesanan`, `nomor_antrean`, `kode_resto`, `status`. Tidak ada nama pelanggan, total, atau nomor HP.
 2. `OrderNotifier` berjalan di thread sendiri (bukan FX thread).
-3. Semua update UI JavaFX dibungkus `Platform.runLater(...)`.
+3. Semua update UI Swing dibungkus `Platform.runLater(...)`.
 4. **Fallback:** SSE putus → polling `/api/pesanan/{nomor}/status` tiap 3 detik.
 5. **Fallback 2:** notifier mati → `Timeline` refresh 3 detik di panel resto & TV.
 6. **WhatsApp:** disimulasikan — `NotifikasiRepository.simpan(...)` + log. Tidak memanggil API eksternal.
@@ -567,7 +567,7 @@ public interface NotifikasiListener {
 
 | Proses | Thread | Aturan |
 |---|---|---|
-| UI JavaFX | FX Application Thread | Tidak boleh query DB langsung |
+| UI Swing | FX Application Thread | Tidak boleh query DB langsung |
 | Query DB dari UI | `Task` / `Service` | Update UI via `Platform.runLater` |
 | HTTP request | Executor `HttpServer` | Boleh query DB |
 | LISTEN/NOTIFY | Thread `OrderNotifier` | Tidak menyentuh UI langsung |

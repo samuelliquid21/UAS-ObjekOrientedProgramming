@@ -71,7 +71,7 @@ Di sisi pengelola ada dua aplikasi desktop:
 
 Sistem ini memaksa pemisahan **tampilan / logika bisnis / akses data** karena ada **empat klien** (kiosk, panel resto, panel admin, web mobile/TV) yang memakai **inti logika yang sama**:
 
-- Model OOP harus murni — tidak boleh tahu JavaFX, SQL, atau HTTP. Kalau tidak, tidak bisa dipakai kiosk, desktop, dan web sekaligus.
+- Model OOP harus murni — tidak boleh tahu Swing, SQL, atau HTTP. Kalau tidak, tidak bisa dipakai kiosk, desktop, dan web sekaligus.
 - Service harus satu-satunya tempat aturan bisnis — kalau tidak, aturan pajak & pembayaran ditulis ulang di 4 tempat.
 - Repository harus satu pintu akses data.
 
@@ -361,7 +361,7 @@ Status grup **diturunkan** dari status pesanan anaknya — tidak disimpan ganda 
 | Privasi | Tanpa PII asli | Seed fiktif; nomor HP disamarkan |
 | Privasi | TV hanya data publik | Nomor antrean + resto + counter |
 | GUI | Konsisten | Ikut `docs/ui-design.md` |
-| Portabilitas | JDK 17+ | Maven + JavaFX |
+| Portabilitas | JDK 17+ | Maven + Swing |
 | Ketahanan demo | Tetap jalan tanpa internet | Semua lokal, tanpa CDN wajib |
 | Aksesibilitas | Kontras ≥ 4.5:1, target sentuh ≥ 56 px | Design system |
 
@@ -374,7 +374,7 @@ Detail lengkap di `docs/technical-spec.md`.
 ```
 ┌───────────┐ ┌───────────┐ ┌───────────┐ ┌───────────┐ ┌───────────┐
 │  Kiosk    │ │  Panel    │ │  Panel    │ │  Web HP   │ │  TV       │
-│ (JavaFX)  │ │  Resto    │ │  Admin    │ │  (mobile) │ │ (antrean) │
+│ (Swing)  │ │  Resto    │ │  Admin    │ │  (mobile) │ │ (antrean) │
 └─────┬─────┘ └─────┬─────┘ └─────┬─────┘ └─────┬─────┘ └─────┬─────┘
       │             │             │             │             │
       └─────────────┴──────┬──────┴─────────────┘             │

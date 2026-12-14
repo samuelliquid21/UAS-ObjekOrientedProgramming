@@ -23,7 +23,7 @@ Kerangka laporan sesuai rubrik UAS PBO. Tim mengisi, bukan menyalin mentah. Targ
 ## 2. Landasan Teori (singkat)
 - OOP: encapsulation, inheritance, polymorphism, abstraction.
 - SOLID ringkas.
-- JavaFX (FXML/CSS/Controller), JDBC, PostgreSQL `LISTEN/NOTIFY`.
+- Swing (FXML/CSS/Controller), JDBC, PostgreSQL `LISTEN/NOTIFY`.
 - HTTP server bawaan JDK + Server-Sent Events.
 
 ---

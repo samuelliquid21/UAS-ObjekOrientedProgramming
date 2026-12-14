@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MallFood — Self Order</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="index">
+  <header class="topbar">
+    <a class="brand" href="/">MallFood</a>
+    <nav>
+      <a href="/" class="active">Pesan</a>
+      <a href="/status">Cek Status</a>
+      <a href="/antrean">Papan Antrean</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Food Court Self-Order</p>
+      <h1>Pesan dari banyak resto,<br>satu nomor antrean.</h1>
+      <p class="muted">Pesan di kiosk MallFood, lalu pantau status pesananmu di sini.</p>
+      <form id="track-form" class="track-form">
+        <input id="nomor" name="nomor" placeholder="Contoh: A-001" autocomplete="off" required>
+        <button class="btn primary" type="submit">Cek Status</button>
+      </form>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Restoran</h2>
+        <span id="resto-count" class="muted"></span>
+      </div>
+      <div id="resto-grid" class="grid resto-grid"></div>
+    </section>
+
+    <section id="menu-section" class="menu-section hidden">
+      <div class="section-head">
+        <h2 id="menu-title">Menu</h2>
+        <button id="menu-close" class="btn ghost" type="button">Tutup</button>
+      </div>
+      <div id="menu-grid" class="grid menu-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">MallFood • UAS PBO • <span id="year"></span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

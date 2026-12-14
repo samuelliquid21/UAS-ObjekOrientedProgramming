@@ -1,0 +1,327 @@
+package com.mallfood.view.theme;
+
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+
+/**
+ * Token desain bersama untuk seluruh tampilan desktop.
+ * Warna & tipografi mengikuti docs/ui-design.md dan aset Figma.
+ */
+public final class UiTheme {
+    public static final Color NAVY = new Color(0x12, 0x30, 0x6B);
+    public static final Color NAVY_DARK = new Color(0x0B, 0x1E, 0x45);
+    public static final Color PRIMARY = new Color(0x1F, 0x5F, 0xD0);
+    public static final Color PRIMARY_SOFT = new Color(0xE8, 0xF0, 0xFE);
+    public static final Color SUCCESS = new Color(0x1B, 0x7F, 0x4B);
+    public static final Color SUCCESS_SOFT = new Color(0xE6, 0xF4, 0xEC);
+    public static final Color WARNING = new Color(0xB8, 0x77, 0x0E);
+    public static final Color WARNING_SOFT = new Color(0xFD, 0xF1, 0xD8);
+    public static final Color DANGER = new Color(0xC0, 0x27, 0x1F);
+    public static final Color DANGER_SOFT = new Color(0xFB, 0xE7, 0xE6);
+    public static final Color BG = new Color(0xF4, 0xF6, 0xFA);
+    public static final Color CARD = Color.WHITE;
+    public static final Color TEXT = new Color(0x14, 0x1B, 0x2D);
+    public static final Color MUTED = new Color(0x60, 0x6B, 0x80);
+    public static final Color BORDER = new Color(0xDD, 0xE3, 0xEC);
+
+    private static final String FAMILY = pilihFont();
+
+    private UiTheme() {
+    }
+
+    private static String pilihFont() {
+        String[] kandidat = {"Inter", "Segoe UI", "SansSerif"};
+        String[] tersedia = java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment()
+                .getAvailableFontFamilyNames();
+        for (String kandidatNama : kandidat) {
+            for (String ada : tersedia) {
+                if (ada.equalsIgnoreCase(kandidatNama)) {
+                    return ada;
+                }
+            }
+        }
+        return "SansSerif";
+    }
+
+    public static Font font(float size) {
+        return new Font(FAMILY, Font.PLAIN, Math.round(size));
+    }
+
+    public static Font bold(float size) {
+        return new Font(FAMILY, Font.BOLD, Math.round(size));
+    }
+
+    public static JLabel label(String text, float size, Color color, boolean bold) {
+        JLabel label = new JLabel(text);
+        label.setFont(bold ? bold(size) : font(size));
+        label.setForeground(color);
+        return label;
+    }
+
+    public static JButton primaryButton(String text) {
+        RoundedButton button = new RoundedButton(text, PRIMARY, Color.WHITE, 12);
+        button.setPreferredSize(new Dimension(button.getPreferredSize().width + 28, 44));
+        return button;
+    }
+
+    public static JButton navyButton(String text) {
+        RoundedButton button = new RoundedButton(text, NAVY, Color.WHITE, 12);
+        button.setPreferredSize(new Dimension(button.getPreferredSize().width + 28, 44));
+        return button;
+    }
+
+    public static JButton softButton(String text) {
+        RoundedButton button = new RoundedButton(text, PRIMARY_SOFT, PRIMARY, 12);
+        button.setBorder(BorderFactory.createLineBorder(PRIMARY, 1, true));
+        button.setPreferredSize(new Dimension(button.getPreferredSize().width + 24, 40));
+        return button;
+    }
+
+    public static JButton ghostButton(String text) {
+        RoundedButton button = new RoundedButton(text, CARD, MUTED, 12);
+        button.setBorder(BorderFactory.createLineBorder(BORDER, 1, true));
+        button.setPreferredSize(new Dimension(button.getPreferredSize().width + 24, 40));
+        return button;
+    }
+
+    public static JButton dangerButton(String text) {
+        RoundedButton button = new RoundedButton(text, DANGER_SOFT, DANGER, 12);
+        button.setBorder(BorderFactory.createLineBorder(DANGER, 1, true));
+        button.setPreferredSize(new Dimension(button.getPreferredSize().width + 24, 40));
+        return button;
+    }
+
+    public static void styleInput(JComponent field) {
+        field.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(BORDER, 1, true),
+                new EmptyBorder(6, 10, 6, 10)));
+        field.setBackground(CARD);
+        field.setFont(font(14));
+    }
+
+    public static RoundedPanel card() {
+        RoundedPanel panel = new RoundedPanel(CARD, 16);
+        panel.setBorder(new EmptyBorder(16, 16, 16, 16));
+        return panel;
+    }
+
+    public static JLabel pill(String text, Color fg, Color bg) {
+        return new Pill(text, fg, bg);
+    }
+
+    public static Color statusColor(String status) {
+        return switch (status) {
+            case "BARU", "MENUNGGU_BAYAR" -> WARNING;
+            case "DIPROSES" -> PRIMARY;
+            case "SIAP", "LUNAS" -> SUCCESS;
+            case "DIAMBIL" -> MUTED;
+            case "DIBATALKAN", "GAGAL" -> DANGER;
+            default -> MUTED;
+        };
+    }
+
+    public static Color statusSoft(String status) {
+        return switch (status) {
+            case "BARU", "MENUNGGU_BAYAR" -> WARNING_SOFT;
+            case "DIPROSES" -> PRIMARY_SOFT;
+            case "SIAP", "LUNAS" -> SUCCESS_SOFT;
+            case "DIBATALKAN", "GAGAL" -> DANGER_SOFT;
+            default -> new Color(0xEE, 0xF1, 0xF5);
+        };
+    }
+
+    public static String rupiah(java.math.BigDecimal nilai) {
+        return "Rp" + String.format("%,.0f", nilai);
+    }
+
+    /** Panel dengan sudut membulat dan latar solid. */
+    public static class RoundedPanel extends JPanel {
+        private final Color fill;
+        private final int arc;
+
+        public RoundedPanel(Color fill, int arc) {
+            this.fill = fill;
+            this.arc = arc;
+            setOpaque(false);
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON);
+            g2.setColor(fill);
+            g2.fillRoundRect(0, 0, getWidth(), getHeight(), arc, arc);
+            g2.dispose();
+            super.paintComponent(g);
+        }
+    }
+
+    /** Tombol rounded dengan efek hover sederhana. */
+    public static class RoundedButton extends JButton {
+        private final Color base;
+        private final Color hover;
+        private final int arc;
+
+        public RoundedButton(String text, Color bg, Color fg, int arc) {
+            super(text);
+            this.base = bg;
+            this.hover = campur(bg, Color.WHITE, 0.12);
+            this.arc = arc;
+            setForeground(fg);
+            setBackground(base);
+            setFont(bold(14));
+            setContentAreaFilled(false);
+            setFocusPainted(false);
+            setBorderPainted(false);
+            setOpaque(false);
+            setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            setBorder(new EmptyBorder(10, 18, 10, 18));
+            addMouseListener(new MouseAdapter() {
+                @Override
+                public void mouseEntered(MouseEvent e) {
+                    setBackground(hover);
+                }
+
+                @Override
+                public void mouseExited(MouseEvent e) {
+                    setBackground(base);
+                }
+            });
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON);
+            g2.setColor(getBackground());
+            g2.fillRoundRect(0, 0, getWidth(), getHeight(), arc, arc);
+            g2.dispose();
+            super.paintComponent(g);
+        }
+    }
+
+    /** Label kecil berbentuk pil untuk status. */
+    public static class Pill extends JLabel {
+        private final Color bg;
+
+        public Pill(String text, Color fg, Color bg) {
+            super(text);
+            this.bg = bg;
+            setForeground(fg);
+            setFont(bold(12));
+            setBorder(new EmptyBorder(4, 10, 4, 10));
+            setOpaque(false);
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON);
+            g2.setColor(bg);
+            g2.fillRoundRect(0, 0, getWidth(), getHeight(), getHeight(), getHeight());
+            g2.dispose();
+            super.paintComponent(g);
+        }
+    }
+
+    /** Tombol navigasi sidebar gelap. */
+    public static class NavButton extends JButton {
+        private boolean aktif;
+
+        public NavButton(String text) {
+            super(text);
+            setHorizontalAlignment(LEFT);
+            setFont(bold(14));
+            setForeground(new Color(0xCF, 0xD8, 0xE8));
+            setContentAreaFilled(false);
+            setFocusPainted(false);
+            setBorderPainted(false);
+            setOpaque(false);
+            setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            setBorder(new EmptyBorder(12, 18, 12, 18));
+            setMaximumSize(new Dimension(Integer.MAX_VALUE, 46));
+        }
+
+        public void setAktif(boolean aktif) {
+            this.aktif = aktif;
+            setForeground(aktif ? Color.WHITE : new Color(0xCF, 0xD8, 0xE8));
+            repaint();
+        }
+
+        public boolean isAktif() {
+            return aktif;
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            if (aktif) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                        RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(PRIMARY);
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 12, 12);
+                g2.dispose();
+            }
+            super.paintComponent(g);
+        }
+    }
+
+    /** Kartu statistik dashboard. */
+    public static class StatCard extends RoundedPanel {
+        public StatCard(String judul, String nilai, Color aksen) {
+            super(CARD, 16);
+            setLayout(new java.awt.BorderLayout(0, 6));
+            setBorder(new EmptyBorder(16, 18, 16, 18));
+            JLabel label = label(judul, 13, MUTED, false);
+            JLabel value = label(nilai, 26, aksen, true);
+            add(label, java.awt.BorderLayout.NORTH);
+            add(value, java.awt.BorderLayout.CENTER);
+        }
+    }
+
+    /** Garis pemisah tipis. */
+    public static JComponent divider() {
+        JPanel line = new JPanel();
+        line.setBackground(BORDER);
+        line.setPreferredSize(new Dimension(1, 1));
+        return line;
+    }
+
+    public static JPanel garisHorizontal() {
+        JPanel line = new JPanel();
+        line.setBackground(BORDER);
+        line.setPreferredSize(new Dimension(1, 1));
+        line.setMaximumSize(new Dimension(Integer.MAX_VALUE, 1));
+        return line;
+    }
+
+    public static void gambarGaris(Graphics2D g2, int width) {
+        g2.setStroke(new BasicStroke(1f));
+        g2.setColor(BORDER);
+        g2.drawLine(0, 0, width, 0);
+    }
+
+    private static Color campur(Color a, Color b, double rasio) {
+        int r = (int) Math.round(a.getRed() * (1 - rasio) + b.getRed() * rasio);
+        int g = (int) Math.round(a.getGreen() * (1 - rasio) + b.getGreen() * rasio);
+        int bl = (int) Math.round(a.getBlue() * (1 - rasio) + b.getBlue() * rasio);
+        return new Color(r, g, bl);
+    }
+}

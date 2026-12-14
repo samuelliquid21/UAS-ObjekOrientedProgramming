@@ -30,7 +30,7 @@ Catatan keputusan desain yang **sudah final** maupun **belum final**. Tujuannya:
 | D-16 | **Web HP & TV = halaman web**, bukan aplikasi native | DIPUTUSKAN | Native butuh Android Studio & bahasa lain; mata kuliah menilai Java/OOP |
 | D-17 | HTTP server memakai **`com.sun.net.httpserver`** bawaan JDK | DIPUTUSKAN | Nol dependency baru, cukup untuk demo |
 | D-18 | JSON ditulis manual di `api/Json.java` | DIPUTUSKAN | Menghindari dependency Jackson/Gson |
-| D-19 | **Satu proses JVM** menjalankan JavaFX + HTTP + notifier | DIPUTUSKAN | Demo cukup `mvn javafx:run` |
+| D-19 | **Satu proses JVM** menjalankan desktop **Swing + FlatLaf** + HTTP | DIPUTUSKAN | Demo cukup `./run.sh` (tanpa Maven) |
 | D-20 | **Notifikasi WhatsApp disimulasikan** (dicatat di tabel `notifikasi` + log) | DIPUTUSKAN | WhatsApp API asli butuh akun bisnis & biaya; demo tetap bisa membuktikan pengiriman |
 | D-21 | Password di-hash **PBKDF2WithHmacSHA256** + salt | DIPUTUSKAN | JDK bawaan, aman, tanpa dependency |
 | D-22 | Kiosk & web **tidak login**; identitas = nomor antrean | DIPUTUSKAN | Alur cepat, tanpa hambatan |
@@ -38,6 +38,13 @@ Catatan keputusan desain yang **sudah final** maupun **belum final**. Tujuannya:
 | D-24 | **Layar Antrean TV** read-only, hanya data publik | DIPUTUSKAN | Privasi: tanpa nomor HP, tanpa total |
 | D-25 | Pajak & komisi sebagai konstanta `AppConfig` (`PAJAK_PERSEN`, `KOMISI_PERSEN`) | DIPUTUSKAN | Hindari angka ajaib `0.10` di controller |
 | D-26 | `GrupPesanan` sebagai komposisi `Pesanan` (bukan warisan) | DIPUTUSKAN | Menjaga "1 pesanan = 1 resto" tanpa mengorbankan satu keranjang |
+| D-27 | Aset web disimpan di folder **`web/`** di root, bukan di `resources` | DIPUTUSKAN | Memisahkan jelas **desktop (Java)** vs **web (HTML/CSS/JS)**; mudah dibuka tim |
+| D-28 | Web **read-only**: katalog, tracking, papan TV. Checkout tetap di Kiosk | DIPUTUSKAN | Menghindari duplikasi logika bisnis & menghemat waktu; web bonus |
+| D-29 | Seed: **20 restoran**, **20 menu per resto (400 total)**, 21 akun asli; **tanpa transaksi dummy** | DIPUTUSKAN | Data terlihat nyata, DB bersih, admin bisa menambah data |
+| D-30 | API + web jalan di **port 8080** dalam JVM yang sama dengan desktop | DIPUTUSKAN | Satu perintah `./run.sh`; semua bisa langsung pakai |
+| D-31 | Web **per resto** (`/r/{kode}`, `/antrean/{kode}`), bukan satu halaman gabungan | DIPUTUSKAN | Resto bisa punya tautan sendiri; antrean tidak tercampur |
+| D-32 | Kolom **`web_aktif`** per resto + tombol buka/tutup di Panel Resto & Admin | DIPUTUSKAN | Resto bisa menutup website/antrean online saat tutup |
+| D-33 | Menu **CRUD dari Panel Resto** (tambah/ubah/hapus/aktif-nonaktif) | DIPUTUSKAN | Rubrik "fungsi dasar lengkap"; resto bisa kelola stok sendiri |
 
 ---
 
