@@ -468,66 +468,74 @@ Notifikasi WhatsApp berisi nomor antrean + resto + counter. Jika pelanggan melew
 
 ## 10. Pemetaan ke Implementasi
 
-### 10.1 Kiosk — `view/kiosk/`
+Aplikasi desktop adalah **satu `JFrame` dengan 4 tab** (Java Swing + FlatLaf),
+bukan FXML/CSS. Semua gaya memakai token di `view/theme/UiTheme.java`.
 
-| Layar | FXML | Controller |
-|---|---|---|
-| 1 | `kiosk-utama.fxml` | `KioskUtamaController` |
-| 2 | `kiosk-tipe-pesanan.fxml` | `KioskTipePesananController` |
-| 3 | `kiosk-menu.fxml` | `KioskMenuController` |
-| 4 | `kiosk-detail-menu.fxml` | `KioskDetailMenuController` |
-| 5 | `kiosk-keranjang.fxml` | `KioskKeranjangController` |
-| 6 | `kiosk-notifikasi.fxml` | `KioskNotifikasiController` |
-| 7 | `kiosk-metode-bayar.fxml` | `KioskMetodeBayarController` |
-| 8–9 | `kiosk-bayar-qris.fxml`, `kiosk-bayar-kartu.fxml` | `KioskBayarController` |
-| 10 | `kiosk-berhasil.fxml` | `KioskBerhasilController` |
+### 10.1 Kiosk — `view/KioskPanel.java`
 
-### 10.2 Resto — `view/resto/`
+| Layar | Implementasi |
+|---|---|
+| 1 Layar utama | `buildWelcome()` |
+| 2 Tipe pesanan | `buildTipe()` |
+| 3 Pilih resto & menu | `buildMenu()` |
+| 4 Keranjang | `buildKeranjang()` |
+| 5 Pembayaran | `buildBayar()` (QRIS / KARTU / KASIR) |
+| 6 Nomor antrean / sukses | `buildSukses()` |
 
-| Layar | FXML | Controller |
-|---|---|---|
-| Pesanan Masuk | `resto-pesanan.fxml` | `RestoPesananController` |
-| Konfirmasi Siap | `resto-konfirmasi.fxml` | `RestoKonfirmasiController` |
-| Kasir (POS) | `resto-kasir.fxml` | `RestoKasirController` |
-| Kelola Menu | `resto-menu.fxml` | `RestoMenuController` |
-| Dashboard | `resto-dashboard.fxml` | `RestoDashboardController` |
+### 10.2 Resto — `view/RestoPanel.java`
 
-### 10.3 Admin — `view/admin/`
+| Layar | Implementasi |
+|---|---|
+| Login | `buildLogin()` |
+| Dashboard | `buildDashboard()` |
+| Pesanan masuk (kanban) | `buildPesanan()` + `renderKanban()` |
+| Kasir (POS) | `buildKasir()` |
+| Kelola Menu | `buildMenu()` |
+| Toggle website | `buildSidebar()` + `ubahWeb()` |
 
-| Layar | FXML | Controller |
-|---|---|---|
-| Dashboard | `admin-dashboard.fxml` | `AdminDashboardController` |
-| Restoran | `admin-restoran.fxml` | `AdminRestoranController` |
-| Kiosk | `admin-kiosk.fxml` | `AdminKioskController` |
-| Pencairan | `admin-pencairan.fxml` | `AdminPencairanController` |
+### 10.3 Admin — `view/AdminPanel.java`
 
-### 10.4 Mobile & TV — `resources/com/mallfood/mobile/`
+| Layar | Implementasi |
+|---|---|
+| Login | `buildLogin()` |
+| Dashboard | `buildDashboard()` + `BarChart` |
+| Restoran & Website | `renderResto()` + `restoRow()` |
+| Tambah restoran / akun | `tambahResto()`, `tambahAkun()` |
+
+### 10.4 Papan Antrean — `view/AntreanPanel.java`
+
+- Pilih resto lewat `JComboBox` (per resto, tidak digabung).
+- Dua kolom: **Sedang disiapkan** dan **Siap diambil**.
+- `javax.swing.Timer` 3 detik memuat ulang antrean.
+
+### 10.5 Web & TV — folder `web/`
 
 | Layar | File |
 |---|---|
-| Tracking | `status.html` + `app.js` |
-| Antrean TV | `antrean.html` + `antrean.js` (auto-refresh) |
+| Katalog + cek status | `index.html` + `app.js` |
+| Menu + antrean per resto | `resto.html` + `app.js` |
+| Tracking per pesanan | `status.html` + `app.js` |
+| Papan antrean TV per resto | `antrean.html` + `antrean.js` (polling 3 detik) |
+| Gaya | `style.css` (Tailwind build) + `tailwind-input.css` |
 
-### 10.5 Komponen bersama
+### 10.6 Komponen bersama
 
-| Elemen | Class CSS |
+| Elemen | Implementasi |
 |---|---|
-| Sidebar navy | `.sidebar`, `.sidebar-item`, `.sidebar-item:active` |
-| Kartu | `.card`, `.card-menu`, `.card-pesanan` |
-| Kategori chip | `.chip`, `.chip:active` |
-| Badge | `.badge`, `.badge-baru`, `.badge-diproses`, `.badge-siap`, `.badge-diambil`, `.badge-batal` |
-| Tombol | `.button-primary`, `.button-secondary`, `.button-danger`, `.button-kiosk` |
-| Input | `.input`, `.input:error`, `.keypad` |
-| Nomor antrean | `.nomor-antrean` |
-| Modal | `.modal-overlay`, `.modal` |
-| Total | `.price` |
+| Sidebar navy | `UiTheme.RoundedPanel` + nav button |
+| Kartu | `UiTheme.RoundedPanel`, `UiTheme.statCard` |
+| Kategori chip / badge | `UiTheme.pill(...)` |
+| Tombol | `UiTheme.primaryButton`, `softButton`, `dangerButton` |
+| Input | `UiTheme.textField(...)` + `PlaceholderField` |
+| Nomor antrean | label besar di `KioskPanel` & `AntreanPanel` |
+| Grafik | `UiTheme.BarChart` |
 
 ---
 
 ## 11. Checklist UI
 
 - [x] Aset Figma diekspor ke `docs/resources/figma/` (22 PNG, 5 kategori).
-- [ ] Design System diterapkan di `mallfood.css` (warna, font, radius, shadow).
+- [x] Design System diterapkan di `UiTheme` (warna, font, radius, shadow).
 - [ ] Kiosk 10 layar sesuai urutan Langkah 1–5.
 - [ ] Panel resto 4 layar + dialog konfirmasi.
 - [ ] Panel admin 4 layar.

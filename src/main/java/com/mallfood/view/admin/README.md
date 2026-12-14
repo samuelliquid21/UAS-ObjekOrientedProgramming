@@ -1,14 +1,11 @@
-# view/admin/ — Layar Panel Admin (Frontend, 4 layar)
+# view/admin/ — digabung ke `AdminPanel.java`
 
-| Layar | Controller | FXML |
-|---|---|---|
-| A1 Login | `AdminLoginController` | `admin-login.fxml` |
-| A2 Dashboard | `AdminDashboardController` | `admin-dashboard.fxml` |
-| A3 Kelola Restoran & Kiosk | `AdminRestoranController`, `AdminKioskController` | `admin-restoran.fxml`, `admin-kiosk.fxml` |
-| A4 Pencairan Dana | `AdminPencairanController` | `admin-pencairan.fxml` |
+Folder ini bukan implementasi aktif. Panel admin ada di
+`src/main/java/com/mallfood/view/AdminPanel.java`:
 
-Aturan:
-- Admin **tidak** mengubah status pesanan (itu hak resto).
-- CRUD resto/menu lewat `MenuService`; rekap lewat `LaporanService`; pencairan lewat `PencairanService`.
-- Jangan menghitung omzet/komisi di controller — ambil dari service.
-- Komisi platform 10% berasal dari `AppConfig.KOMISI_PERSEN`, bukan angka di controller.
+- Login admin
+- Dashboard (stat restoran/web/menu + grafik)
+- Daftar restoran & website (cari, buka/tutup web, aktif/nonaktif)
+- Tambah restoran & tambah akun resto
+
+Styling: `view/theme/UiTheme.java`. Aturan arsitektur: `AGENTS.md`.

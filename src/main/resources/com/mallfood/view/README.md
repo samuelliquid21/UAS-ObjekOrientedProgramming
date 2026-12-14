@@ -1,13 +1,10 @@
-# resources/com/mallfood/view/ — FXML & CSS (Frontend)
+# resources/com/mallfood/view/ — tidak dipakai
 
-Isi:
-- **Kiosk** (10): `kiosk-utama.fxml`, `kiosk-tipe-pesanan.fxml`, `kiosk-menu.fxml`, `kiosk-detail-menu.fxml`, `kiosk-keranjang.fxml`, `kiosk-notifikasi.fxml`, `kiosk-metode-bayar.fxml`, `kiosk-bayar-qris.fxml`, `kiosk-bayar-kartu.fxml`, `kiosk-berhasil.fxml`
-- **Resto** (5): `resto-login.fxml`, `resto-pesanan.fxml`, `resto-konfirmasi.fxml`, `resto-kasir.fxml`, `resto-menu.fxml`, `resto-dashboard.fxml`
-- **Admin** (4): `admin-login.fxml`, `admin-dashboard.fxml`, `admin-restoran.fxml`, `admin-kiosk.fxml`, `admin-pencairan.fxml`
-- `mallfood.css` — semua gaya (design system v4)
+Aplikasi desktop memakai **Java Swing**, bukan FXML/CSS. Tidak ada file `.fxml`
+atau `mallfood.css` di sini.
 
-Aturan:
-- FXML = layout; CSS = gaya; kode Java di `view/`.
-- Nama `fx:id` dipakai controller; jangan menaruh logika di FXML.
-- Palet/komponen: `docs/ui-design.md` bagian 3 & 10.
-- Kelas wajib ada: `.sidebar`, `.chip`, `.badge-*`, `.nomor-antrean`, `.keypad`, `.modal`.
+Styling desktop terpusat di:
+
+- `src/main/java/com/mallfood/view/theme/UiTheme.java` — token warna, font, tombol, pill, stat card, `BarChart`, `RoundedPanel`.
+
+Panduan desain: `docs/ui-design.md`.

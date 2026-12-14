@@ -30,3 +30,6 @@ Thumbs.db
 # ==== Log & dump lokal ====
 *.log
 *.sql.bak
+
+# ==== Lock file LibreOffice ====
+.~lock.*#

@@ -91,8 +91,8 @@ Semua memakai **satu `AppContext`** dan **satu pool koneksi**.
 | Bisnis | `service/` | Validasi, orkestrasi, transaksi, otorisasi | model, repository, exception |
 | Data | `repository/` | SQL via `PreparedStatement` | model, exception |
 | Realtime | `realtime/` | `LISTEN/NOTIFY` → callback | model, app |
-| Klien desktop | `view/kiosk|resto|admin/` | FXML + Controller | service, model, exception |
-| Klien web | `api/` + `resources/.../mobile/` | HTTP handler + aset web | service, model, exception |
+| Klien desktop | `view/` | Panel Swing + `theme/UiTheme` | service, model, exception |
+| Klien web | `api/` + `web/` | HTTP handler + aset web (Tailwind) | service, model, exception |
 
 **Aturan keras:** `model/` tidak boleh meng-import `Swing`, `java.sql`, atau `com.sun.net.httpserver`.
 

@@ -179,7 +179,7 @@ Legenda: `[ ]` belum, `[~]` jalan, `[x]` selesai. **Dep** = harus selesai dulu.
 - [ ] `GrupPesanan` → `Pesanan` composition (multi-resto)
 - [ ] `MetodePembayaran` interface + **3** implementasi
 - [ ] Pajak 10% & komisi 10% sebagai konstanta, bukan angka ajaib
-- [ ] Tidak ada import `javafx`/`java.sql`/`com.sun.net.httpserver`
+- [ ] Tidak ada import `javax.swing`/`java.sql`/`com.sun.net.httpserver`
 
 ### `repository/`
 - [ ] 9 interface + 9 impl JDBC

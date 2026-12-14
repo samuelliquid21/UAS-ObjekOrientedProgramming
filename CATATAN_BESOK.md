@@ -7,7 +7,7 @@
 - **Database:** 20 restoran, 400 menu (20 per resto), 21 akun, 3 kiosk, **0 transaksi dummy**.
 - **Backend A2:** repository + query tracking/antrean + `TrackingService` + `api/ApiServer` + `api/Json`.
 - **Web:** `web/` — index, **resto.html per resto** (`/r/R01`), status, antrean TV per resto (`/antrean/R01`).
-- **Desktop:** 4 tab (Kiosk 5 langkah, Panel Resto: dashboard/kanban/kasir/kelola menu + toggle web, Panel Admin, Layar Antrean).
+- **Desktop:** 4 tab (Kiosk 5 langkah, Panel Resto: dashboard/kanban/kasir/kelola menu + toggle web, Panel Admin, Antrean).
 - **Fitur baru:** web_aktif per resto, menu CRUD, 20 menu/resto, kasir POS, notifikasi pesanan baru.
 - **Build:** `./run.sh` → compile OK, desktop + API port 8080 jalan.
 - **Teruji:** login 20 akun, 400 menu, checkout E2E, tracking, antrean per resto, web toggle, menu CRUD, UI smoke headless.
@@ -18,7 +18,7 @@
 2. **Laporan** — narasi kode, OOP, 5 SOLID, ERD, pembagian tugas.
 3. **Slide + video** — Reyhan; semua anggota tampil.
 4. **Update tracker** `CTA_Tracker_PBO.xlsx` (masih stale).
-5. **Review UI di layar asli** (font/ukuran) + koreksi teks laporan yang masih menyebut JavaFX.
+5. **Review UI di layar asli** (font/ukuran) dan pastikan screenshot final untuk laporan.
 6. **Submit LeADS** — sebelum 18/12/2026 23.59 WIB.
 
 ## Cara Lanjut (command)

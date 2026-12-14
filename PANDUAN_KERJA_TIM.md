@@ -58,7 +58,7 @@ bash database/setup-db.sh
 ./run.sh
 ```
 
-Aplikasi terbuka dengan **4 tab**: Kiosk, Panel Resto, Panel Admin, Layar Antrean. Web per resto: `http://localhost:8080/r/R01`, antrean: `/antrean/R01`.
+Aplikasi terbuka dengan **4 tab**: Kiosk, Panel Resto, Panel Admin, Antrean. Web per resto: `http://localhost:8080/r/R01`, antrean: `/antrean/R01`.
 
 ### Akun login
 | Akun | Password | Masuk sebagai |

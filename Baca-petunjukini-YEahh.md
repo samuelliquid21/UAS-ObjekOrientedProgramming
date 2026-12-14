@@ -104,8 +104,8 @@
   * `model/Restoran.java`, `model/Kiosk.java`, `model/ItemKeranjang.java`
   * `model/GrupPesanan.java` (Core), `model/Pesanan.java` (Core)
   * `model/MetodePembayaran.java` (interface), `model/PembayaranQRIS.java`, `model/PembayaranKartu.java`, `model/PembayaranKasir.java`, `model/Pencairan.java`
-  * `view/kiosk/*.fxml` + `*Controller.java` (Layar 1–6)
-  * `resources/com/mallfood/mobile/` (`index.html`, `status.html`, `antrean.html`, `app.js`, `antrean.js`, `style.css`)
+  * `view/KioskPanel.java` (5 langkah kiosk)
+  * `web/` (`index.html`, `resto.html`, `status.html`, `antrean.html`, `app.js`, `antrean.js`, `style.css`)
 
 #### 📅 Roadmap Pengerjaan:
 * **Hari 1:** Selesaikan 8 enum → `MenuItem` + `Makanan` + `Minuman` + `Tambahan`.
@@ -114,30 +114,30 @@
 * **Langkah Selanjutnya:** Kerjakan UI Kiosk layar 1–6, dilanjutkan tampilan Web Mobile + Web TV.
 
 #### ✅ Kriteria Selesai & Pantangan:
-* **Selesai Jika:** Package `model/` **TIDAK MEMILIKI** import dari `javafx.*`, `java.sql.*`, maupun `com.sun.net.httpserver.*`. Adanya satu saja import tersebut dapat merusak arsitektur.
+* **Selesai Jika:** Package `model/` **TIDAK MEMILIKI** import dari `javax.swing.*`, `java.sql.*`, maupun `com.sun.net.httpserver.*`. Adanya satu saja import tersebut dapat merusak arsitektur.
 * 💡 **Prinsip Utama Data:** Satu `GrupPesanan` berisi banyak `Pesanan`. Satu `Pesanan` = spesifik untuk satu resto. Jangan sampai terbalik!
 
 ---
 
 ### 💻 4. Reyhan — A4 (Desktop Resto/Admin)
 * **Branch:** `feat/a4-desktop`
-* **Interaksi Sistem:** Berbicara ke **JavaFX UI**. Mengelola 9 layar UI + Design System aplikasi.
+* **Interaksi Sistem:** Berbicara ke **Java Swing + FlatLaf**. Mengelola panel Resto/Admin/Antrean + Design System aplikasi.
 * **Daftar File:**
-  * `view/MainApp.java`, `view/ScreenManager.java`, `view/Sesi.java`
-  * `view/resto/*.fxml` + `*Controller.java` (5 layar)
-  * `view/admin/*.fxml` + `*Controller.java` (4 layar)
-  * `view/kiosk/*.fxml` + `*Controller.java` (Layar 7–10, limpahan dari Amel)
-  * `view/components/*.java`
-  * `resources/com/mallfood/view/mallfood.css`
+  * `view/RestoPanel.java` (login, dashboard, pesanan, kasir, kelola menu)
+  * `view/AdminPanel.java` (login, dashboard, restoran & website)
+
+  * `view/AntreanPanel.java` (papan antrean TV per resto)
+  * `view/theme/UiTheme.java` (token & komponen Swing)
+  * `view/KioskPanel.java` (bantuan polish layar 7–10)
 
 #### 📅 Roadmap Pengerjaan:
-* **Hari 1 (Wajib Selesai):** Buat `mallfood.css` secara lengkap — warna Navy `#12306B`, Primary `#1F5FD0`, border radius, shadow, dan badge status. Kerjakan CSS ini dulu agar UI tidak perlu dirombak ulang di pertengahan jalan.
-* **Hari 2:** Selesaikan `MainApp` + `ScreenManager` + `Sesi` (menunggu `pom.xml` dari Sardenggan).
+* **Hari 1 (Wajib Selesai):** Rapikan `view/theme/UiTheme.java` — warna Navy `#12306B`, Primary `#1F5FD0`, radius, shadow, dan pill status. Kerjakan tema ini dulu agar UI konsisten.
+* **Hari 2:** Selesaikan kerangka `RestoPanel` + `AdminPanel` (login → dashboard).
 * **Hari 3:** Selesaikan layar Login Resto + Login Admin.
-* **Langkah Selanjutnya:** Papan resto 3 kolom → konfirmasi pesanan siap → kasir POS → kelola menu → 4 layar Admin.
+* **Langkah Selanjutnya:** Papan resto 3 kolom → konfirmasi pesanan siap → kasir POS → kelola menu → dashboard Admin.
 
 #### ✅ Kriteria Selesai & Pantangan:
-* **Selesai Jika:** Login resto masuk ke papan 3 kolom, tombol "Tandai Siap" memanggil method dari `OrderService` (bukan query SQL langsung), dan tabel pencairan menampilkan hitungan komisi 10% yang didapat dari `LaporanService`.
+* **Selesai Jika:** Login resto masuk ke papan 3 kolom, tombol "Tandai siap" memanggil `OrderService` (bukan query SQL langsung), dan dashboard admin menampilkan statistik dari service (bukan hitung manual).
 * 🚫 **DILARANG:** Menghitung total harga/pajak di dalam Controller, serta DILARANG menjalankan query `SELECT` di Controller!
 
 ---

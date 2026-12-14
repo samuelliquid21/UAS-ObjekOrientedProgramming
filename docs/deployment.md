@@ -1,6 +1,6 @@
 # Deployment & Demo — MallFood
 
-Sistem ini punya **5 tampilan** dalam **satu proses JVM**: JavaFX (kiosk, panel resto, panel admin) + HTTP server (web HP & layar TV). "Deployment" = menyiapkan mesin demo, build, dan menjalankan skenario 5 tampilan, termasuk **demo notifikasi ke HP + layar TV**.
+Sistem ini punya **5 tampilan** dalam **satu proses JVM**: **Java Swing** (Kiosk, Panel Resto, Panel Admin, tab Antrean) + **HTTP server** (web HP & papan TV). "Deployment" = menyiapkan satu laptop demo + satu database, lalu menjalankan skenario 5 tampilan.
 
 ---
 
@@ -8,11 +8,11 @@ Sistem ini punya **5 tampilan** dalam **satu proses JVM**: JavaFX (kiosk, panel 
 
 | Konteks | Aksi |
 |---|---|
-| Pengembangan | `mvn javafx:run` di laptop masing-masing |
+| Pengembangan | `./run.sh` di laptop masing-masing |
 | Demo/penilaian | Build & jalankan di **satu laptop** + **satu database** |
 | Web HP | HP membuka `http://<IP-laptop>:8080` lewat Wi-Fi yang sama |
-| Layar TV | TV/monitor kedua membuka `http://<IP-laptop>:8080/antrean` |
-| Realtime | Semua tampilan terhubung ke **DB yang sama** |
+| Papan TV | Monitor/TV kedua membuka `http://<IP-laptop>:8080/antrean/R01` |
+| Sinkronisasi | Semua tampilan membaca **DB yang sama**; web & panel memuat ulang tiap ±3 detik |
 
 > "Server" = PostgreSQL + HTTP server bawaan aplikasi. Tidak ada deployment web terpisah.
 
@@ -22,14 +22,14 @@ Sistem ini punya **5 tampilan** dalam **satu proses JVM**: JavaFX (kiosk, panel 
 
 ### Opsi A — PostgreSQL lokal (paling mudah, offline)
 - Jalankan PostgreSQL di laptop demo.
-- Semua tampilan memakai `DB_HOST=localhost`.
+- Semua tampilan memakai URL default `jdbc:postgresql://localhost:5432/mallfood_db`.
 - **Prasyarat:** laptop demo sudah ter-setup (lihat `setup-dev.md`).
 
 ### Opsi B — PostgreSQL cloud (Neon / Supabase / Railway)
-- Buat instance, salin host/port/db/user/password.
-- Set `DB_SSLMODE=require`.
+- Buat instance, salin URL JDBC + user/password.
+- Set `MALLFOOD_DB_URL`, `MALLFOOD_DB_USER`, `MALLFOOD_DB_PASSWORD`.
 - Cocok bila anggota demo dari laptop berbeda.
-- **Jangan** commit kredensial; isi lewat `.env` lokal.
+- **Jangan** commit kredensial.
 
 ---
 
@@ -38,45 +38,31 @@ Sistem ini punya **5 tampilan** dalam **satu proses JVM**: JavaFX (kiosk, panel 
 ### 3.1 Dari source (disarankan saat penilaian)
 ```bash
 git pull
-mvn -q clean javafx:run
+./run.sh
 ```
 
-Saat aplikasi start, akan muncul:
+Saat aplikasi start, akan muncul **satu jendela Swing dengan 4 tab**: **Kiosk**, **Panel Resto**, **Panel Admin**, **Antrean**. Di terminal/log:
 
 ```
-[INFO] Database terhubung
-[INFO] HTTP server aktif di http://0.0.0.0:8080
-[INFO] Order notifier aktif di channel pesanan_channel
-[INFO] JavaFX siap
+Web + API: http://localhost:8080
 ```
 
-### 3.2 Mode kiosk / resto / admin
-
-Aplikasi membuka **jendela pemilih mode** saat start:
-
-```
-┌────────────────────────────────────┐
-│  Pilih Mode                        │
-│  [ Kiosk ]  [ Resto ]  [ Admin ]   │
-└────────────────────────────────────┘
-```
-
-Bisa juga lewat argumen:
-
+### 3.2 Menjalankan dengan database lain
 ```bash
-mvn -q javafx:run -Djavafx.args="--kiosk"
-mvn -q javafx:run -Djavafx.args="--resto"
-mvn -q javafx:run -Djavafx.args="--admin"
+export MALLFOOD_DB_URL="jdbc:postgresql://localhost:5432/mallfood_db"
+export MALLFOOD_DB_USER="mallfood"
+export MALLFOOD_DB_PASSWORD="ganti_password_lokal"
+export MALLFOOD_BASE_URL="http://192.168.1.10:8080"   # opsional
+./run.sh
 ```
 
-> Untuk demo realtime, jalankan **dua instance** di terminal berbeda: satu `--kiosk`, satu `--resto`. (Satu instance juga boleh, ganti mode lewat menu.)
+> Tab desktop dipakai bergantian. Untuk demo realtime, cukup satu instance: pesan di tab **Kiosk**, lalu pindah ke tab **Panel Resto**.
 
-### 3.3 Build jar (opsional)
+### 3.3 Build kelas saja (tanpa menjalankan)
 ```bash
-mvn -q clean package
-java --module-path "$JAVAFX_LIB" \
-     --add-modules javafx.controls,javafx.fxml \
-     -jar target/mallfood.jar --kiosk
+CP="lib/flatlaf.jar:lib/postgresql.jar"
+find src/main/java -name '*.java' > out/sources.txt
+javac --add-modules jdk.httpserver -encoding UTF-8 -cp "$CP" -d out @out/sources.txt
 ```
 
 ---
@@ -93,36 +79,34 @@ java --module-path "$JAVAFX_LIB" \
    ```
 3. Buka di browser HP:
    ```
-   http://192.168.1.10:8080
+   http://192.168.1.10:8080/
    ```
 4. Jika tidak bisa dibuka:
    - Cek firewall: izinkan port `8080`.
-   - Cek `APP_HOST=0.0.0.0` di `.env` (jangan `127.0.0.1`).
    - Coba dari laptop dulu: `curl http://localhost:8080/api/resto`.
 
-### 4.2 Layar Antrean TV
-1. Sambungkan TV/monitor kedua ke laptop (HDMI) atau buka di HP/tablet.
-2. Buka browser fullscreen (F11):
+### 4.2 Papan TV / Layar Antrean
+1. Sambungkan TV/monitor kedua (HDMI) atau buka di tablet.
+2. Buka browser fullscreen (F11) ke antrean **per resto**:
    ```
-   http://192.168.1.10:8080/antrean
+   http://192.168.1.10:8080/antrean/R01
    ```
-3. Halaman auto-refresh 3 detik / SSE — tidak perlu disentuh.
+3. Halaman memuat ulang otomatis tiap 3 detik — tidak perlu disentuh.
 
-> **Catatan notifikasi:** Web Notification di HP hanya muncul jika halaman **masih terbuka** (tab aktif atau di background). Notifikasi WhatsApp **disimulasikan** (dicatat di tabel `notifikasi`). Saat demo, jelaskan hal ini dan tunjukkan layar TV + badge status sebagai bukti utama.
+> **Catatan:** notifikasi WhatsApp **disimulasikan** (dicatat di tabel `notifikasi`). Bukti utama demo adalah perubahan kartu di papan TV dan halaman status web.
 
 ---
 
 ## 5. Persiapan Data Demo
 
 - Jalankan `database/schema.sql` + `database/seed.sql`.
-- Pastikan ada **6 resto**, menu dengan stok cukup, dan **2 unit kiosk**.
+- Kondisi seed: **20 restoran**, **400 menu** (20 per resto), **21 akun**, **0 transaksi**.
 - Akun demo:
 
 | Username | Password | Peran |
 |---|---|---|
-| `admin` | (lihat seed) | Admin |
-| `resto01` | (lihat seed) | Resto R01 |
-| `resto02` | (lihat seed) | Resto R02 |
+| `admin` | `admin123` | Admin |
+| `resto01` … `resto20` | `resto123` | Resto R01 … R20 |
 
 - (Opsional) Reset data pesanan sebelum demo:
   ```sql
@@ -134,58 +118,54 @@ java --module-path "$JAVAFX_LIB" \
 ## 6. Skenario Demo (urutan yang disarankan)
 
 ### Bagian 1 — Kiosk 5 langkah (3 menit)
-1. Buka mode **Kiosk** → Layar Utama (6 resto, [Mulai pesan]).
-2. **Langkah 1**: pilih **Bawa pulang**.
-3. **Langkah 2**: pilih **Geprek Bu Rina** → tambah **Nasi Ayam Geprek** (level sedang, +telur) → pindah ke **Kopi Sore** → tambah **Kopi Susu**.
+1. Tab **Kiosk** → Layar utama → **[Mulai pesan]**.
+2. **Langkah 1**: pilih **Bawa Pulang** (atau Makan di Sini).
+3. **Langkah 2**: pilih **Muyami Sushi (R01)** → tambah **Salmon Nigiri** / **California Roll**; pindah ke **Sakura Ramen (R02)** → tambah **Shoyu Ramen**.
 4. **Langkah 3**: tunjukkan keranjang **dua resto**, subtotal, **pajak 10%**, total.
-5. **Langkah 4**: isi nomor WhatsApp (opsional) atau [Lewati].
-6. **Langkah 5**: pilih **QRIS** → [Saya sudah bayar].
-7. Tunjukkan **nomor antrean `A-024`** besar + estimasi per resto.
+5. **Langkah 4**: pilih **QRIS** (atau KARTU / KASIR) → bayar.
+6. **Langkah 5**: tunjukkan **nomor antrean** besar (mis. `A-001`) + estimasi per resto.
 
 ### Bagian 2 — Panel Resto (2 menit)
-8. Buka mode **Resto** → login `resto01`.
-9. Tunjukkan kartu pesanan **muncul otomatis** di kolom **Baru**.
-10. Tekan **Terima** → pindah ke **Diproses**.
-11. Tekan **Tandai siap** → dialog konfirmasi menjelaskan efek notifikasi → **Ya**.
+7. Tab **Panel Resto** → login `resto01` / `resto123` (resto **Muyami Sushi**).
+8. Tunjukkan pesanan masuk di kolom **Baru** (madre memuat otomatis).
+9. Tekan **Terima** → pindah ke **Diproses**; lalu **Tandai siap** → **Siap diambil**.
+10. (Opsional) Tunjukkan **Kasir (POS)** dan **Kelola Menu** (tambah/ubah/nonaktifkan).
 
 ### Bagian 3 — TV + HP (2 menit)
-12. Tunjukkan **Layar Antrean TV**: `A-024` pindah dari "Sedang disiapkan" ke **"Siap diambil"** + **counter 2**.
-13. Di HP, buka `http://<IP>:8080/status.html?nomor=A-024` → kartu Geprek Bu Rina berubah **SIAP**, kartu Kopi Sore masih **Diproses**.
-14. Tunjukkan bukti notifikasi di tabel `notifikasi` (kanal WHATSAPP).
+11. Tab **Antrean** atau browser `http://<IP>:8080/antrean/R01`: nomor pindah dari **Sedang disiapkan** ke **Siap diambil**.
+12. Di HP, buka `http://<IP>:8080/status?nomor=A-001` → kartu Muyami Sushi berubah **SIAP**, kartu Sakura Ramen tetap **DIPROSES**.
+13. Tunjukkan bukti notifikasi di tabel `notifikasi` (kanal WHATSAPP).
 
 ### Bagian 4 — Admin (1 menit)
-15. Buka mode **Admin** → login.
-16. Dashboard: penjualan, pesanan, resto aktif, unit kiosk.
-17. Buka **Kelola Restoran** → ubah counter → tunjukkan TV ikut berubah pada pesanan baru.
-18. Buka **Pencairan Dana** → tunjukkan penjualan, komisi 10%, dibayarkan.
+14. Tab **Panel Admin** → login `admin` / `admin123`.
+15. Dashboard: total restoran, resto aktif, website aktif, total menu, grafik menu per kategori.
+16. Buka **Restoran & Website** → cari resto → **Buka/Tutup web** atau **Aktifkan/Nonaktifkan** → tunjukkan status web berubah.
+17. (Opsional) **Tambah restoran** / **Tambah akun resto**.
 
 ### Bagian 5 — Selesai (30 detik)
-19. Kembali ke panel resto → **Pesanan diambil** → `DIAMBIL`.
-20. Tunjukkan nomor hilang dari TV dan masuk rekap admin.
+18. Kembali ke Panel Resto → **Pesanan diambil** → status `DIAMBIL`.
+19. Tunjukkan nomor hilang dari papan TV.
 
 ---
 
-## 7. Demo Realtime Multi-Tampilan
-
-**Prasyarat:** semua tampilan memakai DB yang sama.
+## 7. Alur Data Multi-Tampilan
 
 ```
-Kiosk/HP checkout ──INSERT──► grup_pesanan + pesanan ──trigger──► pg_notify
-                                                                     │
-        ┌──────────────────────┬──────────────────────┬──────────────┤
-        ▼                      ▼                      ▼              ▼
-  Panel Resto (LISTEN)   Web HP tracking         Layar TV      Notifikasi
-  Platform.runLater      SSE / polling           auto-refresh   (simulasi)
+Kiosk / web ──checkout──► grup_pesanan + pesanan (PostgreSQL)
+                                   │
+        ┌──────────────────────────┼──────────────────────────┐
+        ▼                          ▼                          ▼
+  Panel Resto (polling)     Web HP tracking (polling)   Papan TV (polling 3 dtk)
+  ubah status               /status?nomor=...            /antrean/{kode}
 ```
 
-### Jika realtime gagal saat demo
-- Cek semua tampilan pakai DB sama (`.env`).
-- Cek trigger aktif:
-  ```sql
-  SELECT tgname FROM pg_trigger WHERE tgname = 'trg_pesanan_notify';
-  ```
-- Cek koneksi `LISTEN` tidak putus (lihat log `Order notifier aktif`).
-- **Fallback** polling 3 detik akan menampilkan perubahan walau notifikasi gagal.
+- Tidak ada SSE/websocket; semua tampilan memakai **polling ±3 detik**.
+- Panel Resto memuat ulang kanban; web status & papan TV memuat ulang data JSON dari API.
+
+### Jika tampilan tidak ikut berubah
+- Pastikan semua tampilan memakai DB yang sama (environment variable).
+- Pastikan server masih hidup: `curl http://localhost:8080/api/resto`.
+- Tunggu satu siklus polling (≤3 detik); kalau perlu refresh browser.
 
 ---
 
@@ -194,32 +174,30 @@ Kiosk/HP checkout ──INSERT──► grup_pesanan + pesanan ──trigger─�
 | Gejala | Penyebab | Solusi |
 |---|---|---|
 | HP tidak bisa buka halaman | Beda Wi-Fi / firewall | Samakan jaringan, izinkan port 8080 |
-| Halaman terbuka tapi API kosong | `APP_HOST=127.0.0.1` | Set `0.0.0.0` |
-| TV tidak menampilkan nomor | Pesanan masih `BARU`/`MENUNGGU_BAYAR` | Resto harus menekan **Terima** dulu |
-| Data tidak muncul di tampilan lain | DB berbeda | Samakan `.env` |
-| Notifikasi HP tidak muncul | Izin ditolak / tab ditutup | Minta izin saat checkout; jelaskan batasan browser |
-| Realtime telat | fallback polling | Normal; sebutkan saat demo |
-| `Connection refused` | DB mati/port salah | Start PostgreSQL, cek port |
-| SSL error (cloud) | `DB_SSLMODE` salah | Set `require` |
-| Login gagal | Password seed belum di-hash | Jalankan ulang `seed.sql` versi terbaru |
-| Total tidak sama dengan hitungan manual | Pajak 10% belum dibulatkan | Cek `GrupPesanan.hitungPajak()` |
-| Nomor antrean dobel | Dua kiosk checkout bersamaan | Pastikan lock transaksi di `OrderService` |
-| Layout berantakan | resolusi beda | Uji 1920×1080 (kiosk), 1280×800 (desktop), 390×844 (mobile) |
+| Halaman terbuka tapi data kosong | DB berbeda / kosong | Cek env DB & jalankan seed |
+| TV tidak menampilkan nomor | Pesanan masih `BARU` | Resto harus menekan **Terima** dulu |
+| Data tidak muncul di tampilan lain | DB berbeda | Samakan environment variable |
+| Web tanpa style | `web/style.css` hilang/rusak | Build ulang Tailwind (lihat `setup-dev.md` §7) |
+| `ClassNotFoundException FlatLaf` | `lib/flatlaf.jar` tidak ada | Siapkan jar (lihat `setup-dev.md` §3) |
+| `Connection refused` | DB mati/URL salah | Start PostgreSQL, cek `MALLFOOD_DB_URL` |
+| Login gagal | Password seed belum di-hash | Jalankan ulang `seed.sql` terbaru |
+| Total beda dengan hitungan manual | Pajak belum dibulatkan | Cek `GrupPesanan.hitungPajak()` |
+| Layout berantakan | resolusi beda | Uji 1920×1080 (kiosk), 1360×860 (desktop), 390×844 (mobile) |
 
 ---
 
 ## 9. Checklist Rilis Demo
 
-- [ ] DB + seed siap & teruji (11 tabel)
-- [ ] `.env` di mesin demo benar (tidak di-commit)
-- [ ] `mvn clean javafx:run` sukses
+- [ ] DB + seed siap (11 tabel, 20 resto, 400 menu)
+- [ ] `lib/flatlaf.jar` & `lib/postgresql.jar` tersedia
+- [ ] `./run.sh` sukses, jendela 4 tab tampil
 - [ ] HTTP server jalan di port 8080
-- [ ] HP bisa membuka halaman web
-- [ ] TV bisa membuka `/antrean`
+- [ ] HP bisa membuka halaman web & `/r/R01`
+- [ ] Papan TV bisa membuka `/antrean/R01`
 - [ ] Skenario bagian 6 dijalankan sekali (dry run)
-- [ ] Realtime kiosk → panel resto terbukti
-- [ ] TV + HP tracking terbukti (atau fallback polling dijelaskan)
-- [ ] Pencairan admin menampilkan komisi 10%
+- [ ] Panel Resto menerima & mengubah status pesanan
+- [ ] TV + HP tracking terbukti
+- [ ] Admin dashboard & toggle web terbukti
 - [ ] Video demo direkam (lihat `slide-outline.md`)
 - [ ] Laporan & slide siap
 - [ ] Submit LeADS sebelum **18 Des 2026 23.59 WIB**

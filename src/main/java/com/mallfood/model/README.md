@@ -12,7 +12,7 @@ Isi:
 | Keuangan | `Pencairan` |
 
 Aturan:
-- **Tidak** boleh import `javafx`, `java.sql`, atau `com.sun.net.httpserver`.
+- **Tidak** boleh import `javax.swing`, `java.sql`, atau `com.sun.net.httpserver`.
 - Encapsulation (field private + getter/setter tervalidasi).
 - Dua hierarki inheritance wajib terlihat: `MenuItem` dan `Pengguna`.
 - **`GrupPesanan` → `Pesanan` → `ItemKeranjang` adalah composition** — ini yang mewujudkan "satu keranjang, banyak resto, satu pembayaran".

@@ -25,7 +25,7 @@ Panduan kolaborasi agar 4 orang bisa kerja paralel tanpa saling merusak.
 | `database/`, `repository/`, `realtime/`, `api/` | **A2** | A2 saja |
 | `service/`, `exception/`, `app/` | **A3** | A3 saja |
 | `view/resto/`, `view/admin/`, `view/components/` | **A4** | A4 saja |
-| `resources/.../view/` (FXML + CSS) | **A4** | A4 saja |
+| `view/` (panel Swing + `theme/UiTheme`) | **A4** | A4 saja |
 | `docs/resources/figma/` | **A4** | A4 saja |
 | `pom.xml` | **A2** | hanya A2 |
 | `AppContext.java` | **A3** | hanya A3 |
@@ -46,7 +46,7 @@ Panduan kolaborasi agar 4 orang bisa kerja paralel tanpa saling merusak.
 | `feat/a1-model` | A1: model + mobile |
 | `feat/a2-data` | A2: database + repository + realtime + api |
 | `feat/a3-service` | A3: service + exception + wiring |
-| `feat/a4-ui` | A4: JavaFX + Figma |
+| `feat/a4-ui` | A4: Swing UI + Figma |
 | `fix/<nama>-<bug>` | Perbaikan |
 
 Alur singkat:
@@ -144,7 +144,7 @@ Sudah dicek oleh `.gitignore`.
 |---|---|
 | SQL di luar `repository/` | ada `SELECT`/`INSERT` di `view/`, `api/`, `service/` |
 | Logika bisnis di UI | controller menghitung total sendiri |
-| `model/` kotor | meng-import `javafx`/`java.sql`/`com.sun.net.httpserver` |
+| `model/` kotor | meng-import `javax.swing`/`java.sql`/`com.sun.net.httpserver` |
 | Password | ada plaintext di seed/kode |
 | Aturan bisnis ganda | handler API memvalidasi ulang dengan cara berbeda |
 | Build | `mvn -q clean compile` gagal |

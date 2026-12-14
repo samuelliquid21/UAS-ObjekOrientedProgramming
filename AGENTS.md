@@ -14,9 +14,9 @@ MallFood adalah **sistem self-order food court** untuk **1 mall, banyak restoran
 
 | Tampilan | Teknologi | Login |
 |---|---|---|
-| **Kiosk** (10 layar, 5 langkah) | JavaFX | tidak |
-| **Panel Resto** (5 layar) | JavaFX | ya |
-| **Panel Admin** (4 layar) | JavaFX | ya |
+| **Kiosk** (10 layar, 5 langkah) | Java Swing + FlatLaf | tidak |
+| **Panel Resto** (5 layar) | Java Swing + FlatLaf | ya |
+| **Panel Admin** (4 layar) | Java Swing + FlatLaf | ya |
 | **Web HP** (tracking pesanan) | HTML/CSS/JS via `api/` | tidak |
 | **Layar Antrean TV** | HTML/CSS/JS via `api/` | tidak |
 
@@ -40,7 +40,7 @@ Jika permintaan bertentangan dengan ini (mis. menambah kurir, menghapus nomor an
 ## 2. Arsitektur Berlapis (WAJIB)
 
 ```
-view/ (JavaFX)  ─┐
+view/ (Swing)   ─┐
                  ├─► service (bisnis) ─► repository (SQL) ─► PostgreSQL
 api/ (HTTP)     ─┘            ↑
                             model (OOP murni)
@@ -50,7 +50,7 @@ api/ (HTTP)     ─┘            ↑
 
 1. **Tidak ada logika bisnis di `view/` maupun `api/`.** Controller & handler hanya: baca input, panggil `service`, tampilkan hasil/error.
 2. **Tidak ada SQL di `view/`, `api/`, maupun `service/`.** Semua akses database lewat `repository/`.
-3. **Model (`model/`) tidak tahu database, JavaFX, maupun HTTP.** Hanya state + behavior.
+3. **Model (`model/`) tidak tahu database, Swing, maupun HTTP.** Hanya state + behavior.
 4. **Service bergantung pada abstraksi** (`MetodePembayaran` interface, `MenuItem` abstract, `*Repository` interface), bukan class konkret.
 5. **Kelima tampilan memakai service yang sama.** Kalau ada aturan bisnis yang ditulis dua kali (mis. pajak di kiosk dan di handler API), itu bug arsitektur.
 
@@ -60,7 +60,7 @@ api/ (HTTP)     ─┘            ↑
 |---|---|
 | `Controller` berisi `SELECT`/`INSERT` | SQL di view — salah |
 | `Controller` berisi `for` menghitung total/pajak | Logika bisnis di view — salah |
-| `model` meng-import `javafx`/`java.sql`/`com.sun.net.httpserver` | Model tidak murni — salah |
+| `model` meng-import `javax.swing`/`java.sql`/`com.sun.net.httpserver` | Model tidak murni — salah |
 | Handler API menghitung kembalian sendiri | Duplikasi aturan bisnis — salah |
 | `service` memanggil `Jdbc*Repository` langsung | Melanggar DIP — salah |
 | Angka `0.10` muncul di controller | Pajak/komisi hardcode — salah, pakai `AppConfig` |
@@ -72,19 +72,17 @@ api/ (HTTP)     ─┘            ↑
 | Folder | Lapisan | Isi | Tidak boleh berisi |
 |---|---|---|---|
 | `app/` | Backend | `Main`, `AppContext`, `AppConfig`, `DatabaseConfig` | Logika bisnis |
-| `model/` | Backend | `MenuItem`, `Makanan`, `Minuman`, `Tambahan`, `Restoran`, `Kiosk`, `ItemKeranjang`, `GrupPesanan`, `Pesanan`, `Pengguna`, `Admin`, `AkunResto`, `Pencairan`, `MetodePembayaran` + 3 implementasi | SQL, JavaFX, HTTP |
+| `model/` | Backend | `MenuItem`, `Makanan`, `Minuman`, `Tambahan`, `Restoran`, `Kiosk`, `ItemKeranjang`, `GrupPesanan`, `Pesanan`, `Pengguna`, `Admin`, `AkunResto`, `Pencairan`, `MetodePembayaran` + 3 implementasi | SQL, Swing, HTTP |
 | `model/enums/` | Backend | `StatusPesanan`, `StatusBayar`, `StatusPencairan`, `TipePesanan`, `TipeMenu`, `MetodeBayar`, `PeranPengguna`, `SumberPesanan` | Logika |
-| `service/` | Backend | `OrderService`, `AuthService`, `MenuService`, `LaporanService`, `PencairanService` | SQL, JavaFX, HTTP |
+| `service/` | Backend | `OrderService`, `AuthService`, `MenuService`, `AdminService`, `TrackingService` | SQL, Swing, HTTP |
 | `repository/` | Backend | interface + implementasi JDBC (`impl/`) | Logika bisnis |
 | `exception/` | Backend | `StokHabisException`, `InputTidakValidException`, `PembayaranKurangException`, `AksesDitolakException` | — |
 | `realtime/` | Backend | `OrderNotifier`, `NotifikasiListener` | — |
 | `api/` | Backend | `ApiServer`, `SseBroadcaster`, `Json`, `handler/` | Logika bisnis, SQL |
-| `view/kiosk/` | Frontend | Controller kiosk (10 layar) | Logika bisnis, SQL |
-| `view/resto/` | Frontend | Controller resto (5 layar) | Logika bisnis, SQL |
-| `view/admin/` | Frontend | Controller admin (4 layar) | Logika bisnis, SQL |
-| `view/components/` | Frontend | Komponen reusable | Logika bisnis |
-| `resources/.../view/` | Frontend | `.fxml`, `mallfood.css` | Kode Java |
-| `resources/.../mobile/` | Frontend | `index.html`, `status.html`, `antrean.html`, `app.js`, `antrean.js`, `style.css` | Logika bisnis (panggil API saja) |
+| `view/` | Frontend | `KioskPanel`, `RestoPanel`, `AdminPanel`, `AntreanPanel` (4 tab) | Logika bisnis, SQL |
+| `view/theme/` | Frontend | `UiTheme` (token warna, tipografi, komponen, `BarChart`) | Logika bisnis |
+| `util/` | Backend | `AppUrl` (URL web dinamis per resto) | Logika bisnis |
+| `web/` | Frontend | `index.html`, `resto.html`, `status.html`, `antrean.html`, `app.js`, `antrean.js`, `style.css`, `tailwind-input.css` | Logika bisnis (panggil API saja) |
 
 ---
 
@@ -101,24 +99,26 @@ api/ (HTTP)     ─┘            ↑
 
 ---
 
-## 5. Aturan JavaFX (Frontend Desktop)
+## 5. Aturan Swing (Frontend Desktop)
 
-- UI dipisah: **`.fxml` di `resources/.../view/`**, **gaya di `.css`**, **logika di `*Controller`**.
-- Controller memakai `@FXML` untuk binding; event handler hanya memanggil service.
-- **Threading**: operasi lambat (DB) tidak boleh memblokir JavaFX Application Thread. Gunakan `Task`/`Service` JavaFX atau jalankan lalu `Platform.runLater(...)` untuk update UI.
-- Validasi format input **boleh** di controller; validasi bisnis **wajib** di service.
+- Satu `JFrame` dengan `JTabbedPane` berisi **4 tab**: `KioskPanel`, `RestoPanel`, `AdminPanel`, `AntreanPanel`.
+- Styling terpusat di `view/theme/UiTheme.java` (warna, font, tombol, pill, stat card, `BarChart`, `RoundedPanel`). Jangan bikin gaya ad-hoc di panel.
+- Event handler (ActionListener/DocumentListener) hanya memanggil service lalu memperbarui komponen.
+- **Threading**: operasi lambat (DB) tidak boleh memblokir Event Dispatch Thread. Jalankan di background lalu `SwingUtilities.invokeLater(...)` untuk update UI; timer UI memakai `javax.swing.Timer`.
+- Validasi format input **boleh** di panel; validasi bisnis **wajib** di service.
 - Error ditampilkan lewat dialog/label ramah (bukan `printStackTrace`).
-- Ikuti `docs/ui-design.md` (palet navy/primary, font, spacing, komponen) — jangan bikin gaya sendiri.
-- **Kiosk**: target sentuh minimal 56 px, tanpa hover, reset sesi setelah idle, nomor antrean font 160 px.
-- **Resto/Admin**: tabel pakai `TableView` dengan `cellFactory` untuk badge status.
+- Ikuti `docs/ui-design.md` (palet navy/primary, font, spacing, komponen).
+- **Kiosk**: target sentuh minimal 56 px, tanpa hover, nomor antrean besar.
+- **Resto/Admin**: daftar/tabel memakai komponen `UiTheme`; badge status memakai `UiTheme.pill`.
+- URL web yang ditampilkan wajib lewat `AppUrl` (bukan `localhost` hardcoded).
 
 Contoh pola benar:
 
 ```java
-@FXML private void onBayar() {
+private void onBayar() {
     try {
         GrupPesanan grup = orderService.checkout(
-            keranjang, metodeTerpilih, nominalInput, noHp, TipePesanan.BAWA_PULANG,
+            keranjang, metodeTerpilih, nominal, noHp, TipePesanan.BAWA_PULANG,
             SumberPesanan.KIOSK);
         tampilkanNomorAntrean(grup);
     } catch (PembayaranKurangException | InputTidakValidException
@@ -131,11 +131,11 @@ Contoh pola benar:
 Contoh salah:
 
 ```java
-@FXML private void onBayar() {
-    double total = 0;                       // SALAH: bisnis di controller
+private void onBayar() {
+    double total = 0;                       // SALAH: bisnis di panel
     for (ItemKeranjang i : keranjang) total += i.getSubtotal();
     double pajak = total * 0.10;            // SALAH: pajak hardcode
-    // ... SQL ...                          // SALAH: SQL di controller
+    // ... SQL ...                          // SALAH: SQL di panel
 }
 ```
 
@@ -194,7 +194,7 @@ Contoh salah:
 
 ## 10. Verifikasi Sebelum Selesai
 
-1. `mvn -q clean javafx:run` berjalan (setelah `pom.xml` dibuat tim dari `docs/setup-dev.md`).
+1. `./run.sh` berjalan (lihat `docs/setup-dev.md`).
 2. Skenario kiosk: Layar Utama → tipe pesanan → menu lintas resto → keranjang (pajak 10%) → notifikasi → bayar → nomor antrean.
 3. Skenario resto: login → pesanan masuk 3 kolom → terima → tandai siap → diambil.
 4. Skenario web: buka `http://<ip>:8080` → pesan → tracking per resto → status live.

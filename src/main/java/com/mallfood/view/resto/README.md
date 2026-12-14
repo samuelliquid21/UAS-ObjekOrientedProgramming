@@ -1,19 +1,14 @@
-# view/resto/ — Layar Panel Resto (Frontend, 5 layar)
+# view/resto/ — digabung ke `RestoPanel.java`
 
-| Layar | Controller | FXML |
-|---|---|---|
-| R1 Login | `RestoLoginController` | `resto-login.fxml` |
-| R2 Pesanan Masuk (3 kolom) | `RestoPesananController` | `resto-pesanan.fxml` |
-| R3 Konfirmasi Siap (dialog) | `RestoKonfirmasiController` | `resto-konfirmasi.fxml` |
-| R4 Kasir POS | `RestoKasirController` | `resto-kasir.fxml` |
-| R5 Kelola Menu | `RestoMenuController` | `resto-menu.fxml` |
-| (Dashboard) | `RestoDashboardController` | `resto-dashboard.fxml` |
+Folder ini bukan implementasi aktif. Panel resto ada di
+`src/main/java/com/mallfood/view/RestoPanel.java`:
 
-Aturan:
-- Login lewat `AuthService`; simpan hasil di `Sesi`.
-- Daftar pesanan **hanya restonya** — filter di repository/service, bukan di UI.
-- Tiga kolom: `BARU` / `DIPROSES` / `SIAP` (+ aksi `DIAMBIL`).
-- Tombol ubah status memanggil `OrderService.ubahStatusPesanan(kode, status, sesi.getPengguna())`.
-- Kartu menampilkan **cara notifikasi pelanggan** (WhatsApp / QR HP / layar TV saja).
-- Refresh realtime lewat `NotifikasiListener` + `Platform.runLater`.
-- Kasir POS memakai `OrderService` yang sama — jangan hitung total sendiri.
+- Login resto
+- Dashboard (stat pesanan, grafik status, pesanan terbaru)
+- Pesanan masuk (kanban: Baru / Diproses / Siap diambil)
+- Kasir (POS): pilih menu, keranjang, tipe pesanan, bayar
+- Kelola menu (tambah/ubah/nonaktifkan/hapus)
+- Toggle website resto (`/r/{kode}`, `/antrean/{kode}`)
+
+Aturan: hanya pesanan restonya (otorisasi di service), ubah status lewat
+`OrderService`, refresh berkala ±3 detik.

@@ -67,7 +67,7 @@ cd /home/sardenggan/Documents/KAMPUS/Kuliah/uas-pbo/UAS-ObjekOrientedProgramming
 Perintah ini:
 1. compile semua Java,
 2. menyalakan **API + web di port 8080**,
-3. membuka jendela desktop (4 tab: Kiosk, Panel Resto, Panel Admin, Layar Antrean).
+3. membuka jendela desktop (4 tab: Kiosk, Panel Resto, Panel Admin, Antrean).
 
 Buka di browser:
 
@@ -88,4 +88,4 @@ Tes API cepat: `curl http://localhost:8080/api/resto`.
 3. **Tab Panel Admin** — login `admin` / `admin123` → ringkasan, tambah resto/akun, buka/tutup web per resto.
 4. **Web per resto** — buka `/r/R01` (menu + antrean resto itu). Kalau resto menutup web, halaman menampilkan "Website resto ditutup".
 5. **Web status** — masukkan nomor antrean tadi → lihat timeline per resto.
-6. **Layar Antrean** — tab desktop atau `/antrean/R01`, nomor muncul saat `DIPROSES` dan `SIAP`.
+6. **Antrean** — tab desktop atau `/antrean/R01`, nomor muncul saat `DIPROSES` dan `SIAP`.
