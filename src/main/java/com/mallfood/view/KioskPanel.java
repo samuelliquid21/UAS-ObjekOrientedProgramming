@@ -132,7 +132,7 @@ public class KioskPanel extends JPanel {
         kiri.setLayout(new BoxLayout(kiri, BoxLayout.Y_AXIS));
         kiri.setBorder(new EmptyBorder(0, 72, 0, 24));
 
-        JLabel brand = UiTheme.label("[NAMA FOOD COURT]", 18, new Color(0xC9, 0xD6, 0xEE), true);
+        JPanel brand = UiTheme.brandLockup("SELF-ORDER FOOD COURT", true);
         JLabel judul = UiTheme.label("Sentuh untuk", 52, Color.WHITE, true);
         JLabel judul2 = UiTheme.label("memesan", 52, Color.WHITE, true);
         JLabel sub = UiTheme.label("20 restoran, satu keranjang, satu kali bayar", 18,
@@ -473,7 +473,7 @@ public class KioskPanel extends JPanel {
         metodeBar.add(kartuMetode("QRIS", "Scan kode QR di layar"));
         metodeBar.add(kartuMetode("KARTU", "Kartu debit / kredit"));
         metodeBar.add(kartuMetode("KASIR", "Bayar tunai di kasir"));
-        metodeBar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 120));
+        metodeBar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 140));
         kiri.add(metodeBar);
         kiri.add(Box.createVerticalStrut(24));
 
@@ -497,6 +497,10 @@ public class KioskPanel extends JPanel {
         JPanel info = new JPanel();
         info.setOpaque(false);
         info.setLayout(new BoxLayout(info, BoxLayout.Y_AXIS));
+        bayarTotal.setMinimumSize(new Dimension(260, 46));
+        bayarTotal.setPreferredSize(new Dimension(260, 46));
+        bayarTotal.setMaximumSize(new Dimension(Integer.MAX_VALUE, 46));
+        bayarTotal.setHorizontalAlignment(SwingConstants.LEFT);
         info.add(UiTheme.label("Total tagihan", 16, UiTheme.MUTED, false));
         info.add(Box.createVerticalStrut(4));
         info.add(bayarTotal);
@@ -529,8 +533,12 @@ public class KioskPanel extends JPanel {
                         ? UiTheme.PRIMARY : UiTheme.BORDER, 2, true),
                 new EmptyBorder(14, 16, 14, 16)));
         kartu.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        JComponent ikon = UiTheme.paymentMark(nama);
+        ikon.setAlignmentX(Component.LEFT_ALIGNMENT);
         JLabel judul = UiTheme.label(nama, 18, UiTheme.NAVY, true);
         JLabel sub = UiTheme.label(ket, 12, UiTheme.MUTED, false);
+        kartu.add(ikon);
+        kartu.add(Box.createVerticalStrut(8));
         kartu.add(judul);
         kartu.add(Box.createVerticalStrut(4));
         kartu.add(sub);
@@ -617,6 +625,15 @@ public class KioskPanel extends JPanel {
         suksesNomor.setAlignmentX(Component.CENTER_ALIGNMENT);
         suksesTotal.setAlignmentX(Component.CENTER_ALIGNMENT);
         suksesRinci.setAlignmentX(Component.CENTER_ALIGNMENT);
+        suksesNomor.setPreferredSize(new Dimension(620, 90));
+        suksesTotal.setPreferredSize(new Dimension(620, 28));
+        suksesRinci.setPreferredSize(new Dimension(620, 24));
+        suksesNomor.setMaximumSize(new Dimension(620, 90));
+        suksesTotal.setMaximumSize(new Dimension(620, 28));
+        suksesRinci.setMaximumSize(new Dimension(620, 24));
+        suksesNomor.setHorizontalAlignment(SwingConstants.CENTER);
+        suksesTotal.setHorizontalAlignment(SwingConstants.CENTER);
+        suksesRinci.setHorizontalAlignment(SwingConstants.CENTER);
 
         JPanel notif = new JPanel(new BorderLayout());
         notif.setBackground(UiTheme.WARNING_SOFT);
@@ -662,7 +679,7 @@ public class KioskPanel extends JPanel {
         bar.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(0, 0, 1, 0, UiTheme.BORDER),
                 new EmptyBorder(14, 24, 14, 24)));
-        JLabel brand = UiTheme.label("[NAMA FOOD COURT]", 18, UiTheme.NAVY, true);
+        JPanel brand = UiTheme.brandLockup("SELF-ORDER FOOD COURT", false);
         langkahLabel.setText(langkah);
         bar.add(brand, BorderLayout.WEST);
         bar.add(langkahLabel, BorderLayout.EAST);
@@ -1082,16 +1099,27 @@ public class KioskPanel extends JPanel {
     }
 
     private boolean konfirmasi(String pesan) {
+        if (java.awt.GraphicsEnvironment.isHeadless()) {
+            return true;
+        }
         return JOptionPane.showConfirmDialog(this, pesan, "Konfirmasi",
                 JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
     }
 
     private void info(String pesan) {
+        if (java.awt.GraphicsEnvironment.isHeadless()) {
+            System.out.println("[INFO] " + pesan);
+            return;
+        }
         JOptionPane.showMessageDialog(this, pesan, "Informasi",
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
     private void error(String pesan) {
+        if (java.awt.GraphicsEnvironment.isHeadless()) {
+            System.err.println("[ERROR] " + pesan);
+            return;
+        }
         JOptionPane.showMessageDialog(this, pesan, "Gagal", JOptionPane.ERROR_MESSAGE);
     }
 }

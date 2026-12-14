@@ -239,6 +239,9 @@ public void ubahStatus(StatusPesanan baru) throws InputTidakValidException {
 - **Kelola menu (CRUD):** tambah, ubah, hapus, dan aktif/nonaktif menu dari panel resto.
 - **Data seed:** 20 restoran × 20 menu = **400 menu**, 21 akun, tanpa transaksi dummy.
 - **UI theme:** `view/theme/UiTheme.java` menyatukan warna, font, tombol, kartu statistik, dan navigasi.
+- **Logo brand:** `UiTheme.brandLockup()` + `logoMark()` menggambar monogram MallFood langsung dengan Java2D, sehingga tidak ada lagi teks placeholder `[NAMA FOOD COURT]`.
+- **Ikon pembayaran:** `UiTheme.paymentMark()` menggambar ikon QRIS, kartu, dan kasir secara vektor (tanpa emoji atau file gambar rusak).
+- **Perbaikan bug pembelian ulang:** kode pesanan sebelumnya memakai urutan yang selalu mulai dari 1 sehingga checkout kedua di resto yang sama gagal (`duplicate key`). Sekarang kode memakai `grupId`, dan nomor antrean memakai nilai maksimum hari itu, bukan `count(*)`.
 
 ---
 
@@ -254,6 +257,7 @@ Pengujian dijalankan pada 14 Desember 2026 dengan PostgreSQL lokal dan aplikasi 
 | CRUD menu + toggle web | skrip uji service | **OK** — tambah/ubah/hapus menu, `setWebAktif` |
 | UI smoke (headless) | konstruksi + login via reflection | **OK** — Kiosk/Resto/Admin/Antrean |
 | Endpoint web | `curl` | **200** — `/`, `/r/R01`, `/r/R14`, `/antrean`, `/antrean/R01`, `/status`, `/style.css`, `/app.js` |
+| Beli ulang di resto yang sama | harness UI kiosk | **OK** — 5 checkout berturut-turut (`A-001`…`A-005`) tanpa duplikat |
 | Isi database | `SELECT count(*)` | 20 resto, 400 menu, 21 akun, 0 transaksi dummy |
 
 ### 6.2 Tabel skenario
@@ -273,7 +277,8 @@ Pengujian dijalankan pada 14 Desember 2026 dengan PostgreSQL lokal dan aplikasi 
 | 12 | Tracking per resto | Web | nomor antrean | kartu per resto, status beda | Lulus |
 | 13 | Web resto ditutup | Web | toggle web off | halaman "ditutup" | Lulus |
 | 14 | Kelola menu | Resto | tambah/ubah/hapus | data berubah di DB | Lulus |
-| 15 | Nomor antrean unik | Kiosk | 2 checkout | nomor tidak dobel | Lulus (constraint + uji manual) |
+| 15 | Nomor antrean unik | Kiosk | 2 checkout | nomor tidak dobel | Lulus |
+| 16 | Beli ulang resto sama | Kiosk | 5 checkout | kode pesanan unik | Lulus (`MF-…-0001-MY` … `-0005-MY`) |
 
 ### 6.3 Kendala pengujian
 - Uji tampilan dilakukan sebagian secara *headless*; validasi visual akhir perlu dilakukan di layar asli.

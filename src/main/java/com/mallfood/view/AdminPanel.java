@@ -78,7 +78,7 @@ public class AdminPanel extends JPanel {
         kartu.setBorder(new EmptyBorder(30, 36, 30, 36));
         kartu.setPreferredSize(new Dimension(400, 340));
 
-        JLabel brand = UiTheme.label("[NAMA FOOD COURT]", 14, UiTheme.PRIMARY, true);
+        JPanel brand = UiTheme.brandLockup("FOOD COURT", false);
         JLabel judul = UiTheme.label("Panel Admin", 28, UiTheme.NAVY, true);
         JLabel sub = UiTheme.label("Kelola restoran, akun, dan website resto.",
                 13, UiTheme.MUTED, false);
@@ -203,17 +203,15 @@ public class AdminPanel extends JPanel {
         side.setLayout(new BoxLayout(side, BoxLayout.Y_AXIS));
         side.setBorder(new EmptyBorder(24, 16, 20, 16));
 
-        JLabel brand = UiTheme.label("[NAMA FOOD", 17, Color.WHITE, true);
-        JLabel brand2 = UiTheme.label("COURT]", 17, Color.WHITE, true);
+        JPanel brand = UiTheme.brandLockup("PANEL ADMIN", true);
         JLabel panel = UiTheme.label("Panel Admin", 12, new Color(0xB9, 0xC8, 0xE2), false);
         JLabel admin = UiTheme.label("Administrator", 15, Color.WHITE, true);
         admin.setBorder(new EmptyBorder(18, 4, 18, 4));
         brand.setAlignmentX(Component.LEFT_ALIGNMENT);
-        brand2.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.setAlignmentX(Component.LEFT_ALIGNMENT);
         admin.setAlignmentX(Component.LEFT_ALIGNMENT);
         side.add(brand);
-        side.add(brand2);
+        side.add(Box.createVerticalStrut(8));
         side.add(panel);
         side.add(admin);
         UiTheme.NavButton dashboard = new UiTheme.NavButton("Dashboard & Restoran");

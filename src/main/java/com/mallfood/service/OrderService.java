@@ -97,10 +97,9 @@ public class OrderService {
 
         int grupId = grupPesananRepository.simpan(grup);
         String tanggal = LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE);
-        int urutan = 1;
         for (Pesanan pesanan : perResto.values()) {
             String kodePesanan = String.format("MF-%s-%04d-%s",
-                    tanggal, urutan++, pesanan.getResto().getInisial());
+                    tanggal, grupId, pesanan.getResto().getInisial());
             pesanan.setKodePesanan(kodePesanan);
             pesanan.setGrupId(grupId);
             pesanan.setStatus(StatusPesanan.BARU);

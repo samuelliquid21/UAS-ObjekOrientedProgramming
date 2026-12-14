@@ -143,7 +143,7 @@ public class RestoPanel extends JPanel {
         kartu.setBorder(new EmptyBorder(30, 36, 30, 36));
         kartu.setPreferredSize(new Dimension(400, 360));
 
-        JLabel brand = UiTheme.label("[NAMA FOOD COURT]", 14, UiTheme.PRIMARY, true);
+        JPanel brand = UiTheme.brandLockup("FOOD COURT", false);
         JLabel judul = UiTheme.label("Panel Restoran", 28, UiTheme.NAVY, true);
         JLabel sub = UiTheme.label("Masuk dengan akun resto yang diberikan admin.",
                 13, UiTheme.MUTED, false);
@@ -217,17 +217,14 @@ public class RestoPanel extends JPanel {
         side.setLayout(new BoxLayout(side, BoxLayout.Y_AXIS));
         side.setBorder(new EmptyBorder(24, 16, 20, 16));
 
-        JLabel brand = UiTheme.label("[NAMA FOOD", 17, Color.WHITE, true);
-        JLabel brand2 = UiTheme.label("COURT]", 17, Color.WHITE, true);
+        JPanel brand = UiTheme.brandLockup("PANEL RESTO", true);
         JLabel panel = UiTheme.label("Panel Restoran", 12, new Color(0xB9, 0xC8, 0xE2), false);
         sidebarNama.setBorder(new EmptyBorder(18, 4, 0, 4));
         sidebarInfo.setBorder(new EmptyBorder(2, 4, 18, 4));
 
-        brand.setAlignmentX(Component.LEFT_ALIGNMENT);
-        brand2.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.setAlignmentX(Component.LEFT_ALIGNMENT);
         side.add(brand);
-        side.add(brand2);
+        side.add(Box.createVerticalStrut(8));
         side.add(panel);
         side.add(sidebarNama);
         side.add(sidebarInfo);

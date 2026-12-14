@@ -65,7 +65,11 @@ public class JdbcGrupPesananRepository implements GrupPesananRepository {
 
     @Override
     public int hitungHariIni() throws SQLException {
-        String sql = "SELECT count(*) FROM grup_pesanan WHERE tanggal = CURRENT_DATE";
+        String sql = """
+                SELECT COALESCE(MAX(CAST(SUBSTRING(nomor_antrean FROM 3) AS INT)), 0)
+                FROM grup_pesanan
+                WHERE tanggal = CURRENT_DATE
+                """;
         try (Connection c = KoneksiDb.getConnection();
              PreparedStatement ps = c.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {

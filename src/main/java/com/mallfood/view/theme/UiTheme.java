@@ -11,6 +11,8 @@ import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
@@ -123,6 +125,41 @@ public final class UiTheme {
         return new Pill(text, fg, bg);
     }
 
+    /** Logo MallFood tanpa file gambar: monogram pada badge membulat. */
+    public static JComponent logoMark(int size, boolean onDark) {
+        return new LogoMark(size, onDark);
+    }
+
+    /** Lockup logo + nama brand, dipakai di header/sidebar/login. */
+    public static JPanel brandLockup(String subtitle, boolean onDark) {
+        JPanel wrap = new JPanel();
+        wrap.setOpaque(false);
+        wrap.setLayout(new BoxLayout(wrap, BoxLayout.X_AXIS));
+        JComponent mark = new LogoMark(34, onDark);
+        mark.setAlignmentY(JComponent.CENTER_ALIGNMENT);
+        JPanel teks = new JPanel();
+        teks.setOpaque(false);
+        teks.setLayout(new BoxLayout(teks, BoxLayout.Y_AXIS));
+        JLabel nama = label("MallFood", 17, onDark ? Color.WHITE : NAVY, true);
+        JLabel sub = label(subtitle, 9,
+                onDark ? new Color(0xB9, 0xC8, 0xE2) : MUTED, true);
+        nama.setAlignmentX(JComponent.LEFT_ALIGNMENT);
+        sub.setAlignmentX(JComponent.LEFT_ALIGNMENT);
+        teks.add(nama);
+        teks.add(sub);
+        teks.setAlignmentY(JComponent.CENTER_ALIGNMENT);
+        wrap.add(mark);
+        wrap.add(Box.createHorizontalStrut(10));
+        wrap.add(teks);
+        wrap.setAlignmentX(JComponent.LEFT_ALIGNMENT);
+        return wrap;
+    }
+
+    /** Ikon metode pembayaran digambar vektor (tanpa emoji/file gambar). */
+    public static JComponent paymentMark(String metode) {
+        return new PaymentMark(metode);
+    }
+
     public static Color statusColor(String status) {
         return switch (status) {
             case "BARU", "MENUNGGU_BAYAR" -> WARNING;
@@ -146,6 +183,95 @@ public final class UiTheme {
 
     public static String rupiah(java.math.BigDecimal nilai) {
         return "Rp" + String.format("%,.0f", nilai);
+    }
+
+    private static class LogoMark extends JComponent {
+        private final int size;
+        private final boolean onDark;
+
+        LogoMark(int size, boolean onDark) {
+            this.size = size;
+            this.onDark = onDark;
+            setPreferredSize(new Dimension(size, size));
+            setMinimumSize(new Dimension(size, size));
+            setMaximumSize(new Dimension(size, size));
+            setOpaque(false);
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON);
+            int pad = 1;
+            g2.setColor(onDark ? Color.WHITE : NAVY);
+            g2.fillRoundRect(pad, pad, size - 2 * pad, size - 2 * pad,
+                    size / 3, size / 3);
+            g2.setColor(onDark ? NAVY : Color.WHITE);
+            g2.setFont(bold(size * 0.54f));
+            java.awt.FontMetrics fm = g2.getFontMetrics();
+            String m = "M";
+            int x = (size - fm.stringWidth(m)) / 2;
+            int y = (size - fm.getHeight()) / 2 + fm.getAscent();
+            g2.drawString(m, x, y);
+            g2.setColor(PRIMARY);
+            g2.fillOval(size - size / 3, size - size / 3, size / 7, size / 7);
+            g2.dispose();
+        }
+    }
+
+    private static class PaymentMark extends JComponent {
+        private final String metode;
+
+        PaymentMark(String metode) {
+            this.metode = metode;
+            setPreferredSize(new Dimension(46, 30));
+            setMinimumSize(new Dimension(46, 30));
+            setMaximumSize(new Dimension(46, 30));
+            setOpaque(false);
+            setAlignmentX(JComponent.LEFT_ALIGNMENT);
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON);
+            int w = getWidth();
+            int h = getHeight();
+            g2.setColor(PRIMARY_SOFT);
+            g2.fillRoundRect(0, 0, w, h, 8, 8);
+            g2.setStroke(new BasicStroke(1.4f));
+            g2.setColor(PRIMARY);
+            switch (metode) {
+                case "KARTU" -> {
+                    g2.fillRoundRect(7, 8, w - 14, h - 16, 4, 4);
+                    g2.setColor(PRIMARY_SOFT);
+                    g2.fillRect(7, 12, w - 14, 4);
+                    g2.setColor(NAVY);
+                    g2.fillRoundRect(w - 20, 19, 8, 5, 2, 2);
+                }
+                case "KASIR" -> {
+                    g2.drawRoundRect(7, 8, w - 14, h - 16, 4, 4);
+                    g2.drawOval(w / 2 - 4, h / 2 - 4, 8, 8);
+                    g2.drawLine(12, h / 2, w / 2 - 6, h / 2);
+                    g2.drawLine(w / 2 + 6, h / 2, w - 12, h / 2);
+                }
+                default -> {
+                    int s = 7;
+                    int[] xs = {8, w - 15, 8};
+                    int[] ys = {7, 7, h - 14};
+                    for (int i = 0; i < 3; i++) {
+                        g2.drawRect(xs[i], ys[i], s, s);
+                        g2.fillRect(xs[i] + 2, ys[i] + 2, s - 4, s - 4);
+                    }
+                    g2.fillRect(w / 2 + 2, h / 2 - 2, 3, 3);
+                    g2.fillRect(w / 2 + 8, h / 2 + 3, 3, 3);
+                    g2.fillRect(w / 2 + 2, h / 2 + 8, 3, 3);
+                }
+            }
+            g2.dispose();
+        }
     }
 
     /** Panel dengan sudut membulat dan latar solid. */
