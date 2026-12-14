@@ -7,6 +7,9 @@ Panduan desain antarmuka **Food Court** (self-order kiosk multi-restoran).
 **Versi:** 4.0 — mengikuti desain Figma final
 **Aset:** `docs/resources/figma/`
 
+> Catatan: Figma memakai **6 restoran** sebagai contoh desain. Data seed aplikasi
+> berisi **20 restoran**; tata letak/kartu menyesuaikan jumlah data.
+
 ---
 
 ## 1. Prinsip Desain

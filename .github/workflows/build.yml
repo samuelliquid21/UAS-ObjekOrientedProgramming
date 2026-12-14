@@ -1,0 +1,30 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Siapkan dependency
+        run: bash setup-lib.sh
+
+      - name: Compile
+        run: |
+          mkdir -p out
+          find src/main/java -name '*.java' > out/sources.txt
+          javac --add-modules jdk.httpserver -encoding UTF-8 \
+            -cp "lib/flatlaf.jar:lib/postgresql.jar" \
+            -d out @out/sources.txt

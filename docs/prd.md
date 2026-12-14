@@ -361,7 +361,7 @@ Status grup **diturunkan** dari status pesanan anaknya — tidak disimpan ganda 
 | Privasi | Tanpa PII asli | Seed fiktif; nomor HP disamarkan |
 | Privasi | TV hanya data publik | Nomor antrean + resto + counter |
 | GUI | Konsisten | Ikut `docs/ui-design.md` |
-| Portabilitas | JDK 17+ | Maven + Swing |
+| Portabilitas | JDK 17+ | `javac` / `run.sh` + Swing |
 | Ketahanan demo | Tetap jalan tanpa internet | Semua lokal, tanpa CDN wajib |
 | Aksesibilitas | Kontras ≥ 4.5:1, target sentuh ≥ 56 px | Design system |
 

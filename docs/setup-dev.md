@@ -56,21 +56,20 @@ Set `JAVA_HOME` ke JDK 17. Verifikasi `echo $JAVA_HOME`.
 
 ## 3. Siapkan dependency `lib/`
 
-`run.sh` memakai classpath `lib/flatlaf.jar:lib/postgresql.jar`. Pastikan:
+`run.sh` memakai classpath `lib/flatlaf.jar:lib/postgresql.jar`. JAR tersebut
+**tidak di-commit** karena berupa binary, tetapi tersedia script otomatis:
 
 ```bash
+bash setup-lib.sh
 ls lib
-# flatlaf.jar       ← FlatLaf 3.x
-# postgresql.jar    ← driver JDBC PostgreSQL
+# flatlaf.jar       ← FlatLaf 3.5.4
+# postgresql.jar    ← driver JDBC PostgreSQL 42.7.8
 ```
 
-Di Linux, `lib/postgresql.jar` boleh berupa symlink:
-```bash
-ln -sf /usr/share/java/postgresql-jdbc.jar lib/postgresql.jar
-```
-Unduh `flatlaf.jar` dari rilis FlatLaf, lalu letakkan di `lib/`.
+Script mengunduh dari Maven Central. Di Linux, `postgresql.jar` boleh memakai
+driver sistem (`/usr/share/java/postgresql-jdbc.jar`).
 
-> Folder `lib/` berisi binary dan **tidak ikut di-commit**. Setiap anggota menyiapkan jar sendiri.
+> `run.sh` otomatis menjalankan `setup-lib.sh` bila JAR belum ada.
 
 ---
 

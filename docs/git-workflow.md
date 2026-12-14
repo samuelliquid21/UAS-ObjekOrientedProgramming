@@ -17,22 +17,16 @@ Panduan kolaborasi agar 4 orang bisa kerja paralel tanpa saling merusak.
 
 ## 2. Kepemilikan Folder (anti-konflik)
 
-| Folder | Pemilik | Yang boleh menyentuh |
+| Folder / file | Pemilik | Yang boleh menyentuh |
 |---|---|---|
-| `model/`, `model/enums/` | **A1** | A1 saja |
-| `view/kiosk/` | **A1** | A1 saja |
-| `resources/.../mobile/` | **A1** | A1 saja |
-| `database/`, `repository/`, `realtime/`, `api/` | **A2** | A2 saja |
-| `service/`, `exception/`, `app/` | **A3** | A3 saja |
-| `view/resto/`, `view/admin/`, `view/components/` | **A4** | A4 saja |
-| `view/` (panel Swing + `theme/UiTheme`) | **A4** | A4 saja |
-| `docs/resources/figma/` | **A4** | A4 saja |
-| `pom.xml` | **A2** | hanya A2 |
-| `AppContext.java` | **A3** | hanya A3 |
-| `MainApp.java`, `ScreenManager.java`, `Sesi.java` | **A4** | hanya A4 |
-| `docs/`, `README.md`, `AGENTS.md` | Semua | per bagian, koordinasi dulu |
+| `model/`, `model/enums/` | **A1 (Amel)** | A1 saja |
+| `view/KioskPanel.java` | **A1 (Amel)** | A1 saja |
+| `database/`, `repository/`, `api/`, `web/`, `app/`, `util/`, `run.sh`, `setup-lib.sh` | **A2 (Samuel)** | A2 saja |
+| `service/`, `exception/` | **A3 (Demas)** | A3 saja |
+| `view/RestoPanel.java`, `AdminPanel.java`, `AntreanPanel.java`, `view/theme/` | **A4 (Reyhan)** | A4 saja |
+| `docs/`, `README.md`, `AGENTS.md`, `CONTRIBUTING.md` | Semua | per bagian, koordinasi dulu |
 
-**File rawan konflik** (hanya 1 pemilik): `pom.xml`, `AppContext.java`, `MainApp.java`, `mallfood.css`, `Json.java`.
+**File rawan konflik** (hanya 1 pemilik): `app/Main.java`, `app/AppContext.java`, `web/style.css`, `docs/team.md`, `CTA_Tracker_PBO.xlsx`.
 
 > Jika butuh mengubah file milik orang lain: **buat issue/chat dulu**, jangan langsung commit.
 
@@ -43,25 +37,26 @@ Panduan kolaborasi agar 4 orang bisa kerja paralel tanpa saling merusak.
 | Branch | Fungsi |
 |---|---|
 | `main` | Selalu bisa di-build |
-| `feat/a1-model` | A1: model + mobile |
-| `feat/a2-data` | A2: database + repository + realtime + api |
-| `feat/a3-service` | A3: service + exception + wiring |
-| `feat/a4-ui` | A4: Swing UI + Figma |
+| `feat/a1-amel` | A1: model + OOP + Kiosk |
+| `feat/a2-samuel` | A2: database + repository + api + web |
+| `feat/a3-demas` | A3: service + exception |
+| `feat/a4-reyhan` | A4: GUI Resto/Admin/Antrean |
 | `fix/<nama>-<bug>` | Perbaikan |
+| `docs/<topik>` | Dokumentasi |
 
 Alur singkat:
 ```bash
 git checkout main
 git pull origin main
-git checkout -b feat/a4-ui
+git checkout -b feat/a1-amel
 # ... kerja ...
-git add .
+git add <file-yang-diubah>
 git commit -m "feat(kiosk): tambah layar pembayaran"
-git push -u origin feat/a4-ui
+git push -u origin feat/a1-amel
 # buka Pull Request → review → merge ke main
 ```
 
-> Untuk proyek kecil, boleh commit langsung ke `main` **hanya** jika tim sepakat; tetap wajib `pull` dulu.
+> Jangan push langsung ke `main`. Semua perubahan masuk lewat Pull Request.
 
 ---
 
@@ -147,9 +142,9 @@ Sudah dicek oleh `.gitignore`.
 | `model/` kotor | meng-import `javax.swing`/`java.sql`/`com.sun.net.httpserver` |
 | Password | ada plaintext di seed/kode |
 | Aturan bisnis ganda | handler API memvalidasi ulang dengan cara berbeda |
-| Build | `mvn -q clean compile` gagal |
+| Build | `./run.sh` gagal |
 
-- Merge setelah lokal `mvn clean compile` sukses.
+- Merge setelah `./run.sh` sukses secara lokal.
 
 ---
 
@@ -159,5 +154,5 @@ Sudah dicek oleh `.gitignore`.
 - [ ] Hanya file terkait yang di-`add`
 - [ ] Tidak ada `.env`/secret
 - [ ] Tidak menyentuh file milik orang lain tanpa izin
-- [ ] `mvn -q clean compile` sukses
+- [ ] `./run.sh` berhasil dikompilasi/dijalankan
 - [ ] Pesan commit jelas

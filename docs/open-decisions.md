@@ -14,7 +14,7 @@ Catatan keputusan desain yang **sudah final** maupun **belum final**. Tujuannya:
 |---|---|---|---|
 | D-01 | **Pelanggan tanpa akun**; hanya resto & admin yang login | DIPUTUSKAN | Pelanggan self-service; login hanya untuk operasional |
 | D-02 | **Nomor antrean** `<HURUF>-<3 digit>` (mis. `A-024`), unik per hari | DIPUTUSKAN | Sesuai Figma; mudah dibaca dari jauh dan diucapkan |
-| D-03 | **Satu keranjang = satu grup pesanan = satu pembayaran** | DIPUTUSKAN | Sesuai Figma "6 restoran, satu keranjang, satu kali bayar" |
+| D-03 | **Satu keranjang = satu grup pesanan = satu pembayaran** | DIPUTUSKAN | Sesuai Figma "satu keranjang lintas resto, satu kali bayar" |
 | D-04 | **Satu `Pesanan` di dalam grup = satu restoran** | DIPUTUSKAN | Tiap resto punya dapur & status sendiri; menjaga composition OOP |
 | D-05 | **Pengambilan di counter restoran** (`restoran.counter`) | DIPUTUSKAN | Sesuai Figma ("ambil di counter 4", TV menampilkan `ct 2`) |
 | D-06 | **Tanpa kurir/delivery** | DIPUTUSKAN | Sesuai scope PRD |

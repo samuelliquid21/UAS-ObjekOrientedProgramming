@@ -178,7 +178,7 @@ Kiosk / web ──checkout──► grup_pesanan + pesanan (PostgreSQL)
 | TV tidak menampilkan nomor | Pesanan masih `BARU` | Resto harus menekan **Terima** dulu |
 | Data tidak muncul di tampilan lain | DB berbeda | Samakan environment variable |
 | Web tanpa style | `web/style.css` hilang/rusak | Build ulang Tailwind (lihat `setup-dev.md` §7) |
-| `ClassNotFoundException FlatLaf` | `lib/flatlaf.jar` tidak ada | Siapkan jar (lihat `setup-dev.md` §3) |
+| `ClassNotFoundException FlatLaf` | `lib/flatlaf.jar` tidak ada | Jalankan `bash setup-lib.sh` |
 | `Connection refused` | DB mati/URL salah | Start PostgreSQL, cek `MALLFOOD_DB_URL` |
 | Login gagal | Password seed belum di-hash | Jalankan ulang `seed.sql` terbaru |
 | Total beda dengan hitungan manual | Pajak belum dibulatkan | Cek `GrupPesanan.hitungPajak()` |

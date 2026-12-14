@@ -309,8 +309,8 @@ MallFood berhasil menerapkan konsep OOP pada aplikasi nyata: dua hierarki inheri
 - Class diagram: **`[ISI]`**
 - ERD: **`[ISI]`**
 - Link repo: `https://github.com/samuelliquid21/UAS-ObjekOrientedProgramming`
-- Struktur folder: lihat `STRUKTUR_PROYEK.md`
-- Pembagian tugas: lihat `PEMBAGIAN_TUGAS.md` dan `CTA_Tracker_PBO.xlsx`
+- Struktur folder & pembagian tugas: lihat [`team.md`](team.md)
+- Tracker: `../CTA_Tracker_PBO.xlsx`
 
 ---
 
@@ -322,7 +322,7 @@ MallFood berhasil menerapkan konsep OOP pada aplikasi nyata: dua hierarki inheri
 | Samuel | Database, repository, API, web, integrasi | Baseline kode/DB/web | **Selesai**; tidak ada task baru |
 | Demas | Service, exception, SOLID | ERD + narasi SOLID/exception/pengujian/keamanan | Kode selesai; dokumen **proses** |
 | Reyhan | GUI resto/admin/antrean, web/CSS | CSS + localhost + screenshot + slide + video + PDF + submit | Kode selesai; **belum** |
-| Semua | Pahami bagian, presentasi, laporan | Laporan PDF | **proses** |
+| Amel + Demas + Reyhan | Pahami bagian, presentasi, laporan | Laporan PDF | **proses** |
 
 ---
 

@@ -77,7 +77,7 @@ Semua memakai **satu `AppContext`** dan **satu pool koneksi**.
 
 | Alasan | Penjelasan |
 |---|---|
-| Kesederhanaan demo | Cukup `mvn Swing:run`, tidak perlu deploy server |
+| Kesederhanaan demo | Cukup `./run.sh`, tidak perlu deploy server |
 | Satu sumber logika | Desktop, web HP, dan TV memakai service yang sama |
 | Tanpa dependency baru | `HttpServer` sudah ada di JDK |
 | Mudah dijelaskan | Satu diagram, satu alur data |
@@ -101,15 +101,16 @@ Semua memakai **satu `AppContext`** dan **satu pool koneksi**.
 ```
 com.mallfood
 ├── app/
-│   ├── Main.java                 # start HTTP + notifier + Swing
-│   ├── AppContext.java           # wiring repository → service
+│   ├── Main.java                 # bootstrap HTTP + wiring + Swing
 │   ├── AppConfig.java            # env / .env
-│   └── DatabaseConfig.java       # DriverManager
+│   ├── DatabaseConfig.java       # DriverManager
+│   ├── SmokeTest.java
+│   └── E2ETest.java
 ├── model/
 │   ├── MenuItem.java             # abstract
 │   ├── Makanan.java
 │   ├── Minuman.java
-│   ├── Tambahan.java             # add-on (telur, keju)
+│   ├── Tambahan.java
 │   ├── Restoran.java
 │   ├── Kiosk.java
 │   ├── ItemKeranjang.java
@@ -123,21 +124,14 @@ com.mallfood
 │   ├── PembayaranQRIS.java
 │   ├── PembayaranKartu.java
 │   ├── PembayaranKasir.java
-│   └── enums/
-│       ├── StatusPesanan.java    # MENUNGGU_BAYAR, BARU, DIPROSES, SIAP, DIAMBIL, DIBATALKAN
-│       ├── StatusBayar.java      # MENUNGGU_BAYAR, LUNAS
-│       ├── StatusPencairan.java  # MENUNGGU, DIPROSES, TERKIRIM
-│       ├── TipePesanan.java      # MAKAN_DI_SINI, BAWA_PULANG
-│       ├── TipeMenu.java         # MAKANAN, MINUMAN
-│       ├── MetodeBayar.java      # QRIS, KARTU, KASIR
-│       ├── PeranPengguna.java    # ADMIN, RESTO
-│       └── SumberPesanan.java    # KIOSK, MOBILE, KASIR
+│   └── enums/                    # 8 enum domain
 ├── service/
 │   ├── OrderService.java
 │   ├── AuthService.java
 │   ├── MenuService.java
-│   ├── LaporanService.java
-│   └── PencairanService.java
+│   ├── AdminService.java
+│   ├── TrackingService.java
+│   └── PasswordUtil.java
 ├── repository/
 │   ├── RestoranRepository.java
 │   ├── MenuItemRepository.java
@@ -145,36 +139,20 @@ com.mallfood
 │   ├── PesananRepository.java
 │   ├── PembayaranRepository.java
 │   ├── PenggunaRepository.java
-│   ├── KioskRepository.java
-│   ├── NotifikasiRepository.java
-│   ├── PencairanRepository.java
+│   ├── KoneksiDb.java
 │   └── impl/                     # Jdbc*Repository
-├── exception/
-│   ├── StokHabisException.java
-│   ├── InputTidakValidException.java
-│   ├── PembayaranKurangException.java
-│   └── AksesDitolakException.java
-├── realtime/
-│   ├── OrderNotifier.java
-│   └── NotifikasiListener.java   # interface
+├── exception/                    # 4 exception kustom
 ├── api/
 │   ├── ApiServer.java
-│   ├── SseBroadcaster.java
-│   ├── Json.java
-│   └── handler/
-│       ├── KatalogHandler.java
-│       ├── PesananHandler.java
-│       ├── TrackingHandler.java
-│       ├── AntreanHandler.java
-│       └── EventHandler.java
+│   └── Json.java
+├── util/
+│   └── AppUrl.java
 └── view/
-    ├── MainApp.java
-    ├── ScreenManager.java
-    ├── Sesi.java
-    ├── kiosk/                    # 10 layar
-    ├── resto/                    # 5 layar
-    ├── admin/                    # 4 layar
-    └── components/
+    ├── KioskPanel.java
+    ├── RestoPanel.java
+    ├── AdminPanel.java
+    ├── AntreanPanel.java
+    └── theme/UiTheme.java
 ```
 
 ---
