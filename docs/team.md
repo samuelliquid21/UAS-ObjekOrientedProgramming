@@ -71,6 +71,21 @@ MallFood adalah sistem **self-order food court** untuk **1 mall, banyak restoran
 
 **Pembagian durasi presentasi:** Amel 3 menit · Demas 3 menit · Reyhan 4 menit + tanya jawab.
 
+### Perbaikan yang diketahui (14 Des)
+
+| Prioritas | Item | PIC |
+|---|---|---|
+| Tinggi | Web checkout: keranjang, tombol Tambah, `POST /api/pesanan` (API saat ini hanya GET) | Samuel |
+| Tinggi | Menu web: aksi tambah, empty state, status website resto tutup | Reyhan |
+| Tinggi | Validasi checkout & uji negatif (stok habis, bayar kurang, transisi status liar) | Demas |
+| Sedang | CSS responsive 360/768/1366 + screenshot HP | Reyhan |
+| Sedang | API: error JSON konsisten + fallback polling 3 detik | Samuel |
+| Sedang | Admin: kelola kiosk, pencairan, laporan penjualan (cek scope dulu) | Samuel |
+| Sebelum demo | Reset database ke **0 transaksi**; `E2E` membuat data uji | Samuel |
+| Dokumen | Class diagram/ERD, isi `[ISI]`, screenshot, slide, video, PDF | Amel, Demas, Reyhan |
+
+Rincian status & deadline ada di sheet **CTA** pada `CTA_Tracker_PBO.xlsx`.
+
 ---
 
 ## 3. Akun Demo
