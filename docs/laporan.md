@@ -318,10 +318,10 @@ MallFood berhasil menerapkan konsep OOP pada aplikasi nyata: dua hierarki inheri
 
 | Anggota | Tanggung jawab | Deliverable | Status |
 |---|---|---|---|
-| Amel | Model/OOP, `KioskPanel`, class diagram | Class diagram + narasi OOP | Model & kiosk selesai; diagram **belum** |
-| Samuel | Database, repository, API, web, integrasi, submit | ERD, narasi DB/web, submit LeADS | Kode selesai; ERD & submit **belum** |
-| Demas | Service, exception, SOLID | Narasi SOLID + exception | Kode selesai; narasi **proses** |
-| Reyhan | GUI resto/admin/antrean, slide, video | Slide + video + screenshot | Kode selesai; slide/video **belum** |
+| Amel | Model/OOP, `KioskPanel`, class diagram | Class diagram + tabel class + screenshot kiosk | Model & kiosk selesai; diagram **belum** |
+| Samuel | Database, repository, API, web, integrasi | Baseline kode/DB/web | **Selesai**; tidak ada task baru |
+| Demas | Service, exception, SOLID | ERD + narasi SOLID/exception/pengujian/keamanan | Kode selesai; dokumen **proses** |
+| Reyhan | GUI resto/admin/antrean, web/CSS | CSS + localhost + screenshot + slide + video + PDF + submit | Kode selesai; **belum** |
 | Semua | Pahami bagian, presentasi, laporan | Laporan PDF | **proses** |
 
 ---

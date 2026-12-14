@@ -27,17 +27,15 @@
 
 ## Sisa Pekerjaan (per 14 Des 2026)
 
-| Item | PIC utama | Bantuan | Target |
-|---|---|---|---|
-| Class diagram + tabel state/behavior/responsibility | Amel | Samuel | 15 Des |
-| ERD + screenshot database | Samuel | — | 15 Des |
-| Isi laporan: narasi kode, OOP, SOLID, pengujian, pembagian tugas | Semua | — | 16 Des |
-| Slide presentasi | Reyhan | Semua | 16 Des |
-| Video demo (semua anggota tampil) | Reyhan | Semua | 17 Des |
-| Review UI di layar asli (font/ukuran) + koreksi teks | Reyhan | Samuel | 17 Des |
-| Update tracker `CTA_Tracker_PBO.xlsx` tiap progress | Samuel | Semua | harian |
-| Commit + push branch per orang | Semua | Samuel | harian |
-| Submit LeADS (kode, laporan PDF, slide, video) | Samuel | Semua | 18 Des sebelum 23.59 |
+> Rincian lengkap per task ada di **`CTA_Tracker_PBO.xlsx` sheet “Sisa Kerja (Handoff)”**.
+> **Samuel tidak diberi task baru** — hanya support Q&A. Semua dikerjakan Amel/Demas/Reyhan.
+
+| PIC | Yang belum dikerjakan | Target |
+|---|---|---|
+| **Amel** | Class diagram + tabel state/behavior/responsibility; verifikasi narasi OOP; screenshot Kiosk 6 layar; latihan presentasi | 15–17 Des |
+| **Demas** | ERD 11 tabel + screenshot DB; narasi SOLID/exception/keamanan/kesimpulan; tabel pengujian service; latihan presentasi checkout | 15–17 Des |
+| **Reyhan** | Rapikan CSS web + hapus duplikasi media query; ganti URL palsu `mallfood.local` & localhost hardcoded; percantik web + responsive 360/768/1366; review UI layar asli; screenshot resto/admin/TV/web; slide; video; PDF; submit LeADS | 15–18 Des |
+| **Semua** | Isi nama/NIM/kelas/dosen; bersihkan `[ISI]`; latihan presentasi; rehearsal akhir | 15–18 Des |
 
 ## Aturan Kerja
 
