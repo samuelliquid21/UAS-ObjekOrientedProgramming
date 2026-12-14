@@ -15,6 +15,7 @@ import com.mallfood.model.enums.SumberPesanan;
 import com.mallfood.model.enums.TipePesanan;
 import com.mallfood.service.MenuService;
 import com.mallfood.service.OrderService;
+import com.mallfood.util.AppUrl;
 import com.mallfood.view.theme.UiTheme;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
@@ -147,7 +148,7 @@ public class KioskPanel extends JPanel {
         web.setBackground(new Color(0x1B, 0x3D, 0x7B));
         web.setForeground(Color.WHITE);
         web.setBorder(BorderFactory.createLineBorder(new Color(0x4F, 0x6E, 0xA8), 1, true));
-        web.addActionListener(e -> info("Buka http://localhost:8080/status lalu masukkan nomor antrean."));
+        web.addActionListener(e -> info("Buka " + AppUrl.base() + "/status lalu masukkan nomor antrean."));
 
         JPanel aksi = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         aksi.setOpaque(false);

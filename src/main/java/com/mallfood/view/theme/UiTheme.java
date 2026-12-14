@@ -10,6 +10,7 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.Map;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -17,6 +18,9 @@ import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextField;
+import javax.swing.ScrollPaneConstants;
 import javax.swing.border.EmptyBorder;
 
 /**
@@ -119,6 +123,63 @@ public final class UiTheme {
         RoundedPanel panel = new RoundedPanel(CARD, 16);
         panel.setBorder(new EmptyBorder(16, 16, 16, 16));
         return panel;
+    }
+
+    public static JTextField textField(String placeholder) {
+        JTextField field = new PlaceholderField(placeholder);
+        field.putClientProperty("JTextField.placeholderText", placeholder);
+        styleInput(field);
+        return field;
+    }
+
+    private static class PlaceholderField extends JTextField {
+        private final String placeholder;
+
+        PlaceholderField(String placeholder) {
+            this.placeholder = placeholder;
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            if (getText().isEmpty() && !isFocusOwner()) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setColor(MUTED);
+                g2.setFont(font(13));
+                java.awt.FontMetrics fm = g2.getFontMetrics();
+                int y = (getHeight() - fm.getHeight()) / 2 + fm.getAscent();
+                g2.drawString(placeholder, getInsets().left + 2, y);
+                g2.dispose();
+            }
+        }
+    }
+
+    public static JScrollPane scroll(JComponent view) {
+        JScrollPane pane = new JScrollPane(view);
+        pane.setBorder(BorderFactory.createEmptyBorder());
+        pane.setOpaque(false);
+        pane.getViewport().setOpaque(false);
+        pane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        pane.getVerticalScrollBar().setUnitIncrement(18);
+        return pane;
+    }
+
+    public static JPanel statCard(String judul, String nilai, String catatan, Color aksen) {
+        RoundedPanel card = new RoundedPanel(CARD, 16);
+        card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
+        card.setBorder(new EmptyBorder(16, 18, 16, 18));
+        JLabel title = label(judul, 12, MUTED, false);
+        JLabel value = label(nilai, 27, TEXT, true);
+        JLabel note = label(catatan, 11, aksen, true);
+        title.setAlignmentX(JComponent.LEFT_ALIGNMENT);
+        value.setAlignmentX(JComponent.LEFT_ALIGNMENT);
+        note.setAlignmentX(JComponent.LEFT_ALIGNMENT);
+        card.add(title);
+        card.add(Box.createVerticalStrut(7));
+        card.add(value);
+        card.add(Box.createVerticalStrut(4));
+        card.add(note);
+        return card;
     }
 
     public static JLabel pill(String text, Color fg, Color bg) {
@@ -276,13 +337,18 @@ public final class UiTheme {
 
     /** Panel dengan sudut membulat dan latar solid. */
     public static class RoundedPanel extends JPanel {
-        private final Color fill;
+        private Color fill;
         private final int arc;
 
         public RoundedPanel(Color fill, int arc) {
             this.fill = fill;
             this.arc = arc;
             setOpaque(false);
+        }
+
+        public void setFill(Color fill) {
+            this.fill = fill;
+            repaint();
         }
 
         @Override
@@ -419,6 +485,70 @@ public final class UiTheme {
             JLabel value = label(nilai, 26, aksen, true);
             add(label, java.awt.BorderLayout.NORTH);
             add(value, java.awt.BorderLayout.CENTER);
+        }
+    }
+
+    /** Grafik batang sederhana tanpa library tambahan. */
+    public static class BarChart extends JComponent {
+        private final Map<String, Integer> data;
+        private final Color warna;
+
+        public BarChart(Map<String, Integer> data, Color warna) {
+            this.data = data;
+            this.warna = warna;
+            setOpaque(false);
+            setPreferredSize(new Dimension(420, 210));
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON);
+            int w = getWidth();
+            int h = getHeight();
+            int kiri = 10;
+            int kanan = 10;
+            int atas = 12;
+            int bawah = 34;
+            int areaH = Math.max(20, h - atas - bawah);
+            int areaW = Math.max(20, w - kiri - kanan);
+            int n = Math.max(1, data.size());
+            int max = data.values().stream().max(Integer::compareTo).orElse(1);
+            int slot = areaW / n;
+            int barW = Math.max(12, Math.min(44, slot - 16));
+
+            g2.setColor(new Color(0xEC, 0xEF, 0xF4));
+            g2.setStroke(new BasicStroke(1f));
+            for (int i = 0; i <= 3; i++) {
+                int y = atas + areaH * i / 3;
+                g2.drawLine(kiri, y, w - kanan, y);
+            }
+
+            int i = 0;
+            for (Map.Entry<String, Integer> entry : data.entrySet()) {
+                int nilai = entry.getValue();
+                int tinggi = Math.max(6, (int) Math.round(areaH * (nilai / (double) max)));
+                int x = kiri + i * slot + (slot - barW) / 2;
+                int y = atas + areaH - tinggi;
+                g2.setColor(warna);
+                g2.fillRoundRect(x, y, barW, tinggi, 8, 8);
+                g2.setColor(TEXT);
+                g2.setFont(bold(11));
+                String angka = String.valueOf(nilai);
+                int tw = g2.getFontMetrics().stringWidth(angka);
+                g2.drawString(angka, x + (barW - tw) / 2, y - 6);
+                g2.setColor(MUTED);
+                g2.setFont(font(10));
+                String label = entry.getKey();
+                if (label.length() > 11) {
+                    label = label.substring(0, 10) + "…";
+                }
+                int lw = g2.getFontMetrics().stringWidth(label);
+                g2.drawString(label, x + (barW - lw) / 2, h - 12);
+                i++;
+            }
+            g2.dispose();
         }
     }
 

@@ -4,6 +4,7 @@ import com.mallfood.model.Restoran;
 import com.mallfood.repository.dto.AntreanRow;
 import com.mallfood.service.MenuService;
 import com.mallfood.service.TrackingService;
+import com.mallfood.util.AppUrl;
 import com.mallfood.view.theme.UiTheme;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -31,7 +32,7 @@ public class AntreanPanel extends JPanel {
     private final MenuService menuService;
     private final TrackingService trackingService;
     private final JComboBox<Restoran> pilihResto = new JComboBox<>();
-    private final JLabel judul = UiTheme.label("Layar Antrean", 26, Color.WHITE, true);
+    private final JLabel judul = UiTheme.label("Antrean", 32, Color.WHITE, true);
     private final JLabel info = UiTheme.label("", 13, new Color(0xB9, 0xC8, 0xE2), false);
     private final JLabel urlWeb = UiTheme.label("", 12, new Color(0x9F, 0xB3, 0xD4), false);
     private final JPanel kolomDisiapkan = new JPanel();
@@ -67,11 +68,12 @@ public class AntreanPanel extends JPanel {
         JPanel kanan = new JPanel();
         kanan.setOpaque(false);
         kanan.setLayout(new BoxLayout(kanan, BoxLayout.Y_AXIS));
-        JLabel labelResto = UiTheme.label("Pilih resto", 11,
+        JLabel labelResto = UiTheme.label("PILIH RESTO", 10,
                 new Color(0x9F, 0xB3, 0xD4), true);
         labelResto.setAlignmentX(RIGHT_ALIGNMENT);
         pilihResto.setFont(UiTheme.font(13));
-        pilihResto.setMaximumSize(new Dimension(320, 36));
+        pilihResto.setMaximumSize(new Dimension(300, 38));
+        pilihResto.setPreferredSize(new Dimension(300, 38));
         kanan.add(labelResto);
         kanan.add(pilihResto);
         bar.add(kanan, BorderLayout.EAST);
@@ -107,7 +109,7 @@ public class AntreanPanel extends JPanel {
         footer.setBackground(UiTheme.NAVY_DARK);
         footer.setBorder(new EmptyBorder(10, 28, 16, 28));
         footer.add(urlWeb, BorderLayout.WEST);
-        JLabel hint = UiTheme.label("Layar diperbarui otomatis tiap 3 detik",
+        JLabel hint = UiTheme.label("TV antrean · diperbarui otomatis tiap 3 detik",
                 11, new Color(0x7F, 0x98, 0xC4), false);
         footer.add(hint, BorderLayout.EAST);
         return footer;
@@ -130,9 +132,9 @@ public class AntreanPanel extends JPanel {
             return;
         }
         judul.setText(resto.getNama());
-        info.setText("Counter " + resto.getCounter() + " · " + resto.getJamBuka());
-        urlWeb.setText("Web resto: http://localhost:8080/r/" + resto.getKodeResto()
-                + "  ·  " + (resto.isWebAktif() ? "website aktif" : "website ditutup"));
+        info.setText("Antrean counter " + resto.getCounter() + " · " + resto.getJamBuka());
+        urlWeb.setText(AppUrl.resto(resto.getKodeResto()) + "  ·  "
+                + (resto.isWebAktif() ? "website aktif" : "website ditutup"));
         try {
             List<AntreanRow> rows = trackingService.daftarAntreanResto(resto.getKodeResto());
             List<AntreanRow> disiapkan = new ArrayList<>();
@@ -144,9 +146,9 @@ public class AntreanPanel extends JPanel {
                     disiapkan.add(row);
                 }
             }
-            isiKolom(kolomDisiapkan, disiapkan, new Color(0x1B, 0x3D, 0x7B),
+            isiKolom(kolomDisiapkan, disiapkan, new Color(0x2B, 0x5A, 0xA3),
                     Color.WHITE, "Belum ada pesanan disiapkan.");
-            isiKolom(kolomSiap, siap, Color.WHITE, UiTheme.NAVY,
+            isiKolom(kolomSiap, siap, new Color(0xF1, 0xF4, 0xFA), UiTheme.NAVY,
                     "Belum ada pesanan siap diambil.");
         } catch (SQLException ex) {
             info.setText("Gagal memuat antrean: " + ex.getMessage());
@@ -156,26 +158,36 @@ public class AntreanPanel extends JPanel {
     private void isiKolom(JPanel kolom, List<AntreanRow> rows, Color kartuBg,
                           Color teks, String kosong) {
         kolom.removeAll();
+        boolean terang = kartuBg.getRed() > 180 && kartuBg.getGreen() > 180;
         if (rows.isEmpty()) {
-            JLabel label = UiTheme.label(kosong, 16, new Color(0xB9, 0xC8, 0xE2), false);
-            label.setAlignmentX(LEFT_ALIGNMENT);
-            kolom.add(label);
+            kolom.add(Box.createVerticalGlue());
+            JPanel kosongPanel = new JPanel();
+            kosongPanel.setOpaque(false);
+            kosongPanel.setLayout(new BoxLayout(kosongPanel, BoxLayout.Y_AXIS));
+            JLabel label = UiTheme.label(kosong, 18,
+                    terang ? UiTheme.MUTED : new Color(0xB9, 0xC8, 0xE2), false);
+            label.setAlignmentX(CENTER_ALIGNMENT);
+            kosongPanel.add(label);
+            kolom.add(kosongPanel);
+            kolom.add(Box.createVerticalGlue());
         }
         for (AntreanRow row : rows) {
-            UiTheme.RoundedPanel kartu = new UiTheme.RoundedPanel(kartuBg, 16);
+            UiTheme.RoundedPanel kartu = new UiTheme.RoundedPanel(kartuBg, 18);
             kartu.setLayout(new BorderLayout());
-            kartu.setBorder(new EmptyBorder(14, 18, 14, 18));
-            kartu.setMaximumSize(new Dimension(Integer.MAX_VALUE, 90));
+            kartu.setBorder(new EmptyBorder(18, 24, 18, 24));
+            kartu.setPreferredSize(new Dimension(0, 104));
+            kartu.setMinimumSize(new Dimension(0, 104));
+            kartu.setMaximumSize(new Dimension(Integer.MAX_VALUE, 104));
             kartu.setAlignmentX(LEFT_ALIGNMENT);
-            JLabel nomor = UiTheme.label(row.nomorAntrean(), 38, teks, true);
+            JLabel nomor = UiTheme.label(row.nomorAntrean(), 46, teks, true);
             kartu.add(nomor, BorderLayout.WEST);
-            JLabel ket = UiTheme.label("counter " + row.counter(), 13,
-                    kartuBg.equals(Color.WHITE) ? UiTheme.MUTED : new Color(0xB9, 0xC8, 0xE2),
+            JLabel ket = UiTheme.label("Counter " + row.counter(), 14,
+                    terang ? UiTheme.MUTED : new Color(0xB9, 0xC8, 0xE2),
                     false);
             ket.setHorizontalAlignment(SwingConstants.RIGHT);
             kartu.add(ket, BorderLayout.EAST);
             kolom.add(kartu);
-            kolom.add(Box.createVerticalStrut(10));
+            kolom.add(Box.createVerticalStrut(12));
         }
         kolom.revalidate();
         kolom.repaint();

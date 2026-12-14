@@ -44,6 +44,35 @@ function renderList(container, items, kind) {
   });
 }
 
+let namaResto = "";
+
+async function muatNamaResto() {
+  const kode = kodeRestoDariUrl();
+  if (!kode) {
+    return;
+  }
+  try {
+    const response = await fetch("/api/resto/" + encodeURIComponent(kode),
+        { headers: { Accept: "application/json" } });
+    if (!response.ok) {
+      return;
+    }
+    const resto = await response.json();
+    namaResto = resto.nama;
+    document.title = resto.nama + " — Antrean MallFood";
+    const brand = document.querySelector(".tv-brand");
+    if (brand) {
+      brand.textContent = resto.nama;
+    }
+    const footer = document.querySelector(".tv-footer");
+    if (footer) {
+      footer.textContent = "Antrean " + resto.nama + " • Counter " + resto.counter;
+    }
+  } catch (ignored) {
+    // Nama resto opsional; antrean tetap tampil.
+  }
+}
+
 async function load() {
   try {
     const data = await fetchAntrean();
@@ -65,17 +94,7 @@ function tick() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const kode = kodeRestoDariUrl();
-  if (kode) {
-    const brand = document.querySelector(".tv-brand");
-    if (brand) {
-      brand.textContent = "MallFood · " + kode;
-    }
-    const footer = document.querySelector(".tv-footer");
-    if (footer) {
-      footer.textContent = "Antrean resto " + kode + " • ambil pesanan di counter resto";
-    }
-  }
+  muatNamaResto();
   tick();
   load();
   window.setInterval(tick, 1000);

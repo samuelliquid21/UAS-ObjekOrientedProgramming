@@ -65,4 +65,9 @@ public class Restoran {
     public boolean isWebAktif() { return webAktif; }
     public void setWebAktif(boolean webAktif) { this.webAktif = webAktif; }
     public List<MenuItem> getMenu() { return menu; }
+
+    @Override
+    public String toString() {
+        return kodeResto + " · " + nama;
+    }
 }

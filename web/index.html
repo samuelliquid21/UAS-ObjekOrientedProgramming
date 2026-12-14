@@ -3,44 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MallFood — Self Order</title>
+  <title>MallFood — Self Order Food Court</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body data-page="index">
   <header class="topbar">
-    <a class="brand" href="/">MallFood</a>
-    <nav>
-      <a href="/" class="active">Pesan</a>
-      <a href="/status">Cek Status</a>
-      <a href="/antrean">Papan Antrean</a>
-    </nav>
+    <div class="shell topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">M</span>MallFood</a>
+      <nav class="nav">
+        <a href="/" class="navlink navlink-active">Restoran</a>
+        <a href="/status" class="navlink">Cek Status</a>
+        <a href="/antrean" class="navlink">Papan Antrean</a>
+      </nav>
+    </div>
   </header>
 
-  <main class="container">
+  <main class="shell">
     <section class="hero">
-      <p class="eyebrow">Food Court Self-Order</p>
-      <h1>Pesan dari banyak resto,<br>satu nomor antrean.</h1>
-      <p class="muted">Pesan di kiosk MallFood, lalu pantau status pesananmu di sini.</p>
-      <form id="track-form" class="track-form">
-        <input id="nomor" name="nomor" placeholder="Contoh: A-001" autocomplete="off" required>
-        <button class="btn primary" type="submit">Cek Status</button>
-      </form>
+      <div>
+        <p class="eyebrow">Food Court Self-Order</p>
+        <h1 class="hero-title">Satu kiosk.<br>Dua puluh resto.<br>Satu antrean.</h1>
+        <p class="hero-sub">Pesan dari resto favoritmu di kiosk MallFood, lalu pantau status pesanan tanpa perlu antre di depan counter.</p>
+        <form id="track-form" class="track-form">
+          <input id="nomor" name="nomor" class="field" placeholder="Nomor antrean, contoh A-001" autocomplete="off" required>
+          <button class="btn-primary" type="submit">Cek Status</button>
+        </form>
+        <p class="mt-3 text-sm text-muted">Nomor antrean ada di struk setelah pembayaran.</p>
+      </div>
+      <aside class="step-card">
+        <p class="text-xs font-bold uppercase tracking-[.16em] text-white/60">Cara pesan</p>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight">Tiga langkah, beres.</h2>
+        <div class="mt-5 space-y-2.5">
+          <div class="step-row"><span class="step-num">1</span><p class="text-sm leading-relaxed">Pilih tipe pesanan dan resto di kiosk.</p></div>
+          <div class="step-row"><span class="step-num">2</span><p class="text-sm leading-relaxed">Masukkan menu dari satu atau beberapa resto.</p></div>
+          <div class="step-row"><span class="step-num">3</span><p class="text-sm leading-relaxed">Bayar sekali, lalu tunggu nomor antrean dipanggil.</p></div>
+        </div>
+      </aside>
     </section>
 
-    <section>
+    <section class="pb-12">
       <div class="section-head">
-        <h2>Restoran</h2>
-        <span id="resto-count" class="muted"></span>
+        <div>
+          <p class="eyebrow">Pilih selera</p>
+          <h2 class="section-title">Restoran di food court</h2>
+        </div>
+        <span id="resto-count" class="text-sm font-semibold text-muted"></span>
       </div>
-      <div id="resto-grid" class="grid resto-grid"></div>
+      <div id="resto-grid" class="resto-grid"></div>
     </section>
 
-    <section id="menu-section" class="menu-section hidden">
+    <section id="menu-section" class="hidden pb-12">
       <div class="section-head">
-        <h2 id="menu-title">Menu</h2>
-        <button id="menu-close" class="btn ghost" type="button">Tutup</button>
+        <h2 id="menu-title" class="section-title">Menu</h2>
+        <button id="menu-close" class="btn-ghost" type="button">Tutup</button>
       </div>
-      <div id="menu-grid" class="grid menu-grid"></div>
+      <div id="menu-grid" class="menu-grid"></div>
     </section>
   </main>
 

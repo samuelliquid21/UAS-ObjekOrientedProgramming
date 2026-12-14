@@ -8,27 +8,29 @@
 </head>
 <body data-page="status">
   <header class="topbar">
-    <a class="brand" href="/">MallFood</a>
-    <nav>
-      <a href="/">Pesan</a>
-      <a href="/status" class="active">Cek Status</a>
-      <a href="/antrean">Papan Antrean</a>
-    </nav>
+    <div class="shell topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">M</span>MallFood</a>
+      <nav class="nav">
+        <a href="/" class="navlink">Restoran</a>
+        <a href="/status" class="navlink navlink-active">Cek Status</a>
+        <a href="/antrean" class="navlink">Papan Antrean</a>
+      </nav>
+    </div>
   </header>
 
-  <main class="container narrow">
-    <section class="hero small">
+  <main class="shell-narrow py-10">
+    <section class="text-center">
       <p class="eyebrow">Tracking Pesanan</p>
-      <h1>Cek status pesananmu</h1>
-      <form id="track-form" class="track-form">
-        <input id="nomor" name="nomor" placeholder="Contoh: A-001" autocomplete="off" required>
-        <button class="btn primary" type="submit">Cek</button>
+      <h1 class="mt-2 text-4xl font-black tracking-tight text-brand-navy sm:text-5xl">Cek status pesananmu</h1>
+      <p id="status-hint" class="mx-auto mt-3 max-w-xl text-sm text-muted">Masukkan nomor antrean yang kamu terima setelah membayar.</p>
+      <form id="track-form" class="track-form mx-auto mt-6">
+        <input id="nomor" name="nomor" class="field" placeholder="Contoh: A-001" autocomplete="off" required>
+        <button class="btn-primary" type="submit">Cek Status</button>
       </form>
-      <p id="status-hint" class="muted">Masukkan nomor antrean yang kamu terima setelah membayar.</p>
     </section>
 
-    <section id="tracking" class="tracking hidden"></section>
-    <div id="empty" class="empty hidden"></div>
+    <section id="tracking" class="mt-8 hidden"></section>
+    <div id="empty" class="empty mt-8 hidden"></div>
   </main>
 
   <footer class="footer">MallFood • UAS PBO • <span id="year"></span></footer>

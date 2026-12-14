@@ -89,16 +89,18 @@ function initIndex() {
 }
 
 function restoCard(resto) {
-  const card = el("a", "card resto-card");
+  const card = el("a", "resto-card");
   card.href = resto.url || ("/r/" + resto.kode_resto);
   const top = el("div", "resto-card-top");
   top.append(el("div", "avatar", resto.inisial));
-  top.append(el("span", "badge " + (resto.web_aktif ? "status-siap" : "status-batal"),
+  top.append(el("span", resto.web_aktif ? "status-siap" : "status-batal",
       resto.web_aktif ? "Web aktif" : "Web ditutup"));
   card.append(top);
-  const body = el("div");
-  body.append(el("h3", "", resto.nama));
-  body.append(el("p", "", "Counter " + resto.counter + " • " + (resto.deskripsi || "Restoran")));
+  const body = el("div", "min-w-0");
+  body.append(el("h3", "resto-name", resto.nama));
+  body.append(el("p", "resto-meta", "Counter " + resto.counter + " • "
+      + (resto.deskripsi || "Restoran")));
+  body.append(el("span", "mt-3 inline-flex text-xs font-bold text-brand", "Lihat menu →"));
   card.append(body);
   if (!resto.web_aktif) {
     card.classList.add("closed");
@@ -129,12 +131,12 @@ function openMenu(resto) {
 }
 
 function menuCard(menu) {
-  const card = el("article", "card menu-card");
+  const card = el("article", "menu-card");
   card.append(el("span", "chip", menu.kategori));
-  card.append(el("h3", "", menu.nama));
-  card.append(el("p", "desc", menu.deskripsi || ""));
+  card.append(el("h3", "menu-name", menu.nama));
+  card.append(el("p", "menu-desc", menu.deskripsi || "Menu pilihan resto ini."));
 
-  const row = el("div", "row");
+  const row = el("div", "menu-row");
   row.append(el("span", "price", rupiah(menu.harga)));
 
   const stock = el("span", "stock", "Stok " + menu.stok);
@@ -172,7 +174,7 @@ function initResto() {
       $("#resto-desc").textContent = resto.deskripsi || "Restoran MallFood";
       $("#resto-initial").textContent = resto.inisial;
       $("#resto-counter").textContent = "Counter " + resto.counter;
-      $("#resto-web-url").textContent = "mallfood.local/r/" + resto.kode_resto;
+      $("#resto-web-url").textContent = window.location.host + "/r/" + resto.kode_resto;
 
       if (!resto.web_aktif || !resto.aktif) {
         content.classList.add("hidden");
@@ -284,9 +286,9 @@ function renderTracking(data) {
 
   const head = el("section", "tracking-head");
   const left = el("div");
-  left.append(el("p", "label", "Nomor Antrean"));
+  left.append(el("p", "eyebrow", "Nomor Antrean"));
   left.append(el("div", "nomor-antrean", data.nomor_antrean));
-  left.append(el("p", "meta", tipeLabel(data.tipe_pesanan) + " • " + statusBayarLabel(data.status_bayar)));
+  left.append(el("p", "mt-1 text-sm text-muted", tipeLabel(data.tipe_pesanan) + " • " + statusBayarLabel(data.status_bayar)));
 
   const right = el("div", "tracking-total");
   right.append(el("span", "amount", rupiah(data.total)));

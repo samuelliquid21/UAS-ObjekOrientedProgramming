@@ -111,6 +111,43 @@ public class JdbcPesananRepository implements PesananRepository {
                     hasil.add(p);
                 }
             }
+            for (Pesanan p : hasil) {
+                p.getItems().addAll(muatItem(c, p.getKodePesanan()));
+            }
+        }
+        return hasil;
+    }
+
+    private List<ItemKeranjang> muatItem(Connection c, String kodePesanan) throws SQLException {
+        String sql = """
+                SELECT mi.*, ip.jumlah, ip.catatan
+                FROM item_pesanan ip
+                JOIN menu_item mi ON mi.id = ip.menu_item_id
+                WHERE ip.kode_pesanan = ?
+                ORDER BY ip.id
+                """;
+        List<ItemKeranjang> hasil = new ArrayList<>();
+        try (PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, kodePesanan);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    var item = "MAKANAN".equals(rs.getString("tipe"))
+                            ? new com.mallfood.model.Makanan(
+                                    rs.getInt("id"), rs.getString("kode_resto"),
+                                    rs.getString("nama"), rs.getBigDecimal("harga"),
+                                    rs.getInt("stok"), rs.getString("kategori"),
+                                    rs.getString("gambar_url"), rs.getBoolean("tersedia"),
+                                    rs.getInt("level_pedas"), rs.getString("porsi"))
+                            : new com.mallfood.model.Minuman(
+                                    rs.getInt("id"), rs.getString("kode_resto"),
+                                    rs.getString("nama"), rs.getBigDecimal("harga"),
+                                    rs.getInt("stok"), rs.getString("kategori"),
+                                    rs.getString("gambar_url"), rs.getBoolean("tersedia"),
+                                    rs.getString("ukuran"), rs.getString("suhu"));
+                    hasil.add(new ItemKeranjang(item, rs.getInt("jumlah"),
+                            rs.getString("catatan")));
+                }
+            }
         }
         return hasil;
     }

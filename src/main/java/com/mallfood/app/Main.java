@@ -68,7 +68,7 @@ public class Main {
             tabs.addTab("Kiosk", new KioskPanel(menuService, orderService));
             tabs.addTab("Panel Resto", new RestoPanel(authService, pesananRepo, menuService, orderService));
             tabs.addTab("Panel Admin", new AdminPanel(authService, menuService, adminService));
-            tabs.addTab("Layar Antrean", new AntreanPanel(menuService, trackingService));
+            tabs.addTab("Antrean", new AntreanPanel(menuService, trackingService));
 
             frame.add(tabs);
             frame.setLocationRelativeTo(null);
