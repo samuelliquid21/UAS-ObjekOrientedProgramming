@@ -4,8 +4,7 @@ Uji 15 Desember 2026 pada `9f9f4fa` (`feat/a3-service`). Aplikasi desktop dijala
 
 **Ringkasan**
 
-- **14 lulus** setelah uji ulang pembaruan otomatis di Panel Resto. Pemeriksaan di layar dilengkapi verifikasi database atau service untuk aturan yang tidak dapat dipanggil langsung dari layar.
-- **1 lulus sebagian di layar** untuk kelola menu. Tambah dan ubah berhasil lewat Panel Resto. Hapus hanya diuji langsung lewat `MenuService` pada menu uji yang sama.
+- **15 lulus** setelah pengujian ulang pembaruan otomatis dan penghapusan menu di Panel Resto. Pemeriksaan di layar dilengkapi verifikasi database atau service untuk aturan yang tidak dapat dipanggil langsung dari layar.
 
 ## Tabel pengujian
 
@@ -24,7 +23,7 @@ Uji 15 Desember 2026 pada `9f9f4fa` (`feat/a3-service`). Aplikasi desktop dijala
 | 11 | Nomor di papan antrean | Tandai bagian R01 pada `A-001` siap, lalu buka tab **Antrean** untuk R01. | **Lulus.** `A-001` dan Counter 1 tampil di kolom **Siap diambil**. |
 | 12 | Tracking per restoran | Buka `/status?nomor=A-001` setelah bagian R01 siap dan bagian R02 masih baru. | **Lulus.** Browser menampilkan Muyami Sushi, Counter 1, **Siap Diambil**, serta Sakura Ramen, Counter 2, **Pesanan Diterima**. |
 | 13 | Website restoran tutup dan buka kembali | Klik **Tutup website** untuk R01 di Panel Resto. Buka halaman R01, aktifkan kembali, lalu muat ulang halaman web. | **Lulus.** Saat tutup, browser menampilkan “Website resto ditutup”. Setelah dibuka lagi, nama restoran dan daftar menu tampil kembali. |
-| 14 | Tambah, ubah, dan hapus menu | Buat `AAA Uji Stok` dengan stok satu. Ubah stok menjadi nol, lalu hapus menu uji tanpa transaksi. | **Parsial di layar.** Tambah dan ubah berhasil lewat Panel Resto. Stok nol terverifikasi di database. Hapus lulus melalui `MenuService`; tombol **Hapus** belum diuji sampai konfirmasi di GUI. |
+| 14 | Tambah, ubah, dan hapus menu | Buat `AAA Uji Stok` dengan stok satu dan ubah stok menjadi nol. Untuk menguji tombol **Hapus**, buat menu dummy `AAA QA Hapus GUI` tanpa transaksi, lalu uji pilihan **No** dan **Yes**. | **Lulus.** Tambah dan ubah berhasil dari Panel Resto. Pilihan **No** mempertahankan menu dummy. Pilihan **Yes** menghapusnya dari daftar. Pemeriksaan PostgreSQL menemukan nol baris menu dummy dan 400 menu seed masih ada. |
 | 15 | Nomor antrean unik | Buat dua checkout berurutan pada hari yang sama. | **Lulus.** Kiosk menampilkan `A-001` dan `A-002`. Database hanya berisi dua grup tersebut. |
 
 ## Temuan untuk perbaikan UI dan backend
