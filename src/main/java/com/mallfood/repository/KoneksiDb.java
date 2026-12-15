@@ -11,12 +11,28 @@ public final class KoneksiDb {
             "MALLFOOD_DB_USER", "sardenggan");
     private static final String PASSWORD = System.getenv().getOrDefault(
             "MALLFOOD_DB_PASSWORD", "sardenggan");
+    static final ThreadLocal<Connection> TRANSAKSI_CHECKOUT = new ThreadLocal<>();
 
     private KoneksiDb() {
     }
 
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);
+    }
+
+    public static SewaKoneksi pinjamKoneksi() throws SQLException {
+        Connection transaksi = TRANSAKSI_CHECKOUT.get();
+        return transaksi == null ? new SewaKoneksi(getConnection(), true)
+                : new SewaKoneksi(transaksi, false);
+    }
+
+    public record SewaKoneksi(Connection koneksi, boolean milikSendiri) implements AutoCloseable {
+        @Override
+        public void close() throws SQLException {
+            if (milikSendiri) {
+                koneksi.close();
+            }
+        }
     }
 
     public static String getUrl() {

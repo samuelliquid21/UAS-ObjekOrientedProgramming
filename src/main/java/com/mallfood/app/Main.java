@@ -3,6 +3,7 @@ package com.mallfood.app;
 import com.formdev.flatlaf.FlatLightLaf;
 import com.mallfood.api.ApiServer;
 import com.mallfood.repository.GrupPesananRepository;
+import com.mallfood.repository.JdbcTransaksiCheckout;
 import com.mallfood.repository.MenuItemRepository;
 import com.mallfood.repository.PembayaranRepository;
 import com.mallfood.repository.PenggunaRepository;
@@ -43,7 +44,7 @@ public class Main {
         AuthService authService = new AuthService(penggunaRepo);
         AdminService adminService = new AdminService(restoranRepo, penggunaRepo);
         OrderService orderService = new OrderService(
-                grupRepo, pesananRepo, pembayaranRepo, restoranRepo, menuRepo);
+                grupRepo, pesananRepo, pembayaranRepo, restoranRepo, menuRepo, new JdbcTransaksiCheckout());
         TrackingService trackingService = new TrackingService(pesananRepo);
 
         try {

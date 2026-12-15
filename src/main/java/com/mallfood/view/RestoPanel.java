@@ -103,6 +103,7 @@ public class RestoPanel extends JPanel {
     private String kodeResto;
     private String namaResto;
     private Restoran restoran;
+    private AkunResto akunAktif;
 
     public RestoPanel(AuthService authService, PesananRepository pesananRepository,
                       MenuService menuService, OrderService orderService) {
@@ -269,6 +270,7 @@ public class RestoPanel extends JPanel {
         keluar.addActionListener(e -> {
             cards.show(isi, "login");
             kodeResto = null;
+            akunAktif = null;
         });
         side.add(keluar);
         return side;
@@ -598,6 +600,7 @@ public class RestoPanel extends JPanel {
                 error("Akun ini bukan akun resto.");
                 return;
             }
+            akunAktif = akun;
             restoran = akun.getResto();
             kodeResto = restoran.getKodeResto();
             namaResto = restoran.getNama();
@@ -925,11 +928,10 @@ public class RestoPanel extends JPanel {
 
     private void ubahStatus(Pesanan pesanan, StatusPesanan tujuan) {
         try {
-            pesanan.ubahStatus(tujuan);
-            pesananRepository.updateStatus(pesanan.getKodePesanan(), tujuan);
+            orderService.ubahStatusPesanan(pesanan, tujuan, akunAktif);
             muatPesanan();
             muatDashboard();
-        } catch (InputTidakValidException ex) {
+        } catch (InputTidakValidException | AksesDitolakException ex) {
             error(ex.getMessage());
         } catch (SQLException ex) {
             error("Kesalahan database: " + ex.getMessage());
