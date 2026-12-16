@@ -5,7 +5,6 @@ import com.mallfood.model.enums.StatusBayar;
 import com.mallfood.repository.GrupPesananRepository;
 import com.mallfood.repository.KoneksiDb;
 import java.math.BigDecimal;
-import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -24,8 +23,8 @@ public class JdbcGrupPesananRepository implements GrupPesananRepository {
         BigDecimal subtotal = grup.hitungSubtotal();
         BigDecimal pajak = grup.hitungPajak();
         BigDecimal total = grup.hitungTotal();
-        try (Connection c = KoneksiDb.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        try (var sewa = KoneksiDb.pinjamKoneksi();
+             PreparedStatement ps = sewa.koneksi().prepareStatement(sql)) {
             ps.setString(1, grup.getNomorAntrean());
             ps.setString(2, grup.getTipePesanan().name());
             ps.setString(3, grup.getSumber().name());
@@ -55,8 +54,8 @@ public class JdbcGrupPesananRepository implements GrupPesananRepository {
     @Override
     public void updateStatusBayar(int id, StatusBayar status) throws SQLException {
         String sql = "UPDATE grup_pesanan SET status_bayar = ? WHERE id = ?";
-        try (Connection c = KoneksiDb.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        try (var sewa = KoneksiDb.pinjamKoneksi();
+             PreparedStatement ps = sewa.koneksi().prepareStatement(sql)) {
             ps.setString(1, status.name());
             ps.setInt(2, id);
             ps.executeUpdate();
@@ -70,8 +69,8 @@ public class JdbcGrupPesananRepository implements GrupPesananRepository {
                 FROM grup_pesanan
                 WHERE tanggal = CURRENT_DATE
                 """;
-        try (Connection c = KoneksiDb.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql);
+        try (var sewa = KoneksiDb.pinjamKoneksi();
+             PreparedStatement ps = sewa.koneksi().prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             rs.next();
             return rs.getInt(1);

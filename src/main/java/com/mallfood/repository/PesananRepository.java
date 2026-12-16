@@ -12,7 +12,8 @@ public interface PesananRepository {
 
     List<Pesanan> findByRestoDanStatus(String kodeResto, List<StatusPesanan> status) throws SQLException;
 
-    void updateStatus(String kodePesanan, StatusPesanan status) throws SQLException;
+    boolean updateStatus(String kodePesanan, String kodeResto, StatusPesanan statusAwal,
+                         StatusPesanan statusBaru) throws SQLException;
 
     /**
      * Semua baris pesanan untuk satu nomor antrean, diurutkan per counter.

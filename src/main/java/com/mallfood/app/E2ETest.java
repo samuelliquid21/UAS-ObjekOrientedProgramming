@@ -9,6 +9,7 @@ import com.mallfood.model.Pesanan;
 import com.mallfood.model.enums.StatusPesanan;
 import com.mallfood.model.enums.SumberPesanan;
 import com.mallfood.model.enums.TipePesanan;
+import com.mallfood.repository.JdbcTransaksiCheckout;
 import com.mallfood.repository.impl.JdbcGrupPesananRepository;
 import com.mallfood.repository.impl.JdbcMenuItemRepository;
 import com.mallfood.repository.impl.JdbcPembayaranRepository;
@@ -31,7 +32,7 @@ public class E2ETest {
         AuthService auth = new AuthService(new JdbcPenggunaRepository());
         MenuService menuService = new MenuService(restoranRepo, menuRepo);
         OrderService orderService = new OrderService(
-                grupRepo, pesananRepo, pembayaranRepo, restoranRepo, menuRepo);
+                grupRepo, pesananRepo, pembayaranRepo, restoranRepo, menuRepo, new JdbcTransaksiCheckout());
 
         System.out.println("restoran aktif = " + menuService.daftarRestoran().size());
         Pengguna resto = auth.login("resto01", "resto123");
@@ -63,14 +64,11 @@ public class E2ETest {
         if (target == null) {
             throw new IllegalStateException("Pesanan hasil checkout tidak ditemukan!");
         }
-        target.ubahStatus(StatusPesanan.DIPROSES);
-        pesananRepo.updateStatus(target.getKodePesanan(), StatusPesanan.DIPROSES);
+        orderService.ubahStatusPesanan(target, StatusPesanan.DIPROSES, resto);
         System.out.println("-> DIPROSES ok");
-        target.ubahStatus(StatusPesanan.SIAP);
-        pesananRepo.updateStatus(target.getKodePesanan(), StatusPesanan.SIAP);
+        orderService.ubahStatusPesanan(target, StatusPesanan.SIAP, resto);
         System.out.println("-> SIAP ok");
-        target.ubahStatus(StatusPesanan.DIAMBIL);
-        pesananRepo.updateStatus(target.getKodePesanan(), StatusPesanan.DIAMBIL);
+        orderService.ubahStatusPesanan(target, StatusPesanan.DIAMBIL, resto);
         System.out.println("-> DIAMBIL ok");
         System.out.println("E2E OK");
     }

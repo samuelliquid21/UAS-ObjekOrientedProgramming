@@ -92,4 +92,4 @@ Jika relevan, jalankan `SmokeTest` dan `E2ETest` (lihat [`docs/team.md`](docs/te
 - Dokumentasi tim: [`docs/team.md`](docs/team.md).
 - Spesifikasi: [`docs/technical-spec.md`](docs/technical-spec.md).
 - Jangan menambah file Markdown baru di root tanpa alasan jelas; taruh di `docs/`.
-- Perbarui `CTA_Tracker_PBO.xlsx` jika menyelesaikan tugas tim.
+- Perbarui status tugas tim di tab **CTA** Google Sheets pada Workspace tim.

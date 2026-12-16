@@ -26,7 +26,7 @@ Panduan kolaborasi agar 4 orang bisa kerja paralel tanpa saling merusak.
 | `view/RestoPanel.java`, `AdminPanel.java`, `AntreanPanel.java`, `view/theme/` | **A4 (Reyhan)** | A4 saja |
 | `docs/`, `README.md`, `AGENTS.md`, `CONTRIBUTING.md` | Semua | per bagian, koordinasi dulu |
 
-**File rawan konflik** (hanya 1 pemilik): `app/Main.java`, `app/AppContext.java`, `web/style.css`, `docs/team.md`, `CTA_Tracker_PBO.xlsx`.
+**File rawan konflik** (hanya 1 pemilik): `app/Main.java`, `app/AppContext.java`, `web/style.css`, `docs/team.md`.
 
 > Jika butuh mengubah file milik orang lain: **buat issue/chat dulu**, jangan langsung commit.
 

@@ -31,8 +31,11 @@ public class JdbcPesananRepository implements PesananRepository {
                     (kode_pesanan, menu_item_id, jumlah, catatan, harga_satuan, subtotal)
                 VALUES (?, ?, ?, ?, ?, ?)
                 """;
-        try (Connection c = KoneksiDb.getConnection()) {
-            c.setAutoCommit(false);
+        try (var sewa = KoneksiDb.pinjamKoneksi()) {
+            Connection c = sewa.koneksi();
+            if (sewa.milikSendiri()) {
+                c.setAutoCommit(false);
+            }
             try (PreparedStatement ps = c.prepareStatement(sqlPesanan)) {
                 ps.setString(1, pesanan.getKodePesanan());
                 ps.setInt(2, pesanan.getGrupId());
@@ -58,9 +61,9 @@ public class JdbcPesananRepository implements PesananRepository {
                 }
                 ps.executeBatch();
             }
-            c.commit();
-        } catch (SQLException e) {
-            throw e;
+            if (sewa.milikSendiri()) {
+                c.commit();
+            }
         }
     }
 
@@ -153,13 +156,19 @@ public class JdbcPesananRepository implements PesananRepository {
     }
 
     @Override
-    public void updateStatus(String kodePesanan, StatusPesanan status) throws SQLException {
-        String sql = "UPDATE pesanan SET status = ? WHERE kode_pesanan = ?";
+    public boolean updateStatus(String kodePesanan, String kodeResto, StatusPesanan statusAwal,
+                                StatusPesanan statusBaru) throws SQLException {
+        String sql = """
+                UPDATE pesanan SET status = ?
+                WHERE kode_pesanan = ? AND kode_resto = ? AND status = ?
+                """;
         try (Connection c = KoneksiDb.getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setString(1, status.name());
+            ps.setString(1, statusBaru.name());
             ps.setString(2, kodePesanan);
-            ps.executeUpdate();
+            ps.setString(3, kodeResto);
+            ps.setString(4, statusAwal.name());
+            return ps.executeUpdate() == 1;
         }
     }
 

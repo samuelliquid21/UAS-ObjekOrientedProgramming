@@ -65,9 +65,9 @@ public class JdbcMenuItemRepository implements MenuItemRepository {
 
     @Override
     public void kurangiStok(int id, int jumlah) throws SQLException, StokHabisException {
-        String sql = "UPDATE menu_item SET stok = stok - ? WHERE id = ? AND stok >= ?";
-        try (Connection c = KoneksiDb.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        String sql = "UPDATE menu_item SET stok = stok - ? WHERE id = ? AND stok >= ? AND tersedia";
+        try (var sewa = KoneksiDb.pinjamKoneksi();
+             PreparedStatement ps = sewa.koneksi().prepareStatement(sql)) {
             ps.setInt(1, jumlah);
             ps.setInt(2, id);
             ps.setInt(3, jumlah);

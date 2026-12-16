@@ -4,7 +4,6 @@ import com.mallfood.model.MetodePembayaran;
 import com.mallfood.repository.KoneksiDb;
 import com.mallfood.repository.PembayaranRepository;
 import java.math.BigDecimal;
-import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
@@ -16,8 +15,8 @@ public class JdbcPembayaranRepository implements PembayaranRepository {
                 INSERT INTO pembayaran (grup_id, metode, nominal, kembalian, status)
                 VALUES (?, ?, ?, ?, 'LUNAS')
                 """;
-        try (Connection c = KoneksiDb.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql)) {
+        try (var sewa = KoneksiDb.pinjamKoneksi();
+             PreparedStatement ps = sewa.koneksi().prepareStatement(sql)) {
             ps.setInt(1, grupId);
             ps.setString(2, metode.getMetode().name());
             ps.setBigDecimal(3, nominal);
