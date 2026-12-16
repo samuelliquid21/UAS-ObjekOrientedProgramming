@@ -32,7 +32,7 @@ async function fetchAntrean() {
 function renderList(container, items, kind) {
   container.replaceChildren();
   if (!items || !items.length) {
-    container.append(el("div", "tv-empty", "—"));
+    container.append(el("div", "tv-empty", "Belum ada pesanan."));
     return;
   }
   items.forEach((item) => {
@@ -82,14 +82,14 @@ async function load() {
     const disiapkan = document.getElementById("disiapkan");
     const siap = document.getElementById("siap");
     disiapkan.replaceChildren(el("div", "tv-empty", error.message));
-    siap.replaceChildren(el("div", "tv-empty", "—"));
+    siap.replaceChildren(el("div", "tv-empty", "Belum ada pesanan."));
   }
 }
 
 function tick() {
   const clock = document.getElementById("clock");
   if (clock) {
-    clock.textContent = new Date().toLocaleTimeString("id-ID", { hour12: false }) + " WIB";
+    clock.textContent = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false });
   }
 }
 

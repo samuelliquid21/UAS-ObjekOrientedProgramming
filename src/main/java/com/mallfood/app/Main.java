@@ -62,7 +62,7 @@ public class Main {
             JFrame frame = new JFrame("MallFood - Sistem Self-Order");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             frame.setSize(1360, 860);
-            frame.setMinimumSize(new java.awt.Dimension(1150, 720));
+            frame.setMinimumSize(new java.awt.Dimension(620, 720));
 
             JTabbedPane tabs = new JTabbedPane();
             tabs.setFont(com.mallfood.view.theme.UiTheme.bold(14));

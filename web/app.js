@@ -77,11 +77,13 @@ function initIndex() {
   const menuSection = $("#menu-section");
   $("#menu-close").addEventListener("click", () => menuSection.classList.add("hidden"));
 
+  grid.replaceChildren(el("p", "empty", "Memuat restoran…"));
   fetchJson("/api/resto")
     .then((restos) => {
       $("#resto-count").textContent = restos.length + " resto aktif";
       grid.replaceChildren();
       restos.forEach((resto) => grid.append(restoCard(resto)));
+      if (!restos.length) grid.append(el("p", "empty", "Belum ada restoran aktif."));
     })
     .catch((error) => {
       grid.replaceChildren(el("p", "muted", error.message));
@@ -259,6 +261,7 @@ function initStatus() {
     await loadTracking(nomor);
     window.setTimeout(poll, 3000);
   }
+  showEmpty("Memuat pesanan…");
   poll();
 }
 

@@ -5,40 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Antrean — MallFood</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/mallfood.css">
 </head>
 <body class="tv" data-page="antrean">
   <header class="tv-header">
-    <div class="flex items-center gap-3">
-      <span class="grid h-9 w-9 place-items-center rounded-xl bg-white text-sm font-black text-brand-navy">M</span>
-      <div>
-        <div class="tv-brand">MallFood</div>
-        <div class="text-[11px] font-semibold uppercase tracking-[.18em] text-white/40">Papan Antrean</div>
-      </div>
-    </div>
-    <div class="flex items-center gap-4">
-      <div class="tv-live"><span class="dot"></span> LIVE</div>
-      <div id="clock" class="tv-clock"></div>
-    </div>
+    <span class="tv-brand">MallFood</span>
+    <h1 class="tv-title">Antrean food court</h1>
+    <time id="clock" class="tv-clock"></time>
   </header>
 
   <main class="tv-main">
     <section class="tv-col">
-      <div class="flex items-center justify-between gap-3">
-        <h2>Sedang Disiapkan</h2>
-        <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-bold tracking-wide">DIPROSES</span>
-      </div>
-      <div id="disiapkan" class="tv-list"></div>
+      <h2>Sedang disiapkan</h2>
+      <div id="disiapkan" class="tv-list"><p class="tv-empty">Memuat antrean…</p></div>
     </section>
     <section class="tv-col ready">
-      <div class="flex items-center justify-between gap-3">
-        <h2>Siap Diambil</h2>
-        <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold tracking-wide text-emerald-700">SIAP</span>
-      </div>
-      <div id="siap" class="tv-list"></div>
+      <h2>Siap diambil</h2>
+      <div id="siap" class="tv-list"><p class="tv-empty">Memuat antrean…</p></div>
     </section>
   </main>
 
-  <footer class="tv-footer">Ambil pesanan di counter restoran masing-masing</footer>
+  <footer class="tv-footer">Ambil pesanan di counter restoran saat nomormu muncul.</footer>
   <script src="/antrean.js"></script>
 </body>
 </html>

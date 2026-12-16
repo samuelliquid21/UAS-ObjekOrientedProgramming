@@ -166,11 +166,11 @@ public class AdminPanel extends JPanel {
         profil.setAlignmentX(Component.LEFT_ALIGNMENT);
         profil.setMaximumSize(new Dimension(Integer.MAX_VALUE, 66));
         profil.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(0x2C, 0x49, 0x7D), 1, true),
+                BorderFactory.createLineBorder(UiTheme.DARK_BORDER, 1, true),
                 new EmptyBorder(10, 12, 10, 12)));
         JLabel peer = UiTheme.label("Administrator", 14, Color.WHITE, true);
         JLabel akses = UiTheme.label("Akses penuh food court", 11,
-                new Color(0xB9, 0xC8, 0xE2), false);
+                UiTheme.DARK_MUTED, false);
         peer.setAlignmentX(Component.LEFT_ALIGNMENT);
         akses.setAlignmentX(Component.LEFT_ALIGNMENT);
         profil.add(peer);
@@ -187,14 +187,14 @@ public class AdminPanel extends JPanel {
         side.add(Box.createVerticalGlue());
 
         JPanel bantuan = UiTheme.RoundedPanel.class.cast(new UiTheme.RoundedPanel(
-                new Color(0x1B, 0x3D, 0x7B), 14));
+                UiTheme.DARK_PANEL, 14));
         bantuan.setLayout(new BoxLayout(bantuan, BoxLayout.Y_AXIS));
         bantuan.setBorder(new EmptyBorder(14, 14, 14, 14));
         bantuan.setAlignmentX(Component.LEFT_ALIGNMENT);
         bantuan.setMaximumSize(new Dimension(Integer.MAX_VALUE, 110));
         JLabel b1 = UiTheme.label("Butuh bantuan?", 12, Color.WHITE, true);
         JLabel b2 = UiTheme.label("Pantau web dan akun resto.",
-                11, new Color(0xB9, 0xC8, 0xE2), false);
+                11, UiTheme.DARK_MUTED, false);
         b1.setAlignmentX(Component.LEFT_ALIGNMENT);
         b2.setAlignmentX(Component.LEFT_ALIGNMENT);
         bantuan.add(b1);
@@ -204,9 +204,9 @@ public class AdminPanel extends JPanel {
         side.add(Box.createVerticalStrut(12));
 
         JButton keluar = UiTheme.ghostButton("Keluar");
-        keluar.setBackground(new Color(0x1B, 0x3D, 0x7B));
+        keluar.setBackground(UiTheme.DARK_PANEL);
         keluar.setForeground(Color.WHITE);
-        keluar.setBorder(BorderFactory.createLineBorder(new Color(0x4F, 0x6E, 0xA8), 1, true));
+        keluar.setBorder(BorderFactory.createLineBorder(UiTheme.DARK_BORDER, 1, true));
         keluar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
         keluar.setAlignmentX(Component.LEFT_ALIGNMENT);
         keluar.addActionListener(e -> cards.show(isi, "login"));
@@ -215,7 +215,7 @@ public class AdminPanel extends JPanel {
     }
 
     private JLabel sectionLabel(String text) {
-        JLabel label = UiTheme.label(text, 10, new Color(0x8F, 0xA8, 0xD0), true);
+        JLabel label = UiTheme.label(text, 10, UiTheme.DARK_MUTED, true);
         label.setAlignmentX(Component.LEFT_ALIGNMENT);
         label.setBorder(new EmptyBorder(0, 10, 0, 0));
         return label;
@@ -305,7 +305,7 @@ public class AdminPanel extends JPanel {
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
         card.setBorder(new EmptyBorder(16, 18, 16, 18));
         JLabel label = UiTheme.label(judul, 12, UiTheme.MUTED, false);
-        JLabel note = UiTheme.label(catatan, 11, UiTheme.PRIMARY, true);
+        JLabel note = UiTheme.label(catatan, 11, UiTheme.ACCENT_TEXT, true);
         label.setAlignmentX(Component.LEFT_ALIGNMENT);
         nilai.setAlignmentX(Component.LEFT_ALIGNMENT);
         note.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -705,7 +705,7 @@ public class AdminPanel extends JPanel {
 
     private JLabel statusPill(String text, boolean positif) {
         return UiTheme.pill(text, positif ? UiTheme.SUCCESS : UiTheme.MUTED,
-                positif ? UiTheme.SUCCESS_SOFT : new Color(0xEE, 0xF1, 0xF5));
+                positif ? UiTheme.SUCCESS_SOFT : UiTheme.BG);
     }
 
     private void error(String pesan) {

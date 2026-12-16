@@ -8,8 +8,6 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import java.util.Map;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -28,84 +26,94 @@ import javax.swing.border.EmptyBorder;
  * Warna & tipografi mengikuti docs/ui-design.md dan aset Figma.
  */
 public final class UiTheme {
-    public static final Color NAVY = new Color(0x12, 0x30, 0x6B);
-    public static final Color NAVY_DARK = new Color(0x0B, 0x1E, 0x45);
-    public static final Color PRIMARY = new Color(0x1F, 0x5F, 0xD0);
-    public static final Color PRIMARY_SOFT = new Color(0xE8, 0xF0, 0xFE);
-    public static final Color SUCCESS = new Color(0x1B, 0x7F, 0x4B);
-    public static final Color SUCCESS_SOFT = new Color(0xE6, 0xF4, 0xEC);
-    public static final Color WARNING = new Color(0xB8, 0x77, 0x0E);
-    public static final Color WARNING_SOFT = new Color(0xFD, 0xF1, 0xD8);
-    public static final Color DANGER = new Color(0xC0, 0x27, 0x1F);
-    public static final Color DANGER_SOFT = new Color(0xFB, 0xE7, 0xE6);
-    public static final Color BG = new Color(0xF4, 0xF6, 0xFA);
+    public static final Color NAVY = new Color(0x2B2118);
+    public static final Color NAVY_DARK = new Color(0x2B2118);
+    public static final Color PRIMARY = new Color(0xFFCA05);
+    public static final Color PRIMARY_SOFT = new Color(0xFFF3BF);
+    public static final Color SUCCESS = new Color(0x16834B);
+    public static final Color SUCCESS_SOFT = new Color(0xDBF4E2);
+    public static final Color WARNING = new Color(0x765000);
+    public static final Color WARNING_SOFT = new Color(0xFFF3BF);
+    public static final Color DANGER = new Color(0xAE2F26);
+    public static final Color DANGER_SOFT = new Color(0xFDE8E5);
+    public static final Color BG = new Color(0xFFFAEF);
     public static final Color CARD = Color.WHITE;
-    public static final Color TEXT = new Color(0x14, 0x1B, 0x2D);
-    public static final Color MUTED = new Color(0x60, 0x6B, 0x80);
-    public static final Color BORDER = new Color(0xDD, 0xE3, 0xEC);
+    public static final Color TEXT = new Color(0x2B2118);
+    public static final Color MUTED = new Color(0x59534C);
+    public static final Color BORDER = new Color(0xE5DFD7);
 
-    private static final String FAMILY = pilihFont();
+    public static final Color DARK_PANEL = new Color(0x49392B);
+    public static final Color DARK_BORDER = new Color(0x826A55);
+    public static final Color DARK_MUTED = new Color(0xE5DFD7);
+    public static final Color ON_PRIMARY = TEXT;
+    public static final Color ACCENT_TEXT = WARNING;
+
+    private static final Font BODY = loadFont("Jakarta-Regular.ttf", "Segoe UI", Font.PLAIN);
+    private static final Font BODY_BOLD = loadFont("Jakarta-Bold.ttf", "Segoe UI", Font.BOLD);
+    private static final Font DISPLAY = loadFont("Fredoka-SemiBold.ttf", "SansSerif", Font.BOLD);
 
     private UiTheme() {
     }
 
-    private static String pilihFont() {
-        String[] kandidat = {"Inter", "Segoe UI", "SansSerif"};
-        String[] tersedia = java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment()
-                .getAvailableFontFamilyNames();
-        for (String kandidatNama : kandidat) {
-            for (String ada : tersedia) {
-                if (ada.equalsIgnoreCase(kandidatNama)) {
-                    return ada;
-                }
-            }
+    private static Font loadFont(String file, String fallback, int style) {
+        try {
+            return Font.createFont(Font.TRUETYPE_FONT, asset(file).toFile());
+        } catch (java.io.IOException | java.awt.FontFormatException ex) {
+            return new Font(fallback, style, 14);
         }
-        return "SansSerif";
+    }
+
+    public static java.nio.file.Path asset(String file) {
+        return java.nio.file.Path.of("web", "assets", file);
     }
 
     public static Font font(float size) {
-        return new Font(FAMILY, Font.PLAIN, Math.round(size));
+        return BODY.deriveFont(Font.PLAIN, size);
     }
 
     public static Font bold(float size) {
-        return new Font(FAMILY, Font.BOLD, Math.round(size));
+        return BODY_BOLD.deriveFont(size);
+    }
+
+    public static Font display(float size) {
+        return DISPLAY.deriveFont(size);
     }
 
     public static JLabel label(String text, float size, Color color, boolean bold) {
         JLabel label = new JLabel(text);
-        label.setFont(bold ? bold(size) : font(size));
+        label.setFont(bold ? (size >= 23 ? display(size) : bold(size)) : font(size));
         label.setForeground(color);
         return label;
     }
 
     public static JButton primaryButton(String text) {
-        RoundedButton button = new RoundedButton(text, PRIMARY, Color.WHITE, 12);
+        RoundedButton button = new RoundedButton(text, PRIMARY, ON_PRIMARY, 26);
         button.setPreferredSize(new Dimension(button.getPreferredSize().width + 28, 44));
         return button;
     }
 
     public static JButton navyButton(String text) {
-        RoundedButton button = new RoundedButton(text, NAVY, Color.WHITE, 12);
+        RoundedButton button = new RoundedButton(text, NAVY, Color.WHITE, 26);
         button.setPreferredSize(new Dimension(button.getPreferredSize().width + 28, 44));
         return button;
     }
 
     public static JButton softButton(String text) {
-        RoundedButton button = new RoundedButton(text, PRIMARY_SOFT, PRIMARY, 12);
+        RoundedButton button = new RoundedButton(text, PRIMARY_SOFT, TEXT, 26);
         button.setBorder(BorderFactory.createLineBorder(PRIMARY, 1, true));
         button.setPreferredSize(new Dimension(button.getPreferredSize().width + 24, 40));
         return button;
     }
 
     public static JButton ghostButton(String text) {
-        RoundedButton button = new RoundedButton(text, CARD, MUTED, 12);
+        RoundedButton button = new RoundedButton(text, CARD, TEXT, 26);
         button.setBorder(BorderFactory.createLineBorder(BORDER, 1, true));
         button.setPreferredSize(new Dimension(button.getPreferredSize().width + 24, 40));
         return button;
     }
 
     public static JButton dangerButton(String text) {
-        RoundedButton button = new RoundedButton(text, DANGER_SOFT, DANGER, 12);
+        RoundedButton button = new RoundedButton(text, DANGER_SOFT, DANGER, 26);
         button.setBorder(BorderFactory.createLineBorder(DANGER, 1, true));
         button.setPreferredSize(new Dimension(button.getPreferredSize().width + 24, 40));
         return button;
@@ -120,7 +128,7 @@ public final class UiTheme {
     }
 
     public static RoundedPanel card() {
-        RoundedPanel panel = new RoundedPanel(CARD, 16);
+        RoundedPanel panel = new RoundedPanel(CARD, 22);
         panel.setBorder(new EmptyBorder(16, 16, 16, 16));
         return panel;
     }
@@ -165,7 +173,7 @@ public final class UiTheme {
     }
 
     public static JPanel statCard(String judul, String nilai, String catatan, Color aksen) {
-        RoundedPanel card = new RoundedPanel(CARD, 16);
+        RoundedPanel card = new RoundedPanel(CARD, 22);
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
         card.setBorder(new EmptyBorder(16, 18, 16, 18));
         JLabel title = label(judul, 12, MUTED, false);
@@ -201,9 +209,9 @@ public final class UiTheme {
         JPanel teks = new JPanel();
         teks.setOpaque(false);
         teks.setLayout(new BoxLayout(teks, BoxLayout.Y_AXIS));
-        JLabel nama = label("MallFood", 17, onDark ? Color.WHITE : NAVY, true);
+        JLabel nama = label("MallFood", 25, onDark ? Color.WHITE : NAVY, true);
         JLabel sub = label(subtitle, 9,
-                onDark ? new Color(0xB9, 0xC8, 0xE2) : MUTED, true);
+                onDark ? DARK_MUTED : MUTED, true);
         nama.setAlignmentX(JComponent.LEFT_ALIGNMENT);
         sub.setAlignmentX(JComponent.LEFT_ALIGNMENT);
         teks.add(nama);
@@ -224,7 +232,7 @@ public final class UiTheme {
     public static Color statusColor(String status) {
         return switch (status) {
             case "BARU", "MENUNGGU_BAYAR" -> WARNING;
-            case "DIPROSES" -> PRIMARY;
+            case "DIPROSES" -> ACCENT_TEXT;
             case "SIAP", "LUNAS" -> SUCCESS;
             case "DIAMBIL" -> MUTED;
             case "DIBATALKAN", "GAGAL" -> DANGER;
@@ -363,19 +371,46 @@ public final class UiTheme {
         }
     }
 
+    public static class VerticalScrollPanel extends JPanel implements javax.swing.Scrollable {
+        public VerticalScrollPanel(java.awt.LayoutManager layout) {
+            super(layout);
+        }
+
+        @Override
+        public Dimension getPreferredScrollableViewportSize() {
+            return getPreferredSize();
+        }
+
+        @Override
+        public int getScrollableUnitIncrement(java.awt.Rectangle visible, int orientation, int direction) {
+            return 18;
+        }
+
+        @Override
+        public int getScrollableBlockIncrement(java.awt.Rectangle visible, int orientation, int direction) {
+            return Math.max(18, visible.height - 18);
+        }
+
+        @Override
+        public boolean getScrollableTracksViewportWidth() {
+            return true;
+        }
+
+        @Override
+        public boolean getScrollableTracksViewportHeight() {
+            return false;
+        }
+    }
+
     /** Tombol rounded dengan efek hover sederhana. */
     public static class RoundedButton extends JButton {
-        private final Color base;
-        private final Color hover;
         private final int arc;
 
         public RoundedButton(String text, Color bg, Color fg, int arc) {
             super(text);
-            this.base = bg;
-            this.hover = campur(bg, Color.WHITE, 0.12);
             this.arc = arc;
             setForeground(fg);
-            setBackground(base);
+            setBackground(bg);
             setFont(bold(14));
             setContentAreaFilled(false);
             setFocusPainted(false);
@@ -383,17 +418,7 @@ public final class UiTheme {
             setOpaque(false);
             setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
             setBorder(new EmptyBorder(10, 18, 10, 18));
-            addMouseListener(new MouseAdapter() {
-                @Override
-                public void mouseEntered(MouseEvent e) {
-                    setBackground(hover);
-                }
 
-                @Override
-                public void mouseExited(MouseEvent e) {
-                    setBackground(base);
-                }
-            });
         }
 
         @Override
@@ -401,8 +426,21 @@ public final class UiTheme {
             Graphics2D g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
                     RenderingHints.VALUE_ANTIALIAS_ON);
-            g2.setColor(getBackground());
+            Color fill = getBackground();
+            if (!isEnabled()) {
+                fill = BORDER;
+            } else if (getModel().isPressed()) {
+                fill = campur(fill, TEXT, 0.12);
+            } else if (getModel().isRollover()) {
+                fill = campur(fill, Color.WHITE, 0.16);
+            }
+            g2.setColor(fill);
             g2.fillRoundRect(0, 0, getWidth(), getHeight(), arc, arc);
+            if (isFocusOwner() || getBorder() instanceof javax.swing.border.LineBorder) {
+                g2.setColor(isFocusOwner() ? ACCENT_TEXT : BORDER);
+                g2.setStroke(new BasicStroke(isFocusOwner() ? 2 : 1));
+                g2.drawRoundRect(1, 1, getWidth() - 3, getHeight() - 3, arc, arc);
+            }
             g2.dispose();
             super.paintComponent(g);
         }
@@ -441,7 +479,7 @@ public final class UiTheme {
             super(text);
             setHorizontalAlignment(LEFT);
             setFont(bold(14));
-            setForeground(new Color(0xCF, 0xD8, 0xE8));
+            setForeground(DARK_MUTED);
             setContentAreaFilled(false);
             setFocusPainted(false);
             setBorderPainted(false);
@@ -453,7 +491,7 @@ public final class UiTheme {
 
         public void setAktif(boolean aktif) {
             this.aktif = aktif;
-            setForeground(aktif ? Color.WHITE : new Color(0xCF, 0xD8, 0xE8));
+            setForeground(aktif ? ON_PRIMARY : DARK_MUTED);
             repaint();
         }
 

@@ -33,8 +33,8 @@ public class AntreanPanel extends JPanel {
     private final TrackingService trackingService;
     private final JComboBox<Restoran> pilihResto = new JComboBox<>();
     private final JLabel judul = UiTheme.label("Antrean", 32, Color.WHITE, true);
-    private final JLabel info = UiTheme.label("", 13, new Color(0xB9, 0xC8, 0xE2), false);
-    private final JLabel urlWeb = UiTheme.label("", 12, new Color(0x9F, 0xB3, 0xD4), false);
+    private final JLabel info = UiTheme.label("", 13, UiTheme.DARK_MUTED, false);
+    private final JLabel urlWeb = UiTheme.label("", 12, UiTheme.DARK_MUTED, false);
     private final JPanel kolomDisiapkan = new JPanel();
     private final JPanel kolomSiap = new JPanel();
     private final Timer timer;
@@ -69,7 +69,7 @@ public class AntreanPanel extends JPanel {
         kanan.setOpaque(false);
         kanan.setLayout(new BoxLayout(kanan, BoxLayout.Y_AXIS));
         JLabel labelResto = UiTheme.label("PILIH RESTO", 10,
-                new Color(0x9F, 0xB3, 0xD4), true);
+                UiTheme.DARK_MUTED, true);
         labelResto.setAlignmentX(RIGHT_ALIGNMENT);
         pilihResto.setFont(UiTheme.font(13));
         pilihResto.setMaximumSize(new Dimension(300, 38));
@@ -84,9 +84,9 @@ public class AntreanPanel extends JPanel {
         JPanel body = new JPanel(new GridLayout(1, 2, 22, 0));
         body.setOpaque(false);
         body.setBorder(new EmptyBorder(22, 28, 22, 28));
-        body.add(kolom("Sedang disiapkan", kolomDisiapkan, new Color(0x1B, 0x3D, 0x7B),
-                Color.WHITE, Color.WHITE));
-        body.add(kolom("Siap diambil", kolomSiap, Color.WHITE, UiTheme.NAVY,
+        body.add(kolom("Sedang disiapkan", kolomDisiapkan, UiTheme.CARD,
+                UiTheme.TEXT, UiTheme.MUTED));
+        body.add(kolom("Siap diambil", kolomSiap, UiTheme.PRIMARY, UiTheme.NAVY,
                 UiTheme.SUCCESS));
         return body;
     }
@@ -110,7 +110,7 @@ public class AntreanPanel extends JPanel {
         footer.setBorder(new EmptyBorder(10, 28, 16, 28));
         footer.add(urlWeb, BorderLayout.WEST);
         JLabel hint = UiTheme.label("TV antrean · diperbarui otomatis tiap 3 detik",
-                11, new Color(0x7F, 0x98, 0xC4), false);
+                11, UiTheme.DARK_MUTED, false);
         footer.add(hint, BorderLayout.EAST);
         return footer;
     }
@@ -146,9 +146,9 @@ public class AntreanPanel extends JPanel {
                     disiapkan.add(row);
                 }
             }
-            isiKolom(kolomDisiapkan, disiapkan, new Color(0x2B, 0x5A, 0xA3),
-                    Color.WHITE, "Belum ada pesanan disiapkan.");
-            isiKolom(kolomSiap, siap, new Color(0xF1, 0xF4, 0xFA), UiTheme.NAVY,
+            isiKolom(kolomDisiapkan, disiapkan, UiTheme.BG,
+                    UiTheme.TEXT, "Belum ada pesanan disiapkan.");
+            isiKolom(kolomSiap, siap, UiTheme.BG, UiTheme.NAVY,
                     "Belum ada pesanan siap diambil.");
         } catch (SQLException ex) {
             info.setText("Gagal memuat antrean: " + ex.getMessage());
@@ -165,7 +165,7 @@ public class AntreanPanel extends JPanel {
             kosongPanel.setOpaque(false);
             kosongPanel.setLayout(new BoxLayout(kosongPanel, BoxLayout.Y_AXIS));
             JLabel label = UiTheme.label(kosong, 18,
-                    terang ? UiTheme.MUTED : new Color(0xB9, 0xC8, 0xE2), false);
+                    terang ? UiTheme.MUTED : UiTheme.DARK_MUTED, false);
             label.setAlignmentX(CENTER_ALIGNMENT);
             kosongPanel.add(label);
             kolom.add(kosongPanel);
@@ -182,7 +182,7 @@ public class AntreanPanel extends JPanel {
             JLabel nomor = UiTheme.label(row.nomorAntrean(), 46, teks, true);
             kartu.add(nomor, BorderLayout.WEST);
             JLabel ket = UiTheme.label("Counter " + row.counter(), 14,
-                    terang ? UiTheme.MUTED : new Color(0xB9, 0xC8, 0xE2),
+                    terang ? UiTheme.MUTED : UiTheme.DARK_MUTED,
                     false);
             ket.setHorizontalAlignment(SwingConstants.RIGHT);
             kartu.add(ket, BorderLayout.EAST);
