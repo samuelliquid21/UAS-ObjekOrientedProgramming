@@ -255,11 +255,14 @@ function initStatus() {
     return;
   }
 
-  loadTracking(nomor, false);
-  window.setInterval(() => loadTracking(nomor, true), 3000);
+  async function poll() {
+    await loadTracking(nomor);
+    window.setTimeout(poll, 3000);
+  }
+  poll();
 }
 
-async function loadTracking(nomor, silent) {
+async function loadTracking(nomor) {
   try {
     const data = await fetchJson("/api/pesanan/" + encodeURIComponent(nomor));
     renderTracking(data);
@@ -267,9 +270,10 @@ async function loadTracking(nomor, silent) {
     $("#empty").classList.add("hidden");
     $("#status-hint").textContent = "Diperbarui otomatis setiap 3 detik.";
   } catch (error) {
-    if (!silent) {
+    if ($("#tracking").classList.contains("hidden")) {
       showEmpty(error.message);
     }
+    $("#status-hint").textContent = "Status belum bisa diperbarui. Mencoba lagi dalam 3 detik.";
   }
 }
 

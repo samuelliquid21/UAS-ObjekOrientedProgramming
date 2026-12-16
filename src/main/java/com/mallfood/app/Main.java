@@ -48,7 +48,7 @@ public class Main {
         TrackingService trackingService = new TrackingService(pesananRepo);
 
         try {
-            new ApiServer(menuService, trackingService, 8080).start();
+            new ApiServer(menuService, trackingService, orderService, 8080).start();
         } catch (IOException e) {
             System.err.println("Gagal menyalakan web/API: " + e.getMessage());
         }
