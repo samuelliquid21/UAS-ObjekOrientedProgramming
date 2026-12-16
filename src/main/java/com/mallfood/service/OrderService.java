@@ -25,6 +25,7 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -60,6 +61,21 @@ public class OrderService {
         BigDecimal pajak = subtotal.multiply(GrupPesanan.TARIF_PAJAK)
                 .setScale(2, java.math.RoundingMode.HALF_UP);
         return new BigDecimal[]{subtotal, pajak, subtotal.add(pajak)};
+    }
+
+    public record ItemMobile(int idMenu, int jumlah) {}
+
+    public GrupPesanan checkoutMobile(List<ItemMobile> item, MetodePembayaran metode,
+                                     BigDecimal nominal, TipePesanan tipe)
+            throws SQLException, InputTidakValidException, StokHabisException,
+                   PembayaranKurangException {
+        List<ItemKeranjang> keranjang = new ArrayList<>();
+        for (ItemMobile baris : item) {
+            MenuItem menu = menuItemRepository.findById(baris.idMenu())
+                    .orElseThrow(() -> new InputTidakValidException("Menu tidak ditemukan."));
+            keranjang.add(new ItemKeranjang(menu, baris.jumlah(), ""));
+        }
+        return checkout(keranjang, metode, nominal, null, tipe, SumberPesanan.MOBILE, null);
     }
 
     public GrupPesanan checkout(List<ItemKeranjang> keranjang, MetodePembayaran metode,

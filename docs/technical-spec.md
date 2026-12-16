@@ -430,7 +430,25 @@ Dibungkus transaksi dengan `LOCK TABLE grup_pesanan IN SHARE ROW EXCLUSIVE MODE`
 | `GET` | `/api/antrean` | Data TV: disiapkan + siap | — |
 | `GET` | `/api/events` | **SSE** perubahan status | — |
 
-### 6.3 Format respons
+### 6.3 Checkout API
+
+Kirim `POST /api/pesanan` dengan `Content-Type: application/x-www-form-urlencoded`.
+Ulangi field `item` untuk setiap menu dengan format `id_menu:jumlah`.
+Contoh body untuk simulasi pembayaran.
+
+```text
+item=1%3A2&item=21%3A1&metode=KASIR&nominal=200000&tipe_pesanan=BAWA_PULANG
+```
+
+Respons `201` mengembalikan `nomor_antrean` dan `total`. Header `Location` menunjuk
+ke endpoint tracking. Error berbentuk `{"error":"pesan"}`.
+Status `400` untuk input atau nominal yang tidak valid, `409` untuk stok yang belum cukup,
+`413` untuk body melebihi 16 KiB, dan `415` untuk media type yang berbeda.
+
+Tracking web mengambil status setiap 3 detik setelah request sebelumnya selesai.
+Saat koneksi gagal, data terakhir tetap terlihat dan polling mencoba lagi.
+
+### Format respons tracking
 
 ```json
 {

@@ -1,25 +1,39 @@
 package com.mallfood.api;
 
 import com.mallfood.exception.InputTidakValidException;
+import com.mallfood.exception.PembayaranKurangException;
+import com.mallfood.exception.StokHabisException;
+import com.mallfood.model.GrupPesanan;
 import com.mallfood.model.Makanan;
+import com.mallfood.model.MetodePembayaran;
+import com.mallfood.model.PembayaranKartu;
+import com.mallfood.model.PembayaranKasir;
+import com.mallfood.model.PembayaranQRIS;
+import com.mallfood.model.enums.TipePesanan;
 import com.mallfood.model.MenuItem;
 import com.mallfood.model.Restoran;
 import com.mallfood.repository.dto.AntreanRow;
 import com.mallfood.repository.dto.TrackingRow;
 import com.mallfood.service.MenuService;
+import com.mallfood.service.OrderService;
 import com.mallfood.service.TrackingService;
 import com.sun.net.httpserver.Headers;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.math.BigDecimal;
 import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.Executors;
 
 /**
@@ -27,14 +41,18 @@ import java.util.concurrent.Executors;
  * Handler hanya: baca request -> panggil service -> tulis JSON.
  */
 public final class ApiServer {
+    private static final int MAX_FORM_BYTES = 16 * 1024;
+
+    private final OrderService orderService;
     private final MenuService menuService;
     private final TrackingService trackingService;
     private final HttpServer server;
     private final Path webRoot;
 
-    public ApiServer(MenuService menuService, TrackingService trackingService, int port)
+    public ApiServer(MenuService menuService, TrackingService trackingService, OrderService orderService, int port)
             throws IOException {
         this.menuService = menuService;
+        this.orderService = orderService;
         this.trackingService = trackingService;
         this.webRoot = Path.of("web").toAbsolutePath().normalize();
         this.server = HttpServer.create(new InetSocketAddress(port), 0);
@@ -80,17 +98,96 @@ public final class ApiServer {
     }
 
     private void handlePesanan(HttpExchange ex) throws IOException {
-        if (!"GET".equalsIgnoreCase(ex.getRequestMethod())) {
+        String path = ex.getRequestURI().getPath();
+        boolean root = "/api/pesanan".equals(path) || "/api/pesanan/".equals(path);
+        boolean tracking = path.matches("/api/pesanan/[^/]+(?:/status)?/?");
+        if (!root && !tracking) {
+            sendJson(ex, 404, Json.error("Endpoint tidak ditemukan."));
+            return;
+        }
+        String method = ex.getRequestMethod();
+        if (root && "POST".equals(method)) {
+            buatPesanan(ex);
+            return;
+        }
+        if (!"GET".equals(method)) {
+            ex.getResponseHeaders().set("Allow", root ? "GET, POST" : "GET");
             methodNotAllowed(ex);
             return;
         }
         try {
-            String[] parts = ex.getRequestURI().getPath().split("/");
-            String nomor = parts.length >= 4 ? parts[3] : queryParam(ex, "nomor");
+            String nomor = root ? queryParam(ex, "nomor") : path.split("/")[3];
             sendJson(ex, 200, trackingJson(trackingService.cariTracking(nomor)));
         } catch (Exception e) {
             sendError(ex, e);
         }
+    }
+
+    private void buatPesanan(HttpExchange ex) throws IOException {
+        String contentType = ex.getRequestHeaders().getFirst("Content-Type");
+        if (contentType == null || !contentType.split(";", 2)[0].strip().toLowerCase(Locale.ROOT)
+                .equals("application/x-www-form-urlencoded")) {
+            sendJson(ex, 415, Json.error("Gunakan application/x-www-form-urlencoded."));
+            return;
+        }
+
+        GrupPesanan grup;
+        try (var input = ex.getRequestBody()) {
+            byte[] data = input.readNBytes(MAX_FORM_BYTES + 1);
+            if (data.length > MAX_FORM_BYTES) {
+                sendJson(ex, 413, Json.error("Data pesanan terlalu besar."));
+                return;
+            }
+            Map<String, String> form = new HashMap<>();
+            List<OrderService.ItemMobile> items = new ArrayList<>();
+            for (String pair : new String(data, StandardCharsets.UTF_8).split("&", -1)) {
+                String[] field = pair.split("=", 2);
+                if (field.length != 2) {
+                    throw new IllegalArgumentException();
+                }
+                String key = URLDecoder.decode(field[0], StandardCharsets.UTF_8);
+                String value = URLDecoder.decode(field[1], StandardCharsets.UTF_8);
+                if ("item".equals(key)) {
+                    String[] item = value.split(":", -1);
+                    if (item.length != 2) {
+                        throw new IllegalArgumentException();
+                    }
+                    items.add(new OrderService.ItemMobile(Integer.parseInt(item[0]),
+                            Integer.parseInt(item[1])));
+                } else if (form.putIfAbsent(key, value) != null) {
+                    throw new IllegalArgumentException();
+                }
+            }
+            MetodePembayaran metode = switch (form.getOrDefault("metode", "")) {
+                case "QRIS" -> new PembayaranQRIS();
+                case "KARTU" -> new PembayaranKartu();
+                case "KASIR" -> new PembayaranKasir();
+                default -> throw new InputTidakValidException("Metode pembayaran tidak valid.");
+            };
+            String nominal = form.getOrDefault("nominal", "");
+            if (!nominal.matches("[0-9]{1,12}(?:[.][0-9]{1,2})?")) {
+                throw new InputTidakValidException("Nominal harus berupa angka dengan maksimal dua desimal.");
+            }
+            TipePesanan tipe = TipePesanan.valueOf(form.getOrDefault("tipe_pesanan", ""));
+            grup = orderService.checkoutMobile(items, metode, new BigDecimal(nominal), tipe);
+        } catch (IllegalArgumentException e) {
+            sendJson(ex, 400, Json.error("Format data pesanan tidak valid."));
+            return;
+        } catch (InputTidakValidException | PembayaranKurangException e) {
+            sendJson(ex, 400, Json.error(e.getMessage()));
+            return;
+        } catch (StokHabisException e) {
+            sendJson(ex, 409, Json.error(e.getMessage()));
+            return;
+        } catch (SQLException e) {
+            sendError(ex, e);
+            return;
+        }
+
+        String nomor = grup.getNomorAntrean();
+        ex.getResponseHeaders().set("Location", "/api/pesanan/" + nomor);
+        sendJson(ex, 201, "{\"nomor_antrean\":" + Json.str(nomor)
+                + ",\"total\":" + Json.num(grup.hitungTotal()) + "}");
     }
 
     private void handleAntrean(HttpExchange ex) throws IOException {
