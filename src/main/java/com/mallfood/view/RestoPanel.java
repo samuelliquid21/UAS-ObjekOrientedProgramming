@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutionException;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -47,6 +48,8 @@ import javax.swing.JPasswordField;
 import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import javax.swing.SpinnerNumberModel;
+import javax.swing.SwingWorker;
+import javax.swing.Timer;
 import javax.swing.border.EmptyBorder;
 
 /**
@@ -54,6 +57,9 @@ import javax.swing.border.EmptyBorder;
  * dan kontrol website resto.
  */
 public class RestoPanel extends JPanel {
+    private static final int INTERVAL_PESANAN_MS = 3000;
+    private static final List<StatusPesanan> STATUS_KANBAN =
+            List.of(StatusPesanan.BARU, StatusPesanan.DIPROSES, StatusPesanan.SIAP);
     private final AuthService authService;
     private final PesananRepository pesananRepository;
     private final MenuService menuService;
@@ -85,6 +91,13 @@ public class RestoPanel extends JPanel {
     private final JLabel jmlSiap = UiTheme.pill("0", UiTheme.SUCCESS, UiTheme.SUCCESS_SOFT);
     private final JLabel notifBaru = UiTheme.label("", 14, UiTheme.WARNING, true);
     private final UiTheme.RoundedPanel banner = new UiTheme.RoundedPanel(UiTheme.CARD, 14);
+    private SwingWorker<List<Pesanan>, Void> pekerjaPesanan;
+    private List<StatusKartu> statusDitampilkan = List.of();
+    private final Timer timerPesanan = new Timer(INTERVAL_PESANAN_MS, e -> {
+        if (kolomBaru.isShowing() && pekerjaPesanan == null) {
+            muatPesanan(false);
+        }
+    });
 
     private final List<MenuItem> menuData = new ArrayList<>();
     private final JPanel menuHost = new JPanel();
@@ -116,6 +129,19 @@ public class RestoPanel extends JPanel {
         isi.add(buildShell(), "panel");
         add(isi, BorderLayout.CENTER);
         cards.show(isi, "login");
+    }
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        timerPesanan.start();
+    }
+
+    @Override
+    public void removeNotify() {
+        timerPesanan.stop();
+        batalkanPemuatanPesanan();
+        super.removeNotify();
     }
 
     private JPanel buildLogin() {
@@ -271,6 +297,7 @@ public class RestoPanel extends JPanel {
             cards.show(isi, "login");
             kodeResto = null;
             akunAktif = null;
+            batalkanPemuatanPesanan();
         });
         side.add(keluar);
         return side;
@@ -810,63 +837,112 @@ public class RestoPanel extends JPanel {
     }
 
     private void muatPesanan() {
-        if (kodeResto == null) {
+        muatPesanan(true);
+    }
+
+    private void batalkanPemuatanPesanan() {
+        if (pekerjaPesanan != null) {
+            SwingWorker<List<Pesanan>, Void> lama = pekerjaPesanan;
+            pekerjaPesanan = null;
+            lama.cancel(true);
+        }
+    }
+
+    private void muatPesanan(boolean manual) {
+        if (akunAktif == null) {
             return;
         }
-        try {
-            List<Pesanan> semua = pesananHariIni();
-            kolomBaru.removeAll();
-            kolomDiproses.removeAll();
-            kolomSiap.removeAll();
-            int baru = 0;
-            int diproses = 0;
-            int siap = 0;
-            for (Pesanan p : semua) {
-                switch (p.getStatus()) {
-                    case BARU -> {
-                        kolomBaru.add(kartuPesanan(p, "Terima", StatusPesanan.DIPROSES));
-                        kolomBaru.add(Box.createVerticalStrut(10));
-                        baru++;
+        AkunResto akun = akunAktif;
+        String kode = kodeResto;
+        batalkanPemuatanPesanan();
+        pekerjaPesanan = new SwingWorker<>() {
+            @Override
+            protected List<Pesanan> doInBackground() throws SQLException {
+                return pesananRepository.findByRestoDanStatus(kode, STATUS_KANBAN);
+            }
+
+            @Override
+            protected void done() {
+                if (pekerjaPesanan != this) {
+                    return;
+                }
+                pekerjaPesanan = null;
+                if (akunAktif != akun) {
+                    return;
+                }
+                try {
+                    List<Pesanan> semua = get();
+                    List<StatusKartu> status = semua.stream()
+                            .map(p -> new StatusKartu(p.getKodePesanan(), p.getStatus())).toList();
+                    if (manual || !statusDitampilkan.equals(status)) {
+                        tampilkanPesanan(semua);
+                        statusDitampilkan = status;
                     }
-                    case DIPROSES -> {
-                        kolomDiproses.add(kartuPesanan(p, "Tandai siap", StatusPesanan.SIAP));
-                        kolomDiproses.add(Box.createVerticalStrut(10));
-                        diproses++;
+                } catch (ExecutionException ex) {
+                    if (manual) {
+                        error("Gagal memuat pesanan: " + ex.getCause().getMessage());
                     }
-                    case SIAP -> {
-                        kolomSiap.add(kartuPesanan(p, "Pesanan diambil", StatusPesanan.DIAMBIL));
-                        kolomSiap.add(Box.createVerticalStrut(10));
-                        siap++;
-                    }
-                    default -> {
-                    }
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
                 }
             }
-            if (baru == 0) {
-                kolomBaru.add(emptyState("Belum ada pesanan baru",
-                        "Pesanan kiosk akan masuk otomatis."));
+        };
+        pekerjaPesanan.execute();
+    }
+
+    private record StatusKartu(String kodePesanan, StatusPesanan status) {
+    }
+
+    private void tampilkanPesanan(List<Pesanan> semua) {
+        kolomBaru.removeAll();
+        kolomDiproses.removeAll();
+        kolomSiap.removeAll();
+        int baru = 0;
+        int diproses = 0;
+        int siap = 0;
+        for (Pesanan p : semua) {
+            switch (p.getStatus()) {
+                case BARU -> {
+                    kolomBaru.add(kartuPesanan(p, "Terima", StatusPesanan.DIPROSES));
+                    kolomBaru.add(Box.createVerticalStrut(10));
+                    baru++;
+                }
+                case DIPROSES -> {
+                    kolomDiproses.add(kartuPesanan(p, "Tandai siap", StatusPesanan.SIAP));
+                    kolomDiproses.add(Box.createVerticalStrut(10));
+                    diproses++;
+                }
+                case SIAP -> {
+                    kolomSiap.add(kartuPesanan(p, "Pesanan diambil", StatusPesanan.DIAMBIL));
+                    kolomSiap.add(Box.createVerticalStrut(10));
+                    siap++;
+                }
+                default -> {
+                }
             }
-            if (diproses == 0) {
-                kolomDiproses.add(emptyState("Dapur sedang kosong",
-                        "Pesanan yang diterima akan tampil di sini."));
-            }
-            if (siap == 0) {
-                kolomSiap.add(emptyState("Belum ada yang siap",
-                        "Pesanan selesai akan menunggu diambil."));
-            }
-            jmlBaru.setText(String.valueOf(baru));
-            jmlDiproses.setText(String.valueOf(diproses));
-            jmlSiap.setText(String.valueOf(siap));
-            notifBaru.setText(baru == 0 ? "Tidak ada pesanan baru."
-                    : baru + " pesanan baru masuk dari kiosk.");
-            banner.setFill(baru == 0 ? UiTheme.CARD : UiTheme.WARNING_SOFT);
-            notifBaru.setForeground(baru == 0 ? UiTheme.MUTED : UiTheme.WARNING);
-            for (JPanel kolom : List.of(kolomBaru, kolomDiproses, kolomSiap)) {
-                kolom.revalidate();
-                kolom.repaint();
-            }
-        } catch (SQLException ex) {
-            error("Gagal memuat pesanan: " + ex.getMessage());
+        }
+        if (baru == 0) {
+            kolomBaru.add(emptyState("Belum ada pesanan baru",
+                    "Pesanan kiosk akan masuk otomatis."));
+        }
+        if (diproses == 0) {
+            kolomDiproses.add(emptyState("Dapur sedang kosong",
+                    "Pesanan yang diterima akan tampil di sini."));
+        }
+        if (siap == 0) {
+            kolomSiap.add(emptyState("Belum ada yang siap",
+                    "Pesanan selesai akan menunggu diambil."));
+        }
+        jmlBaru.setText(String.valueOf(baru));
+        jmlDiproses.setText(String.valueOf(diproses));
+        jmlSiap.setText(String.valueOf(siap));
+        notifBaru.setText(baru == 0 ? "Tidak ada pesanan baru."
+                : baru + " pesanan baru masuk dari kiosk.");
+        banner.setFill(baru == 0 ? UiTheme.CARD : UiTheme.WARNING_SOFT);
+        notifBaru.setForeground(baru == 0 ? UiTheme.MUTED : UiTheme.WARNING);
+        for (JPanel kolom : List.of(kolomBaru, kolomDiproses, kolomSiap)) {
+            kolom.revalidate();
+            kolom.repaint();
         }
     }
 
