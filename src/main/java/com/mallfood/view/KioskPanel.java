@@ -73,7 +73,7 @@ public class KioskPanel extends JPanel {
     private final List<MenuItem> menuAktif = new ArrayList<>();
     private final List<ItemKeranjang> keranjang = new ArrayList<>();
 
-    private final JPanel restoGrid = new JPanel(new GridLayout(0, 4, 12, 12));
+    private final JPanel restoGrid = new JPanel(new GridLayout(1, 0, 12, 0));
     private final JPanel sidebarResto = new JPanel();
     private final JPanel menuGrid = new JPanel(new GridLayout(0, 4, 16, 16));
     private final JLabel menuTitle = UiTheme.label("Pilih restoran", 26, UiTheme.NAVY, true);
@@ -81,8 +81,8 @@ public class KioskPanel extends JPanel {
     private final JPanel chipBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
 
     private final JPanel cartRingkas = new JPanel();
-    private final JLabel cartJumlah = UiTheme.label("0 item", 13, UiTheme.MUTED, false);
-    private final JLabel cartTotal = UiTheme.label("Rp0", 24, UiTheme.NAVY, true);
+    private final JLabel cartJumlah = UiTheme.label("0 item", 13, UiTheme.DARK_MUTED, false);
+    private final JLabel cartTotal = UiTheme.label("Rp0", 24, Color.WHITE, true);
     private final JPanel cartDaftar = new JPanel();
     private final JLabel keranjangTotal = UiTheme.label("Rp0", 26, UiTheme.NAVY, true);
     private final JLabel keranjangSubtotal = UiTheme.label("Rp0", 14, UiTheme.TEXT, true);
@@ -90,7 +90,7 @@ public class KioskPanel extends JPanel {
 
     private final JTextField tfNominal = new JTextField();
     private final JLabel bayarTotal = UiTheme.label("Rp0", 28, UiTheme.NAVY, true);
-    private final JLabel bayarMetode = UiTheme.label("QRIS", 14, UiTheme.PRIMARY, true);
+    private final JLabel bayarMetode = UiTheme.label("QRIS", 14, UiTheme.ACCENT_TEXT, true);
 
     private final JLabel suksesNomor = UiTheme.label("A-000", 66, UiTheme.NAVY, true);
     private final JLabel suksesTotal = UiTheme.label("", 16, UiTheme.MUTED, false);
@@ -126,61 +126,97 @@ public class KioskPanel extends JPanel {
 
     private JPanel buildWelcome() {
         JPanel layar = new JPanel(new BorderLayout());
-        layar.setBackground(UiTheme.NAVY);
+        layar.setBackground(UiTheme.PRIMARY);
 
         JPanel kiri = new JPanel();
         kiri.setOpaque(false);
         kiri.setLayout(new BoxLayout(kiri, BoxLayout.Y_AXIS));
-        kiri.setBorder(new EmptyBorder(0, 72, 0, 24));
+        kiri.setBorder(new EmptyBorder(30, 36, 18, 22));
 
-        JPanel brand = UiTheme.brandLockup("SELF-ORDER FOOD COURT", true);
-        JLabel judul = UiTheme.label("Sentuh untuk", 52, Color.WHITE, true);
-        JLabel judul2 = UiTheme.label("memesan", 52, Color.WHITE, true);
-        JLabel sub = UiTheme.label("20 restoran, satu keranjang, satu kali bayar", 18,
-                new Color(0xC9, 0xD6, 0xEE), false);
-        JButton mulai = UiTheme.primaryButton("Mulai pesan");
-        mulai.setBackground(Color.WHITE);
-        mulai.setForeground(UiTheme.NAVY);
+        JPanel brand = UiTheme.brandLockup("FOOD COURT", false);
+        JLabel judul = UiTheme.label("Lagi", 97, UiTheme.TEXT, true);
+        JLabel judul2 = UiTheme.label("lapar?", 97, UiTheme.TEXT, true);
+        JLabel sub = UiTheme.label("Yuk, pilih makanan favoritmu!", 18, UiTheme.TEXT, true);
+        JLabel ringkas = UiTheme.label("Satu keranjang, satu kali bayar.", 15, UiTheme.TEXT, false);
+        JButton mulai = UiTheme.navyButton("Mulai pesan   →");
         mulai.setFont(UiTheme.bold(18));
         mulai.setPreferredSize(new Dimension(230, 58));
         mulai.addActionListener(e -> tampil(KARTU_TIPE, "Langkah 1 dari 5 · Tipe pesanan"));
         JButton web = UiTheme.ghostButton("Cek status di web");
-        web.setBackground(new Color(0x1B, 0x3D, 0x7B));
-        web.setForeground(Color.WHITE);
-        web.setBorder(BorderFactory.createLineBorder(new Color(0x4F, 0x6E, 0xA8), 1, true));
         web.addActionListener(e -> info("Buka " + AppUrl.base() + "/status lalu masukkan nomor antrean."));
 
-        JPanel aksi = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        JPanel aksi = new JPanel(new java.awt.GridLayout(0, 1, 0, 8));
+        aksi.setAlignmentX(Component.LEFT_ALIGNMENT);
+        aksi.setMaximumSize(new Dimension(245, 110));
         aksi.setOpaque(false);
         aksi.add(mulai);
-        aksi.add(Box.createHorizontalStrut(12));
         aksi.add(web);
 
+        brand.setAlignmentX(Component.LEFT_ALIGNMENT);
         kiri.add(brand);
         kiri.add(Box.createVerticalStrut(18));
         kiri.add(judul);
         kiri.add(judul2);
         kiri.add(Box.createVerticalStrut(14));
         kiri.add(sub);
+        kiri.add(ringkas);
         kiri.add(Box.createVerticalStrut(34));
         kiri.add(aksi);
 
-        JPanel kanan = new JPanel(new BorderLayout());
-        kanan.setOpaque(false);
-        kanan.setBorder(new EmptyBorder(48, 24, 48, 72));
-        restoGrid.setOpaque(false);
-        kanan.add(restoGrid, BorderLayout.CENTER);
+        javax.swing.ImageIcon maskot = new javax.swing.ImageIcon(UiTheme.asset("maskot.png").toString());
+        JPanel ilustrasi = new JPanel() {
+            @Override
+            protected void paintComponent(java.awt.Graphics g) {
+                super.paintComponent(g);
+                int sisi = Math.min(getWidth(), getHeight());
+                if (maskot.getIconWidth() > 0 && sisi > 0) {
+                    java.awt.Graphics2D grafis = (java.awt.Graphics2D) g.create();
+                    grafis.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION,
+                            java.awt.RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+                    grafis.drawImage(maskot.getImage(), (getWidth() - sisi) / 2,
+                            (getHeight() - sisi) / 2, sisi, sisi, this);
+                    grafis.dispose();
+                }
+            }
+        };
+        ilustrasi.setOpaque(false);
 
-        JPanel tengah = new JPanel(new GridLayout(1, 2, 24, 0));
+        JPanel tengah = new JPanel(new BorderLayout(12, 4));
         tengah.setOpaque(false);
-        tengah.add(kiri);
-        tengah.add(kanan);
+        tengah.add(kiri, BorderLayout.WEST);
+        tengah.add(ilustrasi, BorderLayout.CENTER);
         layar.add(tengah, BorderLayout.CENTER);
+        layar.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentResized(java.awt.event.ComponentEvent e) {
+                boolean potret = layar.getWidth() < 760 && layar.getHeight() > layar.getWidth();
+                BorderLayout layout = (BorderLayout) tengah.getLayout();
+                String posisi = potret ? BorderLayout.SOUTH : BorderLayout.WEST;
+                if (!posisi.equals(layout.getConstraints(kiri))) {
+                    judul.setFont(UiTheme.display(potret ? 58 : 97));
+                    judul.setText(potret ? "Lagi lapar?" : "Lagi");
+                    judul2.setVisible(!potret);
+                    if (potret) {
+                        brand.setBorder(new EmptyBorder(18, 36, 0, 16));
+                        tengah.add(brand, BorderLayout.NORTH);
+                    } else {
+                        brand.setBorder(null);
+                        kiri.add(brand, 0);
+                    }
+                    tengah.add(kiri, posisi);
+                    tengah.revalidate();
+                }
+            }
+        });
 
-        JLabel kaki = UiTheme.label("MallFood  •  Self-Order Food Court", 12,
-                new Color(0x8F, 0xA6, 0xCC), false);
-        kaki.setBorder(new EmptyBorder(0, 72, 24, 72));
-        layar.add(kaki, BorderLayout.SOUTH);
+        restoGrid.setOpaque(false);
+        JScrollPane shortcut = new JScrollPane(restoGrid,
+                JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        shortcut.getHorizontalScrollBar().setUnitIncrement(24);
+        shortcut.getViewport().setBackground(UiTheme.PRIMARY);
+        shortcut.setPreferredSize(new Dimension(0, 133));
+        shortcut.setBorder(new EmptyBorder(4, 36, 14, 36));
+        layar.add(shortcut, BorderLayout.SOUTH);
         return layar;
     }
 
@@ -269,12 +305,12 @@ public class KioskPanel extends JPanel {
         body.setOpaque(false);
 
         sidebarResto.setLayout(new BoxLayout(sidebarResto, BoxLayout.Y_AXIS));
-        sidebarResto.setBackground(UiTheme.NAVY);
+        sidebarResto.setBackground(UiTheme.CARD);
         sidebarResto.setBorder(new EmptyBorder(12, 10, 12, 10));
         JScrollPane sidebarScroll = new JScrollPane(sidebarResto);
         sidebarScroll.setBorder(null);
         sidebarScroll.setPreferredSize(new Dimension(238, 0));
-        sidebarScroll.getViewport().setBackground(UiTheme.NAVY);
+        sidebarScroll.getViewport().setBackground(UiTheme.CARD);
         body.add(sidebarScroll, BorderLayout.WEST);
 
         JPanel tengah = new JPanel(new BorderLayout());
@@ -287,11 +323,20 @@ public class KioskPanel extends JPanel {
         menuSubtitle.setBorder(new EmptyBorder(4, 0, 10, 0));
         judulWrap.add(menuSubtitle);
         chipBar.setOpaque(false);
-        judulWrap.add(chipBar);
+        JScrollPane kategoriScroll = new JScrollPane(chipBar, JScrollPane.VERTICAL_SCROLLBAR_NEVER,
+                JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        kategoriScroll.setBorder(null);
+        kategoriScroll.setOpaque(false);
+        kategoriScroll.getViewport().setOpaque(false);
+        kategoriScroll.setPreferredSize(new Dimension(0, 65));
+        kategoriScroll.setAlignmentX(Component.LEFT_ALIGNMENT);
+        menuTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
+        menuSubtitle.setAlignmentX(Component.LEFT_ALIGNMENT);
+        judulWrap.add(kategoriScroll);
         tengah.add(judulWrap, BorderLayout.NORTH);
 
         menuGrid.setOpaque(false);
-        JPanel gridWrap = new JPanel(new BorderLayout());
+        JPanel gridWrap = new UiTheme.VerticalScrollPanel(new BorderLayout());
         gridWrap.setOpaque(false);
         gridWrap.add(menuGrid, BorderLayout.NORTH);
         JScrollPane menuScroll = new JScrollPane(gridWrap);
@@ -307,6 +352,38 @@ public class KioskPanel extends JPanel {
         kanan.setBorder(new EmptyBorder(18, 0, 12, 20));
         kanan.add(buildRingkasanKanan(), BorderLayout.CENTER);
         body.add(kanan, BorderLayout.EAST);
+        body.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentResized(java.awt.event.ComponentEvent e) {
+                boolean ringkas = body.getWidth() < 1050;
+                boolean potret = body.getWidth() < 760;
+                BorderLayout layout = (BorderLayout) body.getLayout();
+                String posisiRingkasan = ringkas ? BorderLayout.SOUTH : BorderLayout.EAST;
+                String posisiResto = potret ? BorderLayout.NORTH : BorderLayout.WEST;
+                if (!posisiRingkasan.equals(layout.getConstraints(kanan))) {
+                    kanan.setPreferredSize(ringkas ? new Dimension(0, 174) : new Dimension(330, 0));
+                    kanan.setBorder(ringkas ? new EmptyBorder(4, 18, 8, 18) : new EmptyBorder(18, 0, 12, 20));
+                    body.add(kanan, posisiRingkasan);
+                }
+                if (!posisiResto.equals(layout.getConstraints(sidebarScroll))) {
+                    sidebarResto.setLayout(new BoxLayout(sidebarResto, potret ? BoxLayout.X_AXIS : BoxLayout.Y_AXIS));
+                    sidebarScroll.setPreferredSize(potret ? new Dimension(0, 94) : new Dimension(238, 0));
+                    sidebarScroll.setHorizontalScrollBarPolicy(potret
+                            ? JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED : JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+                    sidebarScroll.setVerticalScrollBarPolicy(potret
+                            ? JScrollPane.VERTICAL_SCROLLBAR_NEVER : JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+                    body.add(sidebarScroll, posisiResto);
+                }
+                int lebarKatalog = body.getWidth() - (ringkas ? 0 : 330) - (potret ? 0 : 238);
+                int kolom = Math.max(2, Math.min(4, (lebarKatalog - 40) / 205));
+                GridLayout grid = (GridLayout) menuGrid.getLayout();
+                if (grid.getColumns() != kolom) {
+                    grid.setColumns(kolom);
+                    menuGrid.revalidate();
+                }
+                body.revalidate();
+            }
+        });
 
         layar.add(body, BorderLayout.CENTER);
         layar.add(bottomMenu(), BorderLayout.SOUTH);
@@ -314,12 +391,13 @@ public class KioskPanel extends JPanel {
     }
 
     private JPanel buildRingkasanKanan() {
-        JPanel kartu = UiTheme.card();
+        JPanel kartu = new UiTheme.RoundedPanel(UiTheme.NAVY, 22);
+        kartu.setBorder(new EmptyBorder(14, 16, 14, 16));
         kartu.setLayout(new BorderLayout(0, 10));
         JPanel atas = new JPanel();
         atas.setOpaque(false);
         atas.setLayout(new BoxLayout(atas, BoxLayout.Y_AXIS));
-        atas.add(UiTheme.label("Pesanan Anda", 20, UiTheme.NAVY, true));
+        atas.add(UiTheme.label("Pesananmu", 25, Color.WHITE, true));
         atas.add(cartJumlah);
         kartu.add(atas, BorderLayout.NORTH);
 
@@ -336,7 +414,7 @@ public class KioskPanel extends JPanel {
         bawah.setLayout(new BoxLayout(bawah, BoxLayout.Y_AXIS));
         JPanel totalRow = new JPanel(new BorderLayout());
         totalRow.setOpaque(false);
-        totalRow.add(UiTheme.label("Total", 18, UiTheme.TEXT, true), BorderLayout.WEST);
+        totalRow.add(UiTheme.label("Total", 18, UiTheme.DARK_MUTED, true), BorderLayout.WEST);
         totalRow.add(cartTotal, BorderLayout.EAST);
         bawah.add(totalRow);
         bawah.add(Box.createVerticalStrut(10));
@@ -346,6 +424,8 @@ public class KioskPanel extends JPanel {
         bisaPenuh(lihat);
         bawah.add(lihat);
         JButton batal = UiTheme.ghostButton("Batal");
+        batal.setBackground(UiTheme.DARK_PANEL);
+        batal.setForeground(Color.WHITE);
         batal.setAlignmentX(Component.LEFT_ALIGNMENT);
         batal.addActionListener(e -> {
             if (keranjang.isEmpty() || konfirmasi("Kosongkan keranjang?")) {
@@ -385,7 +465,7 @@ public class KioskPanel extends JPanel {
         JPanel kiri = new JPanel();
         kiri.setOpaque(false);
         kiri.setLayout(new BoxLayout(kiri, BoxLayout.Y_AXIS));
-        JLabel judul = UiTheme.label("Pesanan Anda", 28, UiTheme.NAVY, true);
+        JLabel judul = UiTheme.label("Periksa pesananmu", 34, UiTheme.NAVY, true);
         judul.setAlignmentX(Component.LEFT_ALIGNMENT);
         kiri.add(judul);
         kiri.add(Box.createVerticalStrut(12));
@@ -429,7 +509,7 @@ public class KioskPanel extends JPanel {
         JButton lanjut = UiTheme.primaryButton("Lanjut ke pembayaran");
         lanjut.addActionListener(e -> tampilBayar());
         kanan.add(lanjut, BorderLayout.SOUTH);
-        body.add(kanan, BorderLayout.EAST);
+        aturRingkasanResponsif(body, kanan);
 
         layar.add(body, BorderLayout.CENTER);
 
@@ -444,6 +524,24 @@ public class KioskPanel extends JPanel {
         bawah.add(lanjut2, BorderLayout.EAST);
         layar.add(bawah, BorderLayout.SOUTH);
         return layar;
+    }
+
+    private void aturRingkasanResponsif(JPanel body, JPanel ringkasan) {
+        Dimension ukuranLebar = ringkasan.getPreferredSize();
+        body.add(ringkasan, BorderLayout.EAST);
+        body.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentResized(java.awt.event.ComponentEvent e) {
+                boolean sempit = body.getWidth() < 760;
+                String posisi = sempit ? BorderLayout.SOUTH : BorderLayout.EAST;
+                BorderLayout layout = (BorderLayout) body.getLayout();
+                if (!posisi.equals(layout.getConstraints(ringkasan))) {
+                    ringkasan.setPreferredSize(sempit ? null : ukuranLebar);
+                    body.add(ringkasan, posisi);
+                    body.revalidate();
+                }
+            }
+        });
     }
 
     private JPanel barisRingkas(String label, JLabel nilai) {
@@ -485,7 +583,7 @@ public class KioskPanel extends JPanel {
         tfNominal.setFont(UiTheme.font(16));
         UiTheme.styleInput(tfNominal);
         nominalCard.add(tfNominal, BorderLayout.CENTER);
-        JLabel metodeNow = UiTheme.label("Metode: QRIS", 13, UiTheme.PRIMARY, true);
+        JLabel metodeNow = UiTheme.label("Metode: QRIS", 13, UiTheme.ACCENT_TEXT, true);
         metodeNow.setName("metodeNow");
         nominalCard.add(metodeNow, BorderLayout.SOUTH);
         nominalCard.setMaximumSize(new Dimension(Integer.MAX_VALUE, 110));
@@ -500,7 +598,7 @@ public class KioskPanel extends JPanel {
         info.setLayout(new BoxLayout(info, BoxLayout.Y_AXIS));
         bayarTotal.setMinimumSize(new Dimension(260, 46));
         bayarTotal.setPreferredSize(new Dimension(260, 46));
-        bayarTotal.setMaximumSize(new Dimension(Integer.MAX_VALUE, 46));
+        bayarTotal.setMaximumSize(new Dimension(Integer.MAX_VALUE, 56));
         bayarTotal.setHorizontalAlignment(SwingConstants.LEFT);
         info.add(UiTheme.label("Total tagihan", 16, UiTheme.MUTED, false));
         info.add(Box.createVerticalStrut(4));
@@ -511,7 +609,7 @@ public class KioskPanel extends JPanel {
         JButton bayar = UiTheme.primaryButton("Bayar sekarang");
         bayar.addActionListener(e -> bayar());
         kanan.add(bayar, BorderLayout.SOUTH);
-        body.add(kanan, BorderLayout.EAST);
+        aturRingkasanResponsif(body, kanan);
 
         layar.add(body, BorderLayout.CENTER);
 
@@ -593,34 +691,16 @@ public class KioskPanel extends JPanel {
 
     private JPanel buildSukses() {
         JPanel layar = new JPanel(new BorderLayout());
-        layar.setBackground(UiTheme.BG);
+        layar.setBackground(UiTheme.PRIMARY_SOFT);
         layar.add(header("Langkah 5 dari 5 · Selesai"), BorderLayout.NORTH);
 
         JPanel kartu = UiTheme.card();
         kartu.setLayout(new BoxLayout(kartu, BoxLayout.Y_AXIS));
         kartu.setBorder(new EmptyBorder(32, 40, 32, 40));
 
-        JLabel cek = new JLabel("✓", SwingConstants.CENTER) {
-            @Override
-            protected void paintComponent(java.awt.Graphics g) {
-                java.awt.Graphics2D g2 = (java.awt.Graphics2D) g.create();
-                g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,
-                        java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(UiTheme.SUCCESS);
-                g2.fillOval(0, 0, getWidth(), getHeight());
-                g2.dispose();
-                super.paintComponent(g);
-            }
-        };
-        cek.setFont(UiTheme.bold(40));
-        cek.setForeground(Color.WHITE);
-        cek.setPreferredSize(new Dimension(78, 78));
-        cek.setMaximumSize(new Dimension(78, 78));
-        cek.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        JLabel judul = UiTheme.label("Pembayaran berhasil", 30, UiTheme.NAVY, true);
+        JLabel judul = UiTheme.label("Pembayaran berhasil!", 38, UiTheme.NAVY, true);
         judul.setAlignmentX(Component.CENTER_ALIGNMENT);
-        JLabel ket = UiTheme.label("Tunjukkan nomor antrean ini ke counter restoran",
+        JLabel ket = UiTheme.label("Simpan nomor ini untuk mengambil pesananmu.",
                 15, UiTheme.MUTED, false);
         ket.setAlignmentX(Component.CENTER_ALIGNMENT);
         suksesNomor.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -640,7 +720,7 @@ public class KioskPanel extends JPanel {
         notif.setBackground(UiTheme.WARNING_SOFT);
         notif.setBorder(new EmptyBorder(12, 16, 12, 16));
         notif.setMaximumSize(new Dimension(660, 60));
-        notif.add(UiTheme.label("Notifikasi antrean dikirim ke layar TV dan web status.",
+        notif.add(UiTheme.label("Pantau pesanan di web atau lihat nomor di layar antrean.",
                 14, UiTheme.WARNING, true), BorderLayout.CENTER);
 
         JButton selesai = UiTheme.primaryButton("Selesai dan pesan lagi");
@@ -650,8 +730,6 @@ public class KioskPanel extends JPanel {
             tampil(KARTU_WELCOME, "Langkah 1 dari 5");
         });
 
-        kartu.add(cek);
-        kartu.add(Box.createVerticalStrut(12));
         kartu.add(judul);
         kartu.add(Box.createVerticalStrut(4));
         kartu.add(ket);
@@ -730,7 +808,7 @@ public class KioskPanel extends JPanel {
 
     private void isiSidebar() {
         sidebarResto.removeAll();
-        JLabel judul = UiTheme.label("Restoran", 12, new Color(0x9F, 0xB3, 0xD4), true);
+        JLabel judul = UiTheme.label("Restoran", 12, UiTheme.MUTED, true);
         judul.setBorder(new EmptyBorder(4, 10, 10, 10));
         judul.setAlignmentX(Component.LEFT_ALIGNMENT);
         sidebarResto.add(judul);
@@ -738,14 +816,14 @@ public class KioskPanel extends JPanel {
             JButton tombol = new JButton(resto.getInisial() + "   " + resto.getNama());
             tombol.setHorizontalAlignment(SwingConstants.LEFT);
             tombol.setFont(UiTheme.bold(13));
-            tombol.setForeground(Color.WHITE);
-            tombol.setBackground(restoDipilih != null
-                    && restoDipilih.getKodeResto().equals(resto.getKodeResto())
-                    ? UiTheme.PRIMARY : UiTheme.NAVY);
+            boolean aktif = restoDipilih != null
+                    && restoDipilih.getKodeResto().equals(resto.getKodeResto());
+            tombol.setForeground(UiTheme.TEXT);
+            tombol.setBackground(aktif ? UiTheme.PRIMARY_SOFT : UiTheme.CARD);
             tombol.setOpaque(true);
             tombol.setBorder(new EmptyBorder(10, 14, 10, 14));
             tombol.setFocusPainted(false);
-            tombol.setMaximumSize(new Dimension(Integer.MAX_VALUE, 46));
+            tombol.setMaximumSize(new Dimension(Integer.MAX_VALUE, 56));
             tombol.setAlignmentX(Component.LEFT_ALIGNMENT);
             tombol.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
             tombol.addActionListener(e -> pilihResto(resto));
@@ -788,16 +866,8 @@ public class KioskPanel extends JPanel {
             kategori.add(item.getKategori());
         }
         for (String k : kategori) {
-            JButton chip = new JButton(k);
             boolean aktif = k.equals(kategoriFilter);
-            chip.setFont(UiTheme.bold(12));
-            chip.setForeground(aktif ? Color.WHITE : UiTheme.TEXT);
-            chip.setBackground(aktif ? UiTheme.NAVY : UiTheme.CARD);
-            chip.setOpaque(true);
-            chip.setFocusPainted(false);
-            chip.setBorder(BorderFactory.createCompoundBorder(
-                    BorderFactory.createLineBorder(aktif ? UiTheme.NAVY : UiTheme.BORDER, 1, true),
-                    new EmptyBorder(6, 14, 6, 14)));
+            JButton chip = aktif ? UiTheme.primaryButton(k) : UiTheme.ghostButton(k);
             chip.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
             chip.addActionListener(e -> {
                 kategoriFilter = k;
@@ -846,23 +916,54 @@ public class KioskPanel extends JPanel {
         JPanel bawah = new JPanel(new BorderLayout());
         bawah.setOpaque(false);
         JLabel harga = UiTheme.label(UiTheme.rupiah(item.hitungHarga()), 15,
-                UiTheme.PRIMARY, true);
+                UiTheme.ACCENT_TEXT, true);
         bawah.add(harga, BorderLayout.WEST);
         JLabel stok = UiTheme.label("stok " + item.getStok(), 11, UiTheme.MUTED, false);
         stok.setHorizontalAlignment(SwingConstants.RIGHT);
         bawah.add(stok, BorderLayout.NORTH);
-        JButton tambah = new JButton("+");
+        JButton tambah = UiTheme.softButton("+");
         tambah.setFont(UiTheme.bold(18));
-        tambah.setForeground(UiTheme.PRIMARY);
+        tambah.setForeground(UiTheme.ACCENT_TEXT);
         tambah.setBackground(UiTheme.PRIMARY_SOFT);
         tambah.setFocusPainted(false);
-        tambah.setBorder(new EmptyBorder(2, 10, 2, 10));
+        tambah.setPreferredSize(new Dimension(56, 56));
         tambah.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         tambah.setEnabled(item.getStok() > 0 && item.isTersedia());
         tambah.addActionListener(e -> tambahItem(item, 1));
-        bawah.add(tambah, BorderLayout.EAST);
+        tambah.getAccessibleContext().setAccessibleName("Tambah " + item.getNama());
+        JButton detail = UiTheme.ghostButton("Detail");
+        detail.addActionListener(e -> tampilDetailMenu(item));
+        JPanel aksi = new JPanel(new FlowLayout(FlowLayout.RIGHT, 4, 0));
+        aksi.setOpaque(false);
+        aksi.add(detail);
+        aksi.add(tambah);
+        bawah.add(aksi, BorderLayout.SOUTH);
         kartu.add(bawah, BorderLayout.SOUTH);
         return kartu;
+    }
+
+    private void tampilDetailMenu(MenuItem item) {
+        JPanel isiDetail = new JPanel(new BorderLayout(0, 12));
+        javax.swing.JTextArea deskripsi = new javax.swing.JTextArea(item.getDeskripsi(), 3, 28);
+        deskripsi.setEditable(false);
+        deskripsi.setLineWrap(true);
+        deskripsi.setWrapStyleWord(true);
+        deskripsi.setFont(UiTheme.font(15));
+        deskripsi.setOpaque(false);
+        isiDetail.add(deskripsi, BorderLayout.CENTER);
+        isiDetail.add(UiTheme.label(UiTheme.rupiah(item.hitungHarga()) + "  ·  Stok " + item.getStok(),
+                15, UiTheme.TEXT, true), BorderLayout.SOUTH);
+
+        if (!item.isTersedia() || item.getStok() <= 0) {
+            JOptionPane.showMessageDialog(this, isiDetail, item.getNama(), JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        Object[] opsi = {"Tambah ke keranjang", "Tutup"};
+        int pilihan = JOptionPane.showOptionDialog(this, isiDetail, item.getNama(),
+                JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, opsi, opsi[0]);
+        if (pilihan == 0) {
+            tambahItem(item, 1);
+        }
     }
 
     private void tambahItem(MenuItem item, int qty) {
@@ -918,8 +1019,9 @@ public class KioskPanel extends JPanel {
         cartRingkas.removeAll();
         Map<String, List<ItemKeranjang>> perResto = kelompokResto();
         for (Map.Entry<String, List<ItemKeranjang>> entry : perResto.entrySet()) {
-            JLabel namaResto = UiTheme.label(entry.getKey(), 12, UiTheme.PRIMARY, true);
+            JLabel namaResto = UiTheme.label(entry.getKey(), 12, UiTheme.ACCENT_TEXT, true);
             namaResto.setBorder(new EmptyBorder(8, 0, 2, 0));
+            namaResto.setForeground(UiTheme.PRIMARY);
             cartRingkas.add(namaResto);
             for (ItemKeranjang ik : entry.getValue()) {
                 cartRingkas.add(barisCartRingkas(ik));
@@ -936,9 +1038,9 @@ public class KioskPanel extends JPanel {
         row.setOpaque(false);
         row.setBorder(new EmptyBorder(3, 0, 3, 0));
         row.add(UiTheme.label(ik.getJumlah() + "x " + ik.getItem().getNama(), 12,
-                UiTheme.TEXT, false), BorderLayout.WEST);
+                Color.WHITE, false), BorderLayout.WEST);
         row.add(UiTheme.label(UiTheme.rupiah(ik.getSubtotal()), 12,
-                UiTheme.TEXT, true), BorderLayout.EAST);
+                Color.WHITE, true), BorderLayout.EAST);
         return row;
     }
 
@@ -949,7 +1051,7 @@ public class KioskPanel extends JPanel {
         cartDaftar.removeAll();
         Map<String, List<ItemKeranjang>> perResto = kelompokResto();
         for (Map.Entry<String, List<ItemKeranjang>> entry : perResto.entrySet()) {
-            JLabel judul = UiTheme.label(entry.getKey(), 16, UiTheme.PRIMARY, true);
+            JLabel judul = UiTheme.label(entry.getKey(), 16, UiTheme.ACCENT_TEXT, true);
             judul.setBorder(new EmptyBorder(8, 0, 6, 0));
             judul.setAlignmentX(Component.LEFT_ALIGNMENT);
             cartDaftar.add(judul);
@@ -1092,7 +1194,7 @@ public class KioskPanel extends JPanel {
     }
 
     private void bisaPenuh(JButton tombol) {
-        tombol.setMaximumSize(new Dimension(Integer.MAX_VALUE, 46));
+        tombol.setMaximumSize(new Dimension(Integer.MAX_VALUE, 56));
     }
 
     private String labelTipe() {

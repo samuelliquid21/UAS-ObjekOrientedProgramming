@@ -71,11 +71,11 @@ public class RestoPanel extends JPanel {
     private final JPanel konten = new JPanel(kontenCards);
 
     private final JLabel sidebarNama = UiTheme.label("", 15, Color.WHITE, true);
-    private final JLabel sidebarInfo = UiTheme.label("", 12, new Color(0xB9, 0xC8, 0xE2), false);
+    private final JLabel sidebarInfo = UiTheme.label("", 12, UiTheme.DARK_MUTED, false);
     private final JLabel headerJudul = UiTheme.label("Dashboard", 28, UiTheme.TEXT, true);
     private final JLabel headerSub = UiTheme.label("", 13, UiTheme.MUTED, false);
     private final JLabel webStatus = UiTheme.label("Website ditutup", 13, Color.WHITE, true);
-    private final JLabel webUrl = UiTheme.label("", 10, new Color(0x9F, 0xB3, 0xD4), false);
+    private final JLabel webUrl = UiTheme.label("", 10, UiTheme.DARK_MUTED, false);
     private JButton webToggle;
 
     private final List<UiTheme.NavButton> navButtons = new ArrayList<>();
@@ -87,7 +87,7 @@ public class RestoPanel extends JPanel {
     private final JPanel kolomDiproses = kolomKanban();
     private final JPanel kolomSiap = kolomKanban();
     private final JLabel jmlBaru = UiTheme.pill("0", UiTheme.WARNING, UiTheme.WARNING_SOFT);
-    private final JLabel jmlDiproses = UiTheme.pill("0", UiTheme.PRIMARY, UiTheme.PRIMARY_SOFT);
+    private final JLabel jmlDiproses = UiTheme.pill("0", UiTheme.ACCENT_TEXT, UiTheme.PRIMARY_SOFT);
     private final JLabel jmlSiap = UiTheme.pill("0", UiTheme.SUCCESS, UiTheme.SUCCESS_SOFT);
     private final JLabel notifBaru = UiTheme.label("", 14, UiTheme.WARNING, true);
     private final UiTheme.RoundedPanel banner = new UiTheme.RoundedPanel(UiTheme.CARD, 14);
@@ -238,7 +238,7 @@ public class RestoPanel extends JPanel {
         side.add(brand);
         side.add(Box.createVerticalStrut(26));
 
-        UiTheme.RoundedPanel profil = new UiTheme.RoundedPanel(new Color(0x1B, 0x3D, 0x7B), 14);
+        UiTheme.RoundedPanel profil = new UiTheme.RoundedPanel(UiTheme.DARK_PANEL, 14);
         profil.setLayout(new BoxLayout(profil, BoxLayout.Y_AXIS));
         profil.setBorder(new EmptyBorder(12, 14, 12, 14));
         profil.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -264,7 +264,7 @@ public class RestoPanel extends JPanel {
 
         side.add(sectionLabel("WEBSITE RESTO"));
         side.add(Box.createVerticalStrut(8));
-        UiTheme.RoundedPanel webCard = new UiTheme.RoundedPanel(new Color(0x1B, 0x3D, 0x7B), 14);
+        UiTheme.RoundedPanel webCard = new UiTheme.RoundedPanel(UiTheme.DARK_PANEL, 14);
         webCard.setLayout(new BoxLayout(webCard, BoxLayout.Y_AXIS));
         webCard.setBorder(new EmptyBorder(12, 14, 12, 14));
         webCard.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -288,9 +288,9 @@ public class RestoPanel extends JPanel {
         side.add(Box.createVerticalGlue());
 
         JButton keluar = UiTheme.ghostButton("Keluar");
-        keluar.setBackground(new Color(0x1B, 0x3D, 0x7B));
+        keluar.setBackground(UiTheme.DARK_PANEL);
         keluar.setForeground(Color.WHITE);
-        keluar.setBorder(BorderFactory.createLineBorder(new Color(0x4F, 0x6E, 0xA8), 1, true));
+        keluar.setBorder(BorderFactory.createLineBorder(UiTheme.DARK_BORDER, 1, true));
         keluar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
         keluar.setAlignmentX(Component.LEFT_ALIGNMENT);
         keluar.addActionListener(e -> {
@@ -304,7 +304,7 @@ public class RestoPanel extends JPanel {
     }
 
     private JLabel sectionLabel(String text) {
-        JLabel label = UiTheme.label(text, 10, new Color(0x8F, 0xA8, 0xD0), true);
+        JLabel label = UiTheme.label(text, 10, UiTheme.DARK_MUTED, true);
         label.setAlignmentX(Component.LEFT_ALIGNMENT);
         label.setBorder(new EmptyBorder(0, 10, 0, 0));
         return label;
@@ -947,7 +947,7 @@ public class RestoPanel extends JPanel {
     }
 
     private JPanel emptyState(String judul, String sub) {
-        UiTheme.RoundedPanel panel = new UiTheme.RoundedPanel(new Color(0xF8, 0xFA, 0xFD), 12);
+        UiTheme.RoundedPanel panel = new UiTheme.RoundedPanel(UiTheme.BG, 12);
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.setBorder(new EmptyBorder(22, 16, 22, 16));
         panel.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -963,7 +963,7 @@ public class RestoPanel extends JPanel {
     }
 
     private JPanel kartuPesanan(Pesanan pesanan, String aksi, StatusPesanan tujuan) {
-        UiTheme.RoundedPanel kartu = new UiTheme.RoundedPanel(new Color(0xF8, 0xFA, 0xFD), 14);
+        UiTheme.RoundedPanel kartu = new UiTheme.RoundedPanel(UiTheme.BG, 14);
         kartu.setLayout(new BorderLayout(0, 8));
         kartu.setBorder(new EmptyBorder(13, 14, 13, 14));
         kartu.setMaximumSize(new Dimension(Integer.MAX_VALUE, 190));
@@ -1077,7 +1077,7 @@ public class RestoPanel extends JPanel {
                 ? "Aktif" : "Nonaktif",
                 item.isTersedia() && item.getStok() > 0 ? UiTheme.SUCCESS : UiTheme.MUTED,
                 item.isTersedia() && item.getStok() > 0
-                        ? UiTheme.SUCCESS_SOFT : new Color(0xEE, 0xF1, 0xF5));
+                        ? UiTheme.SUCCESS_SOFT : UiTheme.BG);
         status.setPreferredSize(new Dimension(80, 24));
         status.setHorizontalAlignment(JLabel.CENTER);
         JButton ubah = UiTheme.softButton("Ubah");
@@ -1269,10 +1269,10 @@ public class RestoPanel extends JPanel {
     }
 
     private JPanel menuCard(MenuItem item) {
-        UiTheme.RoundedPanel card = new UiTheme.RoundedPanel(new Color(0xF8, 0xFA, 0xFD), 14);
+        UiTheme.RoundedPanel card = new UiTheme.RoundedPanel(UiTheme.BG, 14);
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
         card.setBorder(new EmptyBorder(12, 13, 12, 13));
-        JLabel kategori = UiTheme.pill(item.getKategori(), UiTheme.PRIMARY, UiTheme.PRIMARY_SOFT);
+        JLabel kategori = UiTheme.pill(item.getKategori(), UiTheme.ACCENT_TEXT, UiTheme.PRIMARY_SOFT);
         kategori.setAlignmentX(Component.LEFT_ALIGNMENT);
         JLabel nama = UiTheme.label(item.getNama(), 14, UiTheme.TEXT, true);
         nama.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -1372,7 +1372,7 @@ public class RestoPanel extends JPanel {
     private JButton miniButton(String text) {
         JButton button = new JButton(text);
         button.setFont(UiTheme.bold(13));
-        button.setForeground(UiTheme.PRIMARY);
+        button.setForeground(UiTheme.ACCENT_TEXT);
         button.setBackground(UiTheme.PRIMARY_SOFT);
         button.setContentAreaFilled(false);
         button.setFocusPainted(false);

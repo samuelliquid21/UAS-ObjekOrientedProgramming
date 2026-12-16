@@ -5,32 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cek Status — MallFood</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/mallfood.css">
 </head>
 <body data-page="status">
   <header class="topbar">
     <div class="shell topbar-inner">
-      <a class="brand" href="/"><span class="brand-mark">M</span>MallFood</a>
+      <a class="brand" href="/">MallFood</a>
       <nav class="nav">
-        <a href="/" class="navlink">Restoran</a>
-        <a href="/status" class="navlink navlink-active">Cek Status</a>
+        <a href="/" class="navlink">Jelajah</a>
+        <a href="/status" class="navlink navlink-active" aria-current="page">Pesanan</a>
         <a href="/antrean" class="navlink">Papan Antrean</a>
       </nav>
     </div>
   </header>
 
-  <main class="shell-narrow py-10">
-    <section class="text-center">
-      <p class="eyebrow">Tracking Pesanan</p>
-      <h1 class="mt-2 text-4xl font-black tracking-tight text-brand-navy sm:text-5xl">Cek status pesananmu</h1>
-      <p id="status-hint" class="mx-auto mt-3 max-w-xl text-sm text-muted">Masukkan nomor antrean yang kamu terima setelah membayar.</p>
-      <form id="track-form" class="track-form mx-auto mt-6">
-        <input id="nomor" name="nomor" class="field" placeholder="Contoh: A-001" autocomplete="off" required>
-        <button class="btn-primary" type="submit">Cek Status</button>
-      </form>
+  <main class="shell-narrow py-10 status-page">
+    <section class="status-intro" aria-labelledby="status-title">
+      <p class="eyebrow">Pelacakan pesanan</p>
+      <h1 class="status-title" id="status-title">Pesananmu</h1>
+      <p id="status-hint" role="status" class="mx-auto mt-3 max-w-xl text-sm text-muted">Masukkan nomor antrean yang kamu terima setelah membayar.</p>
     </section>
 
     <section id="tracking" class="mt-8 hidden"></section>
-    <div id="empty" class="empty mt-8 hidden"></div>
+    <form id="track-form" class="track-form">
+      <input id="nomor" name="nomor" class="field" aria-label="Nomor antrean" placeholder="Contoh: A-001" autocomplete="off" required>
+      <button class="btn-primary" type="submit">Cek Status</button>
+    </form>
+    <div id="empty" role="status" class="empty mt-8 hidden"></div>
   </main>
 
   <footer class="footer">MallFood • UAS PBO • <span id="year"></span></footer>
