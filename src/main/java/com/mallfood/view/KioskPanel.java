@@ -147,6 +147,7 @@ public class KioskPanel extends JPanel {
 
         JPanel aksi = new JPanel(new java.awt.GridLayout(0, 1, 0, 8));
         aksi.setAlignmentX(Component.LEFT_ALIGNMENT);
+        aksi.setPreferredSize(new Dimension(245, 110));
         aksi.setMaximumSize(new Dimension(245, 110));
         aksi.setOpaque(false);
         aksi.add(mulai);
@@ -186,6 +187,14 @@ public class KioskPanel extends JPanel {
         tengah.add(kiri, BorderLayout.WEST);
         tengah.add(ilustrasi, BorderLayout.CENTER);
         layar.add(tengah, BorderLayout.CENTER);
+        restoGrid.setOpaque(false);
+        JScrollPane shortcut = new JScrollPane(restoGrid,
+                JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        shortcut.getHorizontalScrollBar().setUnitIncrement(24);
+        shortcut.getViewport().setBackground(UiTheme.PRIMARY);
+        shortcut.setPreferredSize(new Dimension(0, 133));
+        shortcut.setBorder(new EmptyBorder(4, 36, 14, 36));
+        layar.add(shortcut, BorderLayout.SOUTH);
         layar.addComponentListener(new java.awt.event.ComponentAdapter() {
             @Override
             public void componentResized(java.awt.event.ComponentEvent e) {
@@ -193,7 +202,6 @@ public class KioskPanel extends JPanel {
                 BorderLayout layout = (BorderLayout) tengah.getLayout();
                 String posisi = potret ? BorderLayout.SOUTH : BorderLayout.WEST;
                 if (!posisi.equals(layout.getConstraints(kiri))) {
-                    judul.setFont(UiTheme.display(potret ? 58 : 97));
                     judul.setText(potret ? "Lagi lapar?" : "Lagi");
                     judul2.setVisible(!potret);
                     if (potret) {
@@ -204,19 +212,23 @@ public class KioskPanel extends JPanel {
                         kiri.add(brand, 0);
                     }
                     tengah.add(kiri, posisi);
-                    tengah.revalidate();
                 }
+
+                int ukuranJudul = potret ? 58 : 97;
+                int tinggiHero = layar.getHeight() - shortcut.getPreferredSize().height;
+                // Kecilkan judul jika ruang di atas daftar restoran tidak cukup untuk kedua tombol.
+                do {
+                    judul.setFont(UiTheme.display(ukuranJudul));
+                    judul2.setFont(UiTheme.display(ukuranJudul));
+                    ((BoxLayout) kiri.getLayout()).invalidateLayout(kiri);
+                    if (kiri.getPreferredSize().height <= tinggiHero || ukuranJudul == 24) {
+                        break;
+                    }
+                    ukuranJudul = Math.max(24, ukuranJudul - 4);
+                } while (true);
+                tengah.revalidate();
             }
         });
-
-        restoGrid.setOpaque(false);
-        JScrollPane shortcut = new JScrollPane(restoGrid,
-                JScrollPane.VERTICAL_SCROLLBAR_NEVER, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
-        shortcut.getHorizontalScrollBar().setUnitIncrement(24);
-        shortcut.getViewport().setBackground(UiTheme.PRIMARY);
-        shortcut.setPreferredSize(new Dimension(0, 133));
-        shortcut.setBorder(new EmptyBorder(4, 36, 14, 36));
-        layar.add(shortcut, BorderLayout.SOUTH);
         return layar;
     }
 

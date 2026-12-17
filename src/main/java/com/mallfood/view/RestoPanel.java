@@ -163,6 +163,8 @@ public class RestoPanel extends JPanel {
         UiTheme.styleInput(pass);
         user.putClientProperty("JTextField.placeholderText", "Username");
         pass.putClientProperty("JTextField.placeholderText", "Password");
+        user.setAlignmentX(Component.LEFT_ALIGNMENT);
+        pass.setAlignmentX(Component.LEFT_ALIGNMENT);
         user.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
         pass.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
 
