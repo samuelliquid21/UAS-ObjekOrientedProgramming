@@ -24,7 +24,7 @@ Panduan kolaborasi agar 4 orang bisa kerja paralel tanpa saling merusak.
 | `database/`, `repository/`, `api/`, `web/`, `app/`, `util/`, `run.sh`, `setup-lib.sh` | **A2 (Samuel)** | A2 saja |
 | `service/`, `exception/` | **A3 (Demas)** | A3 saja |
 | `view/RestoPanel.java`, `AdminPanel.java`, `AntreanPanel.java`, `view/theme/` | **A4 (Reyhan)** | A4 saja |
-| `docs/`, `README.md`, `AGENTS.md`, `CONTRIBUTING.md` | Semua | per bagian, koordinasi dulu |
+| `docs/`, `README.md`, `CONTRIBUTING.md` | Semua | per bagian, koordinasi dulu |
 
 **File rawan konflik** (hanya 1 pemilik): `app/Main.java`, `app/AppContext.java`, `web/style.css`, `docs/team.md`.
 

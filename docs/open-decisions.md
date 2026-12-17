@@ -26,8 +26,8 @@ Catatan keputusan desain yang **sudah final** maupun **belum final**. Tujuannya:
 | D-12 | Teks UI **Bahasa Indonesia** | DIPUTUSKAN | Konsisten & mudah dinilai |
 | D-13 | Package dasar `com.mallfood` | DIPUTUSKAN | Konsisten di semua kelas |
 | D-14 | **5 tampilan**: Kiosk, Panel Resto, Panel Admin, Web HP, Layar TV | DIPUTUSKAN | Sesuai Figma |
-| D-15 | Nama class domain **Indonesia**, teknis **Inggris** | DIPUTUSKAN | Mengikuti contoh `AGENTS.md` |
-| D-16 | **Web HP & TV = halaman web**, bukan aplikasi native | DIPUTUSKAN | Native butuh Android Studio & bahasa lain; mata kuliah menilai Java/OOP |
+| D-15 | Nama class domain **Indonesia**, teknis **Inggris** | DIPUTUSKAN | Konsisten dengan konvensi penamaan proyek |
+| D-16 | **Web HP & TV = halaman web**, bukan aplikasi native | DIPUTUSKAN | Native butuh Android Studio & bahasa lain; fokus proyek pada Java/OOP |
 | D-17 | HTTP server memakai **`com.sun.net.httpserver`** bawaan JDK | DIPUTUSKAN | Nol dependency baru, cukup untuk demo |
 | D-18 | JSON ditulis manual di `api/Json.java` | DIPUTUSKAN | Menghindari dependency Jackson/Gson |
 | D-19 | **Satu proses JVM** menjalankan desktop **Swing + FlatLaf** + HTTP | DIPUTUSKAN | Demo cukup `./run.sh` (tanpa Maven) |
@@ -44,7 +44,7 @@ Catatan keputusan desain yang **sudah final** maupun **belum final**. Tujuannya:
 | D-30 | API + web jalan di **port 8080** dalam JVM yang sama dengan desktop | DIPUTUSKAN | Satu perintah `./run.sh`; semua bisa langsung pakai |
 | D-31 | Web **per resto** (`/r/{kode}`, `/antrean/{kode}`), bukan satu halaman gabungan | DIPUTUSKAN | Resto bisa punya tautan sendiri; antrean tidak tercampur |
 | D-32 | Kolom **`web_aktif`** per resto + tombol buka/tutup di Panel Resto & Admin | DIPUTUSKAN | Resto bisa menutup website/antrean online saat tutup |
-| D-33 | Menu **CRUD dari Panel Resto** (tambah/ubah/hapus/aktif-nonaktif) | DIPUTUSKAN | Rubrik "fungsi dasar lengkap"; resto bisa kelola stok sendiri |
+| D-33 | Menu **CRUD dari Panel Resto** (tambah/ubah/hapus/aktif-nonaktif) | DIPUTUSKAN | Fungsi dasar lengkap; resto bisa kelola stok sendiri |
 
 ---
 
@@ -74,7 +74,7 @@ Catatan keputusan desain yang **sudah final** maupun **belum final**. Tujuannya:
 | X-02 | Aplikasi mobile native (Android/iOS) | Butuh tooling & bahasa lain; tidak menilai Java |
 | X-03 | Payment gateway asli (Midtrans, dsb.) | Butuh akun & jaringan; pembayaran disimulasikan |
 | X-04 | WhatsApp Business API asli | Butuh akun bisnis, biaya, dan verifikasi |
-| X-05 | Multi-mall | Memperluas domain tanpa nilai tambah rubrik |
+| X-05 | Multi-mall | Memperluas domain di luar ruang lingkup proyek |
 | X-06 | Login untuk pelanggan | Menghambat alur kiosk; tidak perlu untuk penilaian |
 | X-07 | Keranjang lintas *mall* | Melanggar D-06 & scope |
 | X-08 | Menyimpan password plaintext | Melanggar keamanan dasar |
@@ -104,4 +104,4 @@ Catatan keputusan desain yang **sudah final** maupun **belum final**. Tujuannya:
 | 3.0 | 4 klien (kiosk, resto, admin, mobile), login resto/admin, notifikasi HP, Gate 1 | Konsep self-order kiosk multi-resto |
 | **4.0** | **Satu keranjang multi-resto, nomor antrean, QRIS/Kartu/Kasir, pajak 10%, counter per resto, layar TV, kasir POS, pencairan komisi 10%, 11 tabel** | **Mengikuti desain Figma final tim** |
 
-> Perubahan 3.0 → 4.0 menyentuh **semua** dokumen: `prd.md`, `technical-spec.md`, `database.md`, `ui-design.md`, `wbs.md`, `AGENTS.md`, `README.md`, `deployment.md`, `setup-dev.md`, `laporan.md`, `slide-outline.md`, `git-workflow.md`, dan README tiap folder. Semua sudah disinkronkan.
+> Perubahan 3.0 → 4.0 menyentuh **semua** dokumen: `prd.md`, `technical-spec.md`, `database.md`, `ui-design.md`, `wbs.md`, `README.md`, `deployment.md`, `setup-dev.md`, `laporan.md`, `slide-outline.md`, `git-workflow.md`, dan README tiap folder. Semua sudah disinkronkan.

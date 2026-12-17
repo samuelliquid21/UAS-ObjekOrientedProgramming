@@ -1,6 +1,6 @@
 # MallFood · Implementasi redesign
 
-Branch `feature/ui-redesign`. Acuan visual adalah file Figma MallFood PBO UAS, terutama halaman *Design System*, *Kiosk*, *Varian 2*, *Mobile*, *Resto*, *Admin*, dan *TV Display*. Implementasi memakai Java Swing/FlatLaf dan HTML/CSS/JavaScript yang sudah ada.
+Branch `feature/ui-redesign`. Acuan visual adalah file desain Figma MallFood, terutama halaman *Design System*, *Kiosk*, *Varian 2*, *Mobile*, *Resto*, *Admin*, dan *TV Display*. Implementasi memakai Java Swing/FlatLaf dan HTML/CSS/JavaScript yang sudah ada.
 
 ## Pemetaan frame
 
@@ -36,7 +36,7 @@ Branch `feature/ui-redesign`. Acuan visual adalah file Figma MallFood PBO UAS, t
 - Pengujian Edge mencakup direktori restoran, detail resto/menu, pelacakan nomor dan total, error pelacakan, navigasi pada viewport ponsel, dan antrean global serta per resto.
 - Perbandingan `pg_dump --schema-only` untuk baseline dan redesign identik. Git diff area backend, database, dan konfigurasi koneksi kosong. Data yang dipakai pengujian berasal dari database PostgreSQL sementara.
 
-### Uji ulang CTA pada branch redesign
+### Uji ulang alur pada branch redesign
 
 Acuan skenario adalah [Hasil QA MallFood — Demas](hasil-qa-demas.md). Build dengan target Java 17, `SmokeTest`, `E2ETest`, otomasi Swing, dan otomasi Edge lulus. Seluruh transaksi baru dijalankan di PostgreSQL uji terpisah.
 

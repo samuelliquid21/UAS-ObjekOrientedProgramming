@@ -1,7 +1,7 @@
 # MallFood
 
 **Self-order food court multi-restoran** — satu keranjang lintas resto, satu pembayaran,
-satu nomor antrean. Proyek **UAS Pemrograman Berorientasi Objek**.
+satu nomor antrean. Aplikasi self-order food court untuk satu mall dengan banyak restoran.
 
 Pelanggan memesan lewat **kiosk** atau **web**, membayar sekali, lalu mengambil pesanan
 di **counter restoran** masing-masing. Tanpa kurir, tanpa akun pelanggan.
@@ -34,7 +34,7 @@ api/ (HTTP)    ─┘        ↑
 - Tidak ada logika bisnis di panel/handler.
 - Lima tampilan memakai `service` yang sama.
 
-Detail: [`docs/technical-spec.md`](docs/technical-spec.md) · [`AGENTS.md`](AGENTS.md).
+Detail: [`docs/technical-spec.md`](docs/technical-spec.md).
 
 ## Menjalankan
 
@@ -100,4 +100,4 @@ Aturan kontribusi: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 - Password di-hash dengan **PBKDF2-HMAC-SHA256**.
 - Semua query memakai `PreparedStatement`.
-- Jangan commit `.env`, kredensial, atau data pribadi. Gunakan `.env.example` sebagai template.
+- Jangan commit `.env`, secret produksi, atau data pribadi. Gunakan `.env.example` sebagai template; kredensial demo resmi ada di [`AKUN_BARU.md`](AKUN_BARU.md).

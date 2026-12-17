@@ -2,9 +2,7 @@
 
 **Nama Produk:** MallFood (working title)
 **Status:** Final untuk implementasi
-**Pemilik:** Tim UAS PBO (4 anggota)
-**Mata Kuliah:** Pemrograman Berorientasi Objek
-**Batas Akhir:** 18 Desember 2026, 23.59 WIB
+**Pemilik:** Tim MallFood (4 anggota)
 **Versi:** 4.0 — mengikuti desain Figma final
 **Dokumen terkait:** `docs/technical-spec.md`, `docs/database.md`, `docs/ui-design.md`, `docs/wbs.md`
 
@@ -67,7 +65,7 @@ Di sisi pengelola ada dua aplikasi desktop:
 | M-5 | Status pesanan tidak diketahui | Layar TV + tracking HP realtime |
 | M-6 | Pengelola buta data | Panel Admin: penjualan, resto, kiosk, pencairan |
 
-### 2.3 Mengapa penting untuk mata kuliah PBO
+### 2.3 Mengapa penting untuk arsitektur berlapis
 
 Sistem ini memaksa pemisahan **tampilan / logika bisnis / akses data** karena ada **empat klien** (kiosk, panel resto, panel admin, web mobile/TV) yang memakai **inti logika yang sama**:
 
@@ -75,7 +73,7 @@ Sistem ini memaksa pemisahan **tampilan / logika bisnis / akses data** karena ad
 - Service harus satu-satunya tempat aturan bisnis — kalau tidak, aturan pajak & pembayaran ditulis ulang di 4 tempat.
 - Repository harus satu pintu akses data.
 
-Inilah bukti nyata **Single Responsibility** dan **Dependency Inversion** yang bisa dijelaskan di laporan, bukan sekadar teori.
+Inilah bukti nyata **Single Responsibility** dan **Dependency Inversion** yang bisa dijelaskan di dokumentasi teknis, bukan sekadar teori.
 
 ---
 
@@ -397,9 +395,9 @@ Detail lengkap di `docs/technical-spec.md`.
 
 ---
 
-## 10. Kriteria Keberhasilan (selaras rubrik UAS)
+## 10. Kriteria Keberhasilan
 
-| Kriteria rubrik | Target proyek |
+| Kriteria | Target proyek |
 |---|---|
 | ≥6 class domain + class diagram | 14 class inti + 6 enum + 3 interface |
 | ≥3 prinsip SOLID | 5 prinsip, dengan bukti multi-klien |
@@ -422,7 +420,7 @@ Detail lengkap di `docs/technical-spec.md`.
 | Notifikasi WhatsApp tidak nyata | Demo dianggap gagal | Jujur: disimulasikan + dibuktikan lewat tabel `notifikasi` dan log |
 | Realtime rewel | Demo gagal | Fallback polling 3 detik + tombol refresh manual |
 | 4 orang menyentuh file sama | Konflik git | Satu folder satu orang, branch terpisah |
-| Password bocor di repo | Nilai keamanan turun | Hash + `.env` tidak di-commit |
+| Password bocor di repo | Kualitas keamanan turun | Hash + `.env` tidak di-commit |
 
 ---
 
@@ -443,4 +441,4 @@ Detail lengkap di `docs/technical-spec.md`.
 | Panel Admin | 5 layar | **4 layar (+ Pencairan Dana)** |
 | Tabel database | 7 | **11** |
 
-**Konsekuensi:** `AGENTS.md`, `README.md`, `technical-spec.md`, `database.md`, `wbs.md`, `deployment.md`, `open-decisions.md`, `laporan.md`, `slide-outline.md` **wajib** mengikuti v4.0. Semua sudah disinkronkan.
+**Konsekuensi:** `README.md`, `technical-spec.md`, `database.md`, `wbs.md`, `deployment.md`, `open-decisions.md`, `laporan.md`, `slide-outline.md` **wajib** mengikuti v4.0. Semua sudah disinkronkan.

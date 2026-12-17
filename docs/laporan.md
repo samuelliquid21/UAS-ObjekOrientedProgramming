@@ -310,7 +310,6 @@ MallFood berhasil menerapkan konsep OOP pada aplikasi nyata: dua hierarki inheri
 - ERD: **`[ISI]`**
 - Link repo: `https://github.com/samuelliquid21/UAS-ObjekOrientedProgramming`
 - Struktur folder & pembagian tugas: lihat [`team.md`](team.md)
-- Tracker: tab **CTA** di Google Sheets pada Workspace tim.
 
 ---
 

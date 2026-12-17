@@ -13,8 +13,8 @@ Index dokumen proyek. Mulai dari [`team.md`](team.md) untuk panduan kerja tim.
 | [`setup-dev.md`](setup-dev.md) | Setup JDK, PostgreSQL, Swing, `run.sh` |
 | [`git-workflow.md`](git-workflow.md) | Alur Git detail |
 | [`open-decisions.md`](open-decisions.md) | Keputusan desain final & terbuka |
-| [`laporan.md`](laporan.md) | Template laporan UAS |
+| [`laporan.md`](laporan.md) | Laporan proyek |
 | [`slide-outline.md`](slide-outline.md) | Kerangka slide & skenario video |
 | [`wbs.md`](wbs.md) | Work breakdown structure |
 
-Aset desain ada di [`resources/`](resources/), materi tugas di [`resources/assignment/`](resources/assignment/).
+Aset desain ada di [`resources/`](resources/).

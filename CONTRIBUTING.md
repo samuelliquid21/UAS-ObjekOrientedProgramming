@@ -52,7 +52,7 @@ Aturan:
 
 - Satu commit = satu perubahan logis.
 - Jangan commit file build (`out/`), JAR (`lib/*.jar`), `.env`, atau file pribadi.
-- Jangan commit password/secret dalam bentuk apa pun.
+- Jangan commit secret produksi atau file `.env`; kredensial demo resmi ada di [`AKUN_BARU.md`](AKUN_BARU.md).
 
 ## 4. Pull Request
 
@@ -71,7 +71,7 @@ Jangan force-push ke `main` dan jangan merge PR milik sendiri tanpa review.
 - Selalu gunakan `PreparedStatement`; password wajib di-hash (PBKDF2).
 - Jangan hardcode pajak/komisi (`0.10`) — gunakan `AppConfig`.
 - Jangan mengubah aturan domain: nomor antrean, pajak 10%, 1 grup = 1 pembayaran.
-- Ikuti [`AGENTS.md`](AGENTS.md) untuk aturan arsitektur lengkap.
+- Ikuti [`docs/technical-spec.md`](docs/technical-spec.md) untuk aturan arsitektur lengkap.
 
 ## 6. Verifikasi Sebelum Push
 
@@ -92,4 +92,4 @@ Jika relevan, jalankan `SmokeTest` dan `E2ETest` (lihat [`docs/team.md`](docs/te
 - Dokumentasi tim: [`docs/team.md`](docs/team.md).
 - Spesifikasi: [`docs/technical-spec.md`](docs/technical-spec.md).
 - Jangan menambah file Markdown baru di root tanpa alasan jelas; taruh di `docs/`.
-- Perbarui status tugas tim di tab **CTA** Google Sheets pada Workspace tim.
+- Perbarui dokumentasi terkait bila ada perubahan perilaku atau konfigurasi.

@@ -33,7 +33,3 @@ Thumbs.db
 
 # ==== Lock file LibreOffice ====
 .~lock.*#
-
-# ==== Salinan lokal CTA tim ====
-/CTA_Tracker_PBO.xlsx
-/~$CTA_Tracker_PBO.xlsx

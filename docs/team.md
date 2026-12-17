@@ -1,12 +1,11 @@
-# Panduan Tim — MallFood (UAS PBO)
+# Panduan Tim — MallFood
 
 Dokumen ini menggantikan catatan tim yang sebelumnya terpisah-pisah di root.
 Isinya: gambaran aplikasi, pembagian tugas, akun, cara setup, struktur folder,
 alur kerja Git, dan sisa pekerjaan.
 
 > **Status kode:** selesai dan berjalan (`./run.sh`).
-> **Sisa pekerjaan:** diagram, laporan, screenshot, slide, video, PDF, submit.
-> **Tracker tim:** tab **CTA** di Google Sheets pada Workspace tim.
+> **Sisa pekerjaan:** diagram, laporan, screenshot, slide, video, dan PDF.
 
 ---
 
@@ -84,7 +83,7 @@ MallFood adalah sistem **self-order food court** untuk **1 mall, banyak restoran
 | Sebelum demo | Reset database ke **0 transaksi**; `E2E` membuat data uji | Samuel |
 | Dokumen | Class diagram/ERD, isi `[ISI]`, screenshot, slide, video, PDF | Amel, Demas, Reyhan |
 
-Rincian status dan deadline ada di tab **CTA** di Google Sheets pada Workspace tim.
+Rincian status dan deadline ada di dokumen perencanaan tim.
 
 ---
 
@@ -147,7 +146,6 @@ java --add-modules jdk.httpserver -cp "out:lib/flatlaf.jar:lib/postgresql.jar" c
 UAS-ObjekOrientedProgramming/
 ├── README.md
 ├── CONTRIBUTING.md
-├── AGENTS.md
 ├── run.sh
 ├── database/          schema.sql, seed.sql, setup-db.sh
 ├── docs/              dokumen, laporan, slide, aset
@@ -191,7 +189,7 @@ Satu branch untuk satu orang/tugas; jangan mengubah file milik anggota lain tanp
 - [ ] `git pull` versi terbaru
 - [ ] `./run.sh` berhasil
 - [ ] Uji alur Kiosk → Panel Resto → status web/TV
-- [ ] Perbarui status tugas di tab **CTA** pada Workspace tim
+- [ ] Perbarui dokumentasi terkait
 - [ ] Catat progress/kesulitan di grup
 
 ---

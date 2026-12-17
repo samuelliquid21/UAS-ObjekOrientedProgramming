@@ -2,7 +2,7 @@
 
 **Status:** Final untuk implementasi
 **Versi:** 4.0 — mengikuti desain Figma final
-**Owner:** Tim UAS PBO
+**Owner:** Tim MallFood
 **Baseline:** `docs/prd.md` v4.0
 **Dokumen terkait:** `docs/prd.md`, `docs/database.md`, `docs/ui-design.md`, `docs/wbs.md`, `docs/deployment.md`
 
@@ -571,7 +571,7 @@ public interface NotifikasiListener {
 
 ---
 
-## 10. Traceability ke Rubrik
+## 10. Traceability Konsep OOP
 
 | Konsep | Bukti |
 |---|---|

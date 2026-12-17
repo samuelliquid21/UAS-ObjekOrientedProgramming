@@ -17,7 +17,7 @@
 - [ ] Alur utama diuji (Kiosk → Panel Resto → Web/TV)
 - [ ] Tidak ada SQL/logika bisnis di `view/` atau `api/`
 - [ ] Tidak ada secret, `.env`, JAR, atau file build yang ikut ter-commit
-- [ ] Dokumentasi/tracker diperbarui bila perlu
+- [ ] Dokumentasi diperbarui bila perlu
 
 ## Bukti
 
