@@ -47,6 +47,7 @@ public class AdminPanel extends JPanel {
     private final JPanel isi = new JPanel(cards);
 
     private final CardLayout kontenCards = new CardLayout();
+    private final java.util.Map<String,AdminOperasionalPanel> operasional = new java.util.LinkedHashMap<>();
     private final JPanel konten = new JPanel(kontenCards);
     private final JLabel pageTitle = UiTheme.label("Dashboard", 28, UiTheme.TEXT, true);
     private final JLabel pageSub = UiTheme.label("", 13, UiTheme.MUTED, false);
@@ -91,6 +92,8 @@ public class AdminPanel extends JPanel {
         UiTheme.styleInput(pass);
         user.putClientProperty("JTextField.placeholderText", "Username");
         pass.putClientProperty("JTextField.placeholderText", "Password");
+        user.setAlignmentX(Component.LEFT_ALIGNMENT);
+        pass.setAlignmentX(Component.LEFT_ALIGNMENT);
         user.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
         pass.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
 
@@ -142,6 +145,11 @@ public class AdminPanel extends JPanel {
         konten.setOpaque(false);
         konten.add(buildDashboard(), "dashboard");
         konten.add(buildKelolaResto(), "resto");
+        for (String nama : java.util.List.of("Kiosk","Pencairan","Laporan Penjualan")) {
+            AdminOperasionalPanel panel = new AdminOperasionalPanel(nama);
+            operasional.put(nama,panel);
+            konten.add(panel,nama);
+        }
         kanan.add(konten, BorderLayout.CENTER);
         layar.add(kanan, BorderLayout.CENTER);
         return layar;
@@ -184,6 +192,7 @@ public class AdminPanel extends JPanel {
         side.add(nav("Dashboard", "dashboard", true));
         side.add(Box.createVerticalStrut(4));
         side.add(nav("Restoran & Website", "resto", false));
+        for (String nama : java.util.List.of("Kiosk","Pencairan","Laporan Penjualan")) side.add(nav(nama,nama,false));
         side.add(Box.createVerticalGlue());
 
         JPanel bantuan = UiTheme.RoundedPanel.class.cast(new UiTheme.RoundedPanel(
@@ -443,13 +452,15 @@ public class AdminPanel extends JPanel {
     private void tampilkan(String kartu) {
         kontenCards.show(konten, kartu);
         boolean dashboard = "dashboard".equals(kartu);
-        pageTitle.setText(dashboard ? "Dashboard" : "Restoran & Website");
+        String judul = dashboard ? "Dashboard" : kartu.equals("resto") ? "Restoran & Website" : kartu;
+        pageTitle.setText(judul);
+        if (operasional.containsKey(kartu)) operasional.get(kartu).buka();
         pageSub.setText(dashboard
                 ? "Ringkasan operasional food court hari ini."
-                : "Kelola resto, status buka, dan akses website.");
+                : kartu.equals("resto") ? "Kelola resto, status buka, dan akses website." : "");
         pageTitle.getParent().revalidate();
         for (int i = 0; i < navs.size(); i++) {
-            navs.get(i).setAktif((i == 0) == dashboard);
+            navs.get(i).setAktif(navs.get(i).getText().equals(judul));
         }
     }
 
