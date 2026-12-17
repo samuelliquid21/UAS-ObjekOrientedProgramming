@@ -125,7 +125,7 @@ public class AdminPanel extends JPanel {
         kartu.add(pass);
         kartu.add(Box.createVerticalStrut(22));
         kartu.add(masuk);
-        JLabel hint = UiTheme.label("Akun demo: admin / admin123", 12, UiTheme.MUTED, false);
+        JLabel hint = UiTheme.label("Gunakan akun admin MallFood.", 12, UiTheme.MUTED, false);
         hint.setAlignmentX(Component.LEFT_ALIGNMENT);
         kartu.add(Box.createVerticalStrut(12));
         kartu.add(hint);

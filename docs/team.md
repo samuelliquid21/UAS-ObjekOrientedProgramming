@@ -95,10 +95,10 @@ Database berisi **20 restoran**, **400 menu** (20/resto), **21 akun**, tanpa tra
 
 | Peran | Username | Password |
 |---|---|---|
-| Admin | `admin` | `admin123` |
-| Resto R01–R20 | `resto01` … `resto20` | `resto123` |
+| Admin | `admin_mallfood` | `mymallfoodappweb123` |
+| Resto R01–R20 | `muyami_sushi` … `salad_bar` | `<nama_resto>12345678` |
 
-Contoh: `resto01` = R01 Muyami Sushi (counter 1).
+Contoh: `muyami_sushi` = R01 Muyami Sushi (counter 1). Daftar lengkap ada di [`../AKUN_BARU.md`](../AKUN_BARU.md).
 
 ---
 

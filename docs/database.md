@@ -383,8 +383,8 @@ CHECK (periode_selesai >= periode_mulai)
 | Restoran | 6 | `R01` Geprek Bu Rina (counter 2), `R02` Mie Sedap (counter 3), `R03` Bakso Kita (counter 4), `R04` Kopi Senja (counter 5), `R05` Es Teler Segar (counter 6), `R06` Martabak Manis (counter 7) |
 | Menu | ±24 | 4 menu per resto, campuran `MAKANAN` & `MINUMAN` |
 | Tambahan | ±10 | Telur +4.000, Keju +5.000, Extra sambal +2.000 |
-| Akun admin | 1 | `admin` / password di-hash |
-| Akun resto | 6 | `resto01`–`resto06`, masing-masing terikat satu resto |
+| Akun admin | 1 | `admin_mallfood` / password di-hash |
+| Akun resto | 20 | `muyami_sushi`–`salad_bar` (lihat `AKUN_BARU.md`), masing-masing terikat satu resto |
 | Unit kiosk | 2 | `KIOSK-01` Lobby Utara, `KIOSK-02` Depan Lift |
 | Grup pesanan contoh | 3 | Mengisi dashboard, panel resto, TV |
 | Pencairan contoh | 2 | Periode 1–7 Nov |

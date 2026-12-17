@@ -269,7 +269,7 @@ Pengujian dijalankan pada 14 Desember 2026 dengan PostgreSQL lokal dan aplikasi 
 | 4 | Bayar kurang | Kiosk | nominal < total | `PembayaranKurangException` | Lulus |
 | 5 | Stok habis | Kiosk | qty > stok | `StokHabisException` | Lulus |
 | 6 | Checkout | Kiosk | valid | nomor antrean `A-0xx` | Lulus (`A-001`) |
-| 7 | Login resto | Resto | `resto01` | masuk ke R01 saja | Lulus |
+| 7 | Login resto | Resto | `muyami_sushi` | masuk ke R01 saja | Lulus |
 | 8 | Akses lintas resto | Resto | ubah pesanan R02 | `AksesDitolakException` | Lulus (unit) |
 | 9 | Transisi liar | Resto | BARU → SIAP | ditolak | Lulus |
 | 10 | Pesanan masuk otomatis | Resto | kiosk checkout | muncul tanpa refresh | Lulus (polling 3 dtk) |

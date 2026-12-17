@@ -105,8 +105,10 @@ javac --add-modules jdk.httpserver -encoding UTF-8 -cp "$CP" -d out @out/sources
 
 | Username | Password | Peran |
 |---|---|---|
-| `admin` | `admin123` | Admin |
-| `resto01` … `resto20` | `resto123` | Resto R01 … R20 |
+| `admin_mallfood` | `mymallfoodappweb123` | Admin |
+| `muyami_sushi` … `salad_bar` | `<nama_resto>12345678` | Resto R01 … R20 |
+
+Daftar lengkap kredensial resto ada di [`../AKUN_BARU.md`](../AKUN_BARU.md).
 
 - (Opsional) Reset data pesanan sebelum demo:
   ```sql
@@ -126,7 +128,7 @@ javac --add-modules jdk.httpserver -encoding UTF-8 -cp "$CP" -d out @out/sources
 6. **Langkah 5**: tunjukkan **nomor antrean** besar (mis. `A-001`) + estimasi per resto.
 
 ### Bagian 2 — Panel Resto (2 menit)
-7. Tab **Panel Resto** → login `resto01` / `resto123` (resto **Muyami Sushi**).
+7. Tab **Panel Resto** → login `muyami_sushi` / `muyami_sushi12345678` (resto **Muyami Sushi**).
 8. Tunjukkan pesanan masuk di kolom **Baru** (madre memuat otomatis).
 9. Tekan **Terima** → pindah ke **Diproses**; lalu **Tandai siap** → **Siap diambil**.
 10. (Opsional) Tunjukkan **Kasir (POS)** dan **Kelola Menu** (tambah/ubah/nonaktifkan).
@@ -137,7 +139,7 @@ javac --add-modules jdk.httpserver -encoding UTF-8 -cp "$CP" -d out @out/sources
 13. Tunjukkan bukti notifikasi di tabel `notifikasi` (kanal WHATSAPP).
 
 ### Bagian 4 — Admin (1 menit)
-14. Tab **Panel Admin** → login `admin` / `admin123`.
+14. Tab **Panel Admin** → login `admin_mallfood` / `mymallfoodappweb123`.
 15. Dashboard: total restoran, resto aktif, website aktif, total menu, grafik menu per kategori.
 16. Buka **Restoran & Website** → cari resto → **Buka/Tutup web** atau **Aktifkan/Nonaktifkan** → tunjukkan status web berubah.
 17. (Opsional) **Tambah restoran** / **Tambah akun resto**.

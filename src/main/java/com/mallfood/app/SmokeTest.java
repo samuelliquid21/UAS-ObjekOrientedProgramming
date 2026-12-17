@@ -26,10 +26,10 @@ public class SmokeTest {
 
         System.out.println("\n=== LOGIN (PBKDF2) ===");
         AuthService auth = new AuthService(new JdbcPenggunaRepository());
-        Pengguna admin = auth.login("admin", "admin123");
-        System.out.println("admin/admin123    -> " + admin.getPeran() + " (" + admin.getNama() + ")");
-        Pengguna resto = auth.login("resto01", "resto123");
-        System.out.println("resto01/resto123  -> " + resto.getPeran() + " (" + resto.getNama() + ")");
+        Pengguna admin = auth.login("admin_mallfood", "mymallfoodappweb123");
+        System.out.println("admin_mallfood    -> " + admin.getPeran() + " (" + admin.getNama() + ")");
+        Pengguna resto = auth.login("muyami_sushi", "muyami_sushi12345678");
+        System.out.println("muyami_sushi      -> " + resto.getPeran() + " (" + resto.getNama() + ")");
 
         System.out.println("\n=== MENU ===");
         MenuService menuService = new MenuService(

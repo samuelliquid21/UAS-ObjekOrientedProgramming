@@ -1,6 +1,6 @@
 -- MallFood seed v2.0 (PostgreSQL)
 -- 20 restoran, 400 menu (20 per resto), 21 akun asli. TANPA transaksi dummy.
--- Password: admin/admin123, resto01..resto20/resto123 (PBKDF2-SHA256, 120000 iterasi)
+-- Password: admin_mallfood/mymallfoodappweb123, <nama_resto>/<nama_resto>12345678 (PBKDF2-SHA256, 120000 iterasi; lihat AKUN_BARU.md)
 
 INSERT INTO restoran (kode_resto, nama, counter, jam_buka, inisial, deskripsi) VALUES
 ('R01','Muyami Sushi',1,'10.00 - 22.00','MY','Sushi & Japanese cuisine'),
@@ -437,27 +437,27 @@ INSERT INTO tambahan (menu_item_id, nama, harga) VALUES
 (91,'Extra Keju',8000);
 
 INSERT INTO pengguna (username, password_hash, nama, peran, kode_resto) VALUES
-('admin','pbkdf2_sha256$120000$p0sqWHwHCFMsl1Fi9hUSIw==$57b+2WNxv72EWlw4XMkKSsAAYSbmiq81hym3tYJ1vRw=','Administrator','ADMIN',NULL),
-('resto01','pbkdf2_sha256$120000$TNNuaNNVNDPGTwyf+QHfpQ==$ifEADOFIXh0HlrTGGhWmCPCY5saf3jhefUX7WPeRyK0=','Muyami Sushi','RESTO','R01'),
-('resto02','pbkdf2_sha256$120000$pPpHl4k2ho2GR6JL88gcbQ==$z2ChhlCsE5RJLZb9L49ydDXoyrYcegUJH+iD0SkKt/Y=','Sakura Ramen','RESTO','R02'),
-('resto03','pbkdf2_sha256$120000$SsaFzy+m3C8rrlBnBrOQ+g==$lWFEvwIrwHCZbZzuTBue7XD682U9RIEe3slaoRmQgQ4=','Seoul Garden','RESTO','R03'),
-('resto04','pbkdf2_sha256$120000$WYhnLOHOFbGaLLoUW/I5iA==$c6EWD1Q4B5mFnd7u+oLIN3Q8vvsO6K1l4eB3hBHBN9Q=','Tokyo Bento','RESTO','R04'),
-('resto05','pbkdf2_sha256$120000$PXzjSSgVXPAHIHQVcWfdPA==$XmOITRqrTYAm5R99Q1S2kwa3OD26ozvYgc5lHN3226A=','Napoli Pizzeria','RESTO','R05'),
-('resto06','pbkdf2_sha256$120000$fCjd7KmByNkjMB7dULOcpg==$nzhWSHBsHD6ts3RqXsToH63tRkIawuUWjV8UEKEOxUw=','Burger Lab','RESTO','R06'),
-('resto07','pbkdf2_sha256$120000$le7TWfWh7SxPv/nwGWbMGQ==$G9jT1t1lIObuh6dRU0XlgvcKB9yvRCcYI14S/JUTcBY=','Steak & Co','RESTO','R07'),
-('resto08','pbkdf2_sha256$120000$9wUADf45IqmJI+c3UFTN6A==$yX6c4Tl5VFWP7HgyCJh+B7pttZw5eFxLK9geS5cxMwI=','Pasta Fresca','RESTO','R08'),
-('resto09','pbkdf2_sha256$120000$UMHIyEa5B6U+91FJ0sAMFQ==$cgWHx/WHO+yB1UjFtZADPMYc3XnFqkftukvVe4UYh3A=','Dim Sum Palace','RESTO','R09'),
-('resto10','pbkdf2_sha256$120000$o3HgAbEJmfV1QVW52jlLjw==$yx2nSlgUXkOgGRKvepsug2iaaDevO4RZjZmVFXHcYnk=','Bangkok Street','RESTO','R10'),
-('resto11','pbkdf2_sha256$120000$ysNAIjodkiKUqeM6sf5Dmw==$j3mcocV2nxEHO30ZkXto4yhS4MP4IvW6yRnoaX2TJWU=','Nusantara Kitchen','RESTO','R11'),
-('resto12','pbkdf2_sha256$120000$dCRA5QWtCgrDr5ZB6z0ARw==$dDQw6G3kxFwY7pgTi1fj9OXu2NqMK/7jkW9eqHhUEvE=','Sate Taichan','RESTO','R12'),
-('resto13','pbkdf2_sha256$120000$j9smCRWX14AftPzJuYcqpw==$2jlbb1M+z3oh8MF3dsl7zS3x2kI9m7NA/p142a+FdXk=','Bakmi Naga','RESTO','R13'),
-('resto14','pbkdf2_sha256$120000$sF1jtT2Vynou0HV/BkNfkA==$kXHswxrI//XlmwO1tNJSqlLLsl8T5Rat9gQckkRDGkA=','Aroma Coffee','RESTO','R14'),
-('resto15','pbkdf2_sha256$120000$qHYVf9+Psy2erGbkcQv1NA==$5jiHsMTE/2/Xn4+Pab+WohOslXe3/KFZcBvDSUvc6+Q=','Tea Moment','RESTO','R15'),
-('resto16','pbkdf2_sha256$120000$MlzvvrTWAJjHaOQQ6eMPMA==$K6Yu49yMTa4aYyF4/GjX19/42KQOYbYdxHYod8nWDVs=','Dessert Box','RESTO','R16'),
-('resto17','pbkdf2_sha256$120000$HYClr6h6DG9RXTT2YTiX1A==$KWpfTJbC915PgOJUq+Dm7w6UVRHO8QwKh8gjDx42sD0=','Frosty Dessert','RESTO','R17'),
-('resto18','pbkdf2_sha256$120000$PDFhA/KwA+cYjag67Y9VQQ==$cKbglstRHcRRRqNgkZwVOFytWSvIEZ8Lk2oRwwCfULg=','Geprek Mafia','RESTO','R18'),
-('resto19','pbkdf2_sha256$120000$5jyYYQiFOaF5Q5IjadhFOQ==$xeD/B/4pHwYM3RmZ16lccNT+cyXzAFAiF7IcTBfIFkA=','Martabak Boss','RESTO','R19'),
-('resto20','pbkdf2_sha256$120000$diAKLYdwSWQfFSnX7EBRjw==$7q1nlAkwEad9y5bzuBTxrJeyKm6zy1StwyvrVLY1HOI=','Salad Bar','RESTO','R20');
+('admin_mallfood','pbkdf2_sha256$120000$cQ0Lgs01xPrmdABn5UoKWg==$PIM+YwRuMqm8smVGpUB04A6H18a9xksMNlC/k/hLSKw=','Administrator','ADMIN',NULL),
+('muyami_sushi','pbkdf2_sha256$120000$inQtpfdkiT2JKs1u//2SGQ==$bsBHoNbyuZDeA1+97muYmJNNxwAlV3IyOQnOOchbWXs=','Muyami Sushi','RESTO','R01'),
+('sakura_ramen','pbkdf2_sha256$120000$gca6+BhTvcXBASaSqtTAKw==$5aRJQr2b/r841rqz1bPy6Echpz7A4i2FrcjDWPW/g/Q=','Sakura Ramen','RESTO','R02'),
+('seoul_garden','pbkdf2_sha256$120000$u+EJlTCuj2oBFl5ko7kTrQ==$HZkEA+fiLoVJv6fyhT3goCTVoU2JkMRYMSmSLXuLDmM=','Seoul Garden','RESTO','R03'),
+('tokyo_bento','pbkdf2_sha256$120000$7BElXfKdFdz8e01UnB0PHQ==$HOqa6uas5mhNURkvJ3Aft6U7bScSnm5caY2weCDpxpY=','Tokyo Bento','RESTO','R04'),
+('napoli_pizzeria','pbkdf2_sha256$120000$iMr7lTaY2hMjvarzS42zyg==$OouObtEHKt5vy8AzBT955+DXl+1ESOeVUwkEd95lSyg=','Napoli Pizzeria','RESTO','R05'),
+('burger_lab','pbkdf2_sha256$120000$s89On6m3UbmUt+4y3lKOkA==$f9+FEum5RhoLbgJkDm5F4O4CN21/NNGoWULV9MSiSaw=','Burger Lab','RESTO','R06'),
+('steak_co','pbkdf2_sha256$120000$D6m4osBjlH0izkUjBXxJvA==$87PyiiSM2yn036Qwv1Ldmo6jPcwH2P97Ghz6nqn506g=','Steak & Co','RESTO','R07'),
+('pasta_fresca','pbkdf2_sha256$120000$an2fhHw7GfUnn/acmTnXXw==$Rl3c8UHyTHHZ7s+k/3j6XxdhQStXdE+9JOOtw+F6MN8=','Pasta Fresca','RESTO','R08'),
+('dim_sum_palace','pbkdf2_sha256$120000$YcCZn2BGP4V/o0VA8E0UkQ==$E9lODSZWinQrf3OyCUOCkGjbBP4mCgycIB3kB99aqe4=','Dim Sum Palace','RESTO','R09'),
+('bangkok_street','pbkdf2_sha256$120000$7Crb2ZPf5UEq3yRc2dJCEA==$7rRoGufEaINsA32Juz7m9UtkbeBaxwDfdWXsgftY/vw=','Bangkok Street','RESTO','R10'),
+('nusantara_kitchen','pbkdf2_sha256$120000$WMzi6zZGbzeCblZoqB3Qtg==$lw8xi4DagXq1j8tBzudFhdb6aJHmVsBINrw20p/uCl0=','Nusantara Kitchen','RESTO','R11'),
+('sate_taichan','pbkdf2_sha256$120000$zLiFn4qqjekP4xOyx/1e3A==$Ujsn+rE1qKz1DXAggGJz1pWBO61/9m8apxSd0bkrXl8=','Sate Taichan','RESTO','R12'),
+('bakmi_naga','pbkdf2_sha256$120000$bypxD7rce89inZsMyCOdmg==$7yGLo21UVcNHpIQTvHu1l3aUMixEwfcWywBgCkE5QPo=','Bakmi Naga','RESTO','R13'),
+('aroma_coffee','pbkdf2_sha256$120000$JMch99RLYxiEUnG6qqqE4Q==$pTrKmCiH9u0jIIjFtc23ikITtoCLN9XtT+aA1deKm0c=','Aroma Coffee','RESTO','R14'),
+('tea_moment','pbkdf2_sha256$120000$7HQWZHtW5EBXp4JQTiPp3g==$b3oOC9/6Zo95A3GcXYSAKxgOlmo1OJ4A7+7+KXSP72U=','Tea Moment','RESTO','R15'),
+('dessert_box','pbkdf2_sha256$120000$LPwrjQPie42EMIHXaW/rxA==$+OY+3fWf6f073/XCznaBwdx1vyza+RpUt0Izx8QZMxo=','Dessert Box','RESTO','R16'),
+('frosty_dessert','pbkdf2_sha256$120000$gYpGWIa9aRUrZ5eUbZGKdQ==$hhlMDkSLhOJHZxDCCH7j8we3DIW72FFBCLRAoWpvKVM=','Frosty Dessert','RESTO','R17'),
+('geprek_mafia','pbkdf2_sha256$120000$oi23H5s21ks5fs8vCQoXJQ==$Jv24kXjHiBjl/PcswK92C4gSQivszHNIQ/HBZgdWVsw=','Geprek Mafia','RESTO','R18'),
+('martabak_boss','pbkdf2_sha256$120000$flbxB/QmD8ftxjJip3a2ww==$zc0A4BZi0thRiEygU8uAQ/yQbhnS56i0Rbv1oNKxHDc=','Martabak Boss','RESTO','R19'),
+('salad_bar','pbkdf2_sha256$120000$bYVKMhIugDbpfrsdZdvLWg==$vGs/4KdfoaqHUL3kQv8nhejbZNifVFduXswADvndRgg=','Salad Bar','RESTO','R20');
 SELECT setval(pg_get_serial_sequence('pengguna','id'), (SELECT max(id) FROM pengguna));
 
 INSERT INTO kiosk (id, lokasi, status_online, versi) VALUES

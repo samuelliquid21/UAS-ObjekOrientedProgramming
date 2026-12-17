@@ -35,8 +35,8 @@ public class E2ETest {
                 grupRepo, pesananRepo, pembayaranRepo, restoranRepo, menuRepo, new JdbcTransaksiCheckout());
 
         System.out.println("restoran aktif = " + menuService.daftarRestoran().size());
-        Pengguna resto = auth.login("resto01", "resto123");
-        System.out.println("login resto01 -> " + resto.getPeran() + " / " + resto.getNama());
+        Pengguna resto = auth.login("muyami_sushi", "muyami_sushi12345678");
+        System.out.println("login muyami_sushi -> " + resto.getPeran() + " / " + resto.getNama());
 
         MenuItem item = menuRepo.findById(3).orElseThrow();
         int stokAwal = item.getStok();

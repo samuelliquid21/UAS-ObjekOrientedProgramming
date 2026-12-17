@@ -51,7 +51,7 @@ bash database/setup-db.sh
 
 Web: `http://localhost:8080/` · `http://localhost:8080/r/R01` · `http://localhost:8080/antrean/R01`
 
-Akun demo: `admin/admin123` · `resto01`…`resto20/resto123`.
+Akun demo: `admin_mallfood` / `mymallfoodappweb123` · resto: `<nama_resto>` / `<nama_resto>12345678` (daftar lengkap di [`AKUN_BARU.md`](AKUN_BARU.md)).
 
 Setup lengkap: [`docs/setup-dev.md`](docs/setup-dev.md) · Deployment: [`docs/deployment.md`](docs/deployment.md).
 

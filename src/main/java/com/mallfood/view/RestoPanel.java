@@ -174,7 +174,7 @@ public class RestoPanel extends JPanel {
         masuk.addActionListener(e -> login(user.getText(), new String(pass.getPassword())));
         pass.addActionListener(e -> login(user.getText(), new String(pass.getPassword())));
 
-        JLabel contoh = UiTheme.label("Akun demo: resto01 / resto123", 12,
+        JLabel contoh = UiTheme.label("Gunakan akun restoran yang terdaftar.", 12,
                 UiTheme.MUTED, false);
 
         brand.setAlignmentX(Component.LEFT_ALIGNMENT);

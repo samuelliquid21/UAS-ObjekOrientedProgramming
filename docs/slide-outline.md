@@ -49,7 +49,7 @@ Rekam layar penuh, suara narasi. Siapkan dua terminal + satu HP + satu layar TV.
 7. Tunjukkan **nomor antrean `A-024`** besar + estimasi per resto.
 
 ### Bagian C — Panel resto realtime (1.5 mnt)
-8. Buka mode **Resto** → login `resto01`.
+8. Buka mode **Resto** → login `muyami_sushi`.
 9. Tunjukkan kartu pesanan **muncul otomatis** di kolom **Baru** ("tanpa refresh").
 10. **[Terima]** → pindah ke **Diproses**.
 11. **[Tandai siap]** → dialog konfirmasi → **Ya**.
