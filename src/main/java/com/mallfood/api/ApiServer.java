@@ -273,6 +273,7 @@ public final class ApiServer {
                     .append("\"deskripsi\":").append(Json.str(r.getDeskripsi())).append(',')
                     .append("\"aktif\":").append(Json.bool(r.isAktif())).append(',')
                     .append("\"web_aktif\":").append(Json.bool(r.isWebAktif())).append(',')
+                    .append("\"logo_url\":").append(Json.str("/assets/resto/" + r.getKodeResto() + ".jpg")).append(',')
                     .append("\"url\":").append(Json.str("/r/" + r.getKodeResto()))
                     .append('}');
         }
@@ -289,6 +290,7 @@ public final class ApiServer {
                 .append("\"deskripsi\":").append(Json.str(r.getDeskripsi())).append(',')
                 .append("\"aktif\":").append(Json.bool(r.isAktif())).append(',')
                 .append("\"web_aktif\":").append(Json.bool(r.isWebAktif())).append(',')
+                .append("\"logo_url\":").append(Json.str("/assets/resto/" + r.getKodeResto() + ".jpg")).append(',')
                 .append("\"menu\":").append(menuJson(r.getMenu()))
                 .append('}').toString();
     }
@@ -309,6 +311,7 @@ public final class ApiServer {
                     .append(',')
                     .append("\"kategori\":").append(Json.str(m.getKategori())).append(',')
                     .append("\"deskripsi\":").append(Json.str(m.getDeskripsi())).append(',')
+                    .append("\"gambar_url\":").append(Json.str("/assets/menu/" + m.getId() + ".jpg")).append(',')
                     .append("\"tersedia\":").append(Json.bool(m.isTersedia()))
                     .append('}');
         }

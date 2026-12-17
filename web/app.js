@@ -94,7 +94,18 @@ function restoCard(resto) {
   const card = el("a", "resto-card");
   card.href = resto.url || ("/r/" + resto.kode_resto);
   const top = el("div", "resto-card-top");
-  top.append(el("div", "avatar", resto.inisial));
+  const avatar = el("div", "avatar");
+  const logo = el("img", "avatar-img");
+  logo.src = resto.logo_url || ("/assets/resto/" + resto.kode_resto + ".jpg");
+  logo.alt = "";
+  logo.loading = "lazy";
+  logo.addEventListener("error", () => {
+    avatar.replaceChildren();
+    avatar.classList.add("avatar-text");
+    avatar.textContent = resto.inisial;
+  });
+  avatar.append(logo);
+  top.append(avatar);
   top.append(el("span", resto.web_aktif ? "status-siap" : "status-batal",
       resto.web_aktif ? "Web aktif" : "Web ditutup"));
   card.append(top);
@@ -134,6 +145,17 @@ function openMenu(resto) {
 
 function menuCard(menu) {
   const card = el("article", "menu-card");
+  const thumb = el("div", "menu-thumb");
+  const img = el("img");
+  img.src = menu.gambar_url || ("/assets/menu/" + menu.id + ".jpg");
+  img.alt = menu.nama || "";
+  img.loading = "lazy";
+  img.addEventListener("error", () => {
+    thumb.classList.add("menu-thumb-empty");
+    img.remove();
+  });
+  thumb.append(img);
+  card.append(thumb);
   card.append(el("span", "chip", menu.kategori));
   card.append(el("h3", "menu-name", menu.nama));
   card.append(el("p", "menu-desc", menu.deskripsi || "Menu pilihan resto ini."));
@@ -174,7 +196,16 @@ function initResto() {
       $("#resto-name").textContent = resto.nama;
       $("#resto-meta").textContent = "Counter " + resto.counter + " • Buka " + resto.jam_buka;
       $("#resto-desc").textContent = resto.deskripsi || "Restoran MallFood";
-      $("#resto-initial").textContent = resto.inisial;
+      const avatar = $("#resto-initial");
+      avatar.replaceChildren();
+      const logo = el("img", "resto-avatar-img");
+      logo.src = resto.logo_url || ("/assets/resto/" + resto.kode_resto + ".jpg");
+      logo.alt = resto.nama;
+      logo.addEventListener("error", () => {
+        avatar.replaceChildren();
+        avatar.textContent = resto.inisial;
+      });
+      avatar.append(logo);
       $("#resto-counter").textContent = "Counter " + resto.counter;
       $("#resto-web-url").textContent = window.location.host + "/r/" + resto.kode_resto;
 

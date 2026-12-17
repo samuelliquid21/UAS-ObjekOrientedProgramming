@@ -60,6 +60,10 @@ public class Main {
             javax.swing.UIManager.put("Component.focusWidth", 1);
 
             JFrame frame = new JFrame("MallFood - Sistem Self-Order");
+            java.awt.image.BufferedImage logo = com.mallfood.view.theme.UiTheme.bacaGambar("brand/logo-mark.png");
+            if (logo != null) {
+                frame.setIconImage(logo);
+            }
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             frame.setSize(1360, 860);
             frame.setMinimumSize(new java.awt.Dimension(620, 720));

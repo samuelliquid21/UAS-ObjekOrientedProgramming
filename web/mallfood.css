@@ -171,3 +171,13 @@ body:not(.tv) .text-muted, .muted, .counter { color: var(--mf-muted); }
 
 .tv-item.siap { justify-content: start; gap: clamp(1rem, 3vw, 4.5rem); }
 .tv-item.siap .tv-resto { text-align: left; }
+
+/* Brand, resto, and menu imagery */
+.brand-logo { height: 3.25rem; width: 3.25rem; object-fit: contain; flex: none; }
+.tv-brand { display: inline-flex; align-items: center; gap: .75rem; }
+.tv-logo { height: 4rem; width: 4rem; object-fit: contain; flex: none; }
+.avatar, .resto-avatar { overflow: hidden; }
+.avatar-img, .resto-avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+.menu-thumb { width: 100%; aspect-ratio: 4 / 3; border-radius: .9rem; overflow: hidden; background: var(--mf-soft); margin-bottom: .35rem; }
+.menu-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.menu-thumb-empty { display: none; }

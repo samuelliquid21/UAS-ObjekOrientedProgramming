@@ -794,20 +794,30 @@ public class KioskPanel extends JPanel {
     private JPanel kartuRestoWelcome(Restoran resto) {
         UiTheme.RoundedPanel kartu = new UiTheme.RoundedPanel(UiTheme.PRIMARY_SOFT, 22);
         kartu.setLayout(new GridBagLayout());
-        kartu.setBorder(new EmptyBorder(12, 12, 12, 12));
-        kartu.setPreferredSize(new Dimension(140, 108));
+        kartu.setBorder(new EmptyBorder(6, 6, 6, 6));
+        kartu.setPreferredSize(new Dimension(156, 108));
         kartu.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        JPanel isiKartu = new JPanel();
-        isiKartu.setOpaque(false);
-        isiKartu.setLayout(new BoxLayout(isiKartu, BoxLayout.Y_AXIS));
-        JLabel inisial = UiTheme.label(resto.getInisial(), 30, UiTheme.NAVY, true);
-        inisial.setAlignmentX(Component.CENTER_ALIGNMENT);
-        JLabel nama = UiTheme.label(resto.getNama(), 13, UiTheme.NAVY, true);
-        nama.setAlignmentX(Component.CENTER_ALIGNMENT);
-        isiKartu.add(inisial);
-        isiKartu.add(Box.createVerticalStrut(4));
-        isiKartu.add(nama);
-        kartu.add(isiKartu);
+        java.awt.image.BufferedImage logo = UiTheme.bacaGambar("resto/" + resto.getKodeResto() + ".jpg");
+        if (logo != null) {
+            double skala = Math.min(144.0 / logo.getWidth(), 96.0 / logo.getHeight());
+            int lebar = Math.max(1, (int) Math.round(logo.getWidth() * skala));
+            int tinggi = Math.max(1, (int) Math.round(logo.getHeight() * skala));
+            JLabel gambar = new JLabel(new javax.swing.ImageIcon(
+                    logo.getScaledInstance(lebar, tinggi, java.awt.Image.SCALE_SMOOTH)));
+            kartu.add(gambar);
+        } else {
+            JPanel isiKartu = new JPanel();
+            isiKartu.setOpaque(false);
+            isiKartu.setLayout(new BoxLayout(isiKartu, BoxLayout.Y_AXIS));
+            JLabel inisial = UiTheme.label(resto.getInisial(), 30, UiTheme.NAVY, true);
+            inisial.setAlignmentX(Component.CENTER_ALIGNMENT);
+            JLabel nama = UiTheme.label(resto.getNama(), 13, UiTheme.NAVY, true);
+            nama.setAlignmentX(Component.CENTER_ALIGNMENT);
+            isiKartu.add(inisial);
+            isiKartu.add(Box.createVerticalStrut(4));
+            isiKartu.add(nama);
+            kartu.add(isiKartu);
+        }
         kartu.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -825,7 +835,14 @@ public class KioskPanel extends JPanel {
         judul.setAlignmentX(Component.LEFT_ALIGNMENT);
         sidebarResto.add(judul);
         for (Restoran resto : daftarResto) {
-            JButton tombol = new JButton(resto.getInisial() + "   " + resto.getNama());
+            java.awt.image.BufferedImage logo = UiTheme.bacaGambar("resto/" + resto.getKodeResto() + ".jpg");
+            JButton tombol = new JButton(logo != null ? resto.getNama()
+                    : resto.getInisial() + "   " + resto.getNama());
+            if (logo != null) {
+                tombol.setIcon(new javax.swing.ImageIcon(
+                        logo.getScaledInstance(30, 30, java.awt.Image.SCALE_SMOOTH)));
+                tombol.setIconTextGap(8);
+            }
             tombol.setHorizontalAlignment(SwingConstants.LEFT);
             tombol.setFont(UiTheme.bold(13));
             boolean aktif = restoDipilih != null
@@ -925,6 +942,14 @@ public class KioskPanel extends JPanel {
         atas.add(nama);
         kartu.add(atas, BorderLayout.NORTH);
 
+        java.awt.image.BufferedImage foto = UiTheme.bacaGambar("menu/" + item.getId() + ".jpg");
+        if (foto != null) {
+            JLabel gambar = new JLabel(new javax.swing.ImageIcon(
+                    foto.getScaledInstance(176, 112, java.awt.Image.SCALE_SMOOTH)));
+            gambar.setHorizontalAlignment(SwingConstants.CENTER);
+            kartu.add(gambar, BorderLayout.CENTER);
+        }
+
         JPanel bawah = new JPanel(new BorderLayout());
         bawah.setOpaque(false);
         JLabel harga = UiTheme.label(UiTheme.rupiah(item.hitungHarga()), 15,
@@ -956,6 +981,11 @@ public class KioskPanel extends JPanel {
 
     private void tampilDetailMenu(MenuItem item) {
         JPanel isiDetail = new JPanel(new BorderLayout(0, 12));
+        java.awt.image.BufferedImage foto = UiTheme.bacaGambar("menu/" + item.getId() + ".jpg");
+        if (foto != null) {
+            isiDetail.add(new JLabel(new javax.swing.ImageIcon(
+                    foto.getScaledInstance(320, 200, java.awt.Image.SCALE_SMOOTH))), BorderLayout.NORTH);
+        }
         javax.swing.JTextArea deskripsi = new javax.swing.JTextArea(item.getDeskripsi(), 3, 28);
         deskripsi.setEditable(false);
         deskripsi.setLineWrap(true);

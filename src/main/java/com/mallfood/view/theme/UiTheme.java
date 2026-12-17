@@ -67,6 +67,29 @@ public final class UiTheme {
         return java.nio.file.Path.of("web", "assets", file);
     }
 
+    private static java.awt.image.BufferedImage APP_LOGO;
+    private static boolean APP_LOGO_DICEK;
+
+    /** Baca gambar dari web/assets; null bila tidak ada. */
+    public static java.awt.image.BufferedImage bacaGambar(String relative) {
+        try {
+            java.nio.file.Path path = asset(relative);
+            if (java.nio.file.Files.exists(path)) {
+                return javax.imageio.ImageIO.read(path.toFile());
+            }
+        } catch (java.io.IOException | RuntimeException ignored) {
+        }
+        return null;
+    }
+
+    private static java.awt.image.BufferedImage appLogo() {
+        if (!APP_LOGO_DICEK) {
+            APP_LOGO_DICEK = true;
+            APP_LOGO = bacaGambar("brand/logo-mark.png");
+        }
+        return APP_LOGO;
+    }
+
     public static Font font(float size) {
         return BODY.deriveFont(Font.PLAIN, size);
     }
@@ -204,13 +227,13 @@ public final class UiTheme {
         JPanel wrap = new JPanel();
         wrap.setOpaque(false);
         wrap.setLayout(new BoxLayout(wrap, BoxLayout.X_AXIS));
-        JComponent mark = new LogoMark(34, onDark);
+        JComponent mark = new LogoMark(46, onDark);
         mark.setAlignmentY(JComponent.CENTER_ALIGNMENT);
         JPanel teks = new JPanel();
         teks.setOpaque(false);
         teks.setLayout(new BoxLayout(teks, BoxLayout.Y_AXIS));
-        JLabel nama = label("MallFood", 25, onDark ? Color.WHITE : NAVY, true);
-        JLabel sub = label(subtitle, 9,
+        JLabel nama = label("MallFood", 29, onDark ? Color.WHITE : NAVY, true);
+        JLabel sub = label(subtitle, 10,
                 onDark ? DARK_MUTED : MUTED, true);
         nama.setAlignmentX(JComponent.LEFT_ALIGNMENT);
         sub.setAlignmentX(JComponent.LEFT_ALIGNMENT);
@@ -269,6 +292,17 @@ public final class UiTheme {
 
         @Override
         protected void paintComponent(Graphics g) {
+            java.awt.image.BufferedImage logo = appLogo();
+            if (logo != null) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                        RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                        RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+                g2.drawImage(logo, 0, 0, size, size, null);
+                g2.dispose();
+                return;
+            }
             Graphics2D g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
                     RenderingHints.VALUE_ANTIALIAS_ON);
