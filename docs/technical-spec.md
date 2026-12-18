@@ -2,9 +2,9 @@
 
 **Status:** Final untuk implementasi
 **Versi:** 4.0 — mengikuti desain Figma final
-**Owner:** Tim MallFood
+**Owner:** Tim Pengembang MallFood
 **Baseline:** `docs/prd.md` v4.0
-**Dokumen terkait:** `docs/prd.md`, `docs/database.md`, `docs/ui-design.md`, `docs/wbs.md`, `docs/deployment.md`
+**Dokumen terkait:** `docs/prd.md`, `docs/database.md`, `docs/ui-design.md`, `docs/deployment.md`
 
 ---
 

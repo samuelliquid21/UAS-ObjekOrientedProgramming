@@ -1,6 +1,6 @@
 # MallFood · Implementasi redesign
 
-Branch `feature/ui-redesign`. Acuan visual adalah file desain Figma MallFood, terutama halaman *Design System*, *Kiosk*, *Varian 2*, *Mobile*, *Resto*, *Admin*, dan *TV Display*. Implementasi memakai Java Swing/FlatLaf dan HTML/CSS/JavaScript yang sudah ada.
+Implementasi redesign mengacu pada desain Figma MallFood, terutama halaman *Design System*, *Kiosk*, *Varian 2*, *Mobile*, *Resto*, *Admin*, dan *TV Display*. Implementasi memakai Java Swing/FlatLaf dan HTML/CSS/JavaScript yang sudah ada.
 
 ## Pemetaan frame
 
@@ -36,9 +36,9 @@ Branch `feature/ui-redesign`. Acuan visual adalah file desain Figma MallFood, te
 - Pengujian Edge mencakup direktori restoran, detail resto/menu, pelacakan nomor dan total, error pelacakan, navigasi pada viewport ponsel, dan antrean global serta per resto.
 - Perbandingan `pg_dump --schema-only` untuk baseline dan redesign identik. Git diff area backend, database, dan konfigurasi koneksi kosong. Data yang dipakai pengujian berasal dari database PostgreSQL sementara.
 
-### Uji ulang alur pada branch redesign
+### Uji ulang alur redesign
 
-Acuan skenario adalah [Hasil QA MallFood — Demas](hasil-qa-demas.md). Build dengan target Java 17, `SmokeTest`, `E2ETest`, otomasi Swing, dan otomasi Edge lulus. Seluruh transaksi baru dijalankan di PostgreSQL uji terpisah.
+Acuan skenario mengikuti bagian pengujian pada [laporan proyek](laporan.md). Build dengan target Java 17, `SmokeTest`, `E2ETest`, otomasi Swing, dan otomasi Edge lulus. Seluruh transaksi baru dijalankan di PostgreSQL uji terpisah.
 
 - **Kiosk dan pesanan.** Tambah menu dari dialog detail, ubah jumlah, checkout, dan tampilan nomor diuji di Swing. Checkout lintas restoran lewat service menghasilkan subtotal Rp55.000, pajak Rp5.500, dan total Rp60.500. Database mencatat satu pembayaran untuk dua pesanan. Nominal kurang dan stok yang berubah ditolak tanpa membuat grup tambahan.
 - **Resto dan antrean.** Akun R01 masuk, mengubah status lewat tombol panel, dan melihat pesanan baru tanpa menekan Muat ulang. Service menolak aksi lintas restoran dan transisi langsung dari Baru ke Siap. Edge menampilkan status R01 dan R02 yang berbeda untuk nomor yang sama. Papan global dan papan per restoran ikut diperiksa.

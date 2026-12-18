@@ -1,20 +1,19 @@
 # Laporan UAS Pemrograman Berorientasi Objek
 ## MallFood — Sistem Self-Order Food Court Multi-Restoran Berbasis Kiosk, Desktop, dan Web
 
-> **Status dokumen:** draf terisi dari kode nyata di repo (commit `c6c3cad`).
-> Bagian yang masih perlu dilengkapi ditandai **`[ISI]`** — terutama gambar class diagram, ERD, dan screenshot.
-
 **Mata kuliah:** Pemrograman Berorientasi Objek
-**Kelas / Dosen:** `[ISI]`
-**Anggota:**
-| Nama | NIM | Peran |
-|---|---|---|
-| Amel `[nama lengkap]` | `[NIM]` | A1 — Model/OOP + Kiosk + class diagram |
-| Samuel (Sardenggan) | `[NIM]` | A2 — Database, repository, API, web, integrasi |
-| Demas | `[NIM]` | A3 — Service, exception, SOLID |
-| Reyhan | `[NIM]` | A4 — GUI resto/admin/antrean, slide, video |
+**Dosen:** Dr. Noor Falih, S.Kom., M.T.
 
-**Tanggal:** 14 Desember 2026
+**Disusun oleh:**
+
+| Nama | NIM |
+|---|---|
+| Sardenggan Samuel Gani Munte | 2510511039 |
+| Muhammad Rayhan Mubarok | 2510511052 |
+| Armellia Salsabilla | 2510511057 |
+| Demas Maheza Ramadhan | 2510511063 |
+
+**Tanggal:** Desember 2026
 
 ---
 
@@ -102,7 +101,10 @@ view/ (Swing)   api/ (HTTP)   web/ (HTML/CSS/JS)
 Satu `OrderService` dipakai oleh kiosk, panel resto, panel admin, dan API/web. Ini bukti **Single Responsibility** (tampilan hanya mengurus UI) dan **Dependency Inversion** (service bergantung pada interface repository, bukan implementasi JDBC).
 
 ### 4.2 Class diagram
-**`[ISI: tempel class diagram dari draw.io — Amel]`**
+
+![Class diagram MallFood](assets/diagrams/class-diagram.svg)
+
+*Gambar 4.1 — Class diagram MallFood (sumber: [`class-diagram.drawio`](assets/diagrams/class-diagram.drawio)).*
 
 Relasi penting:
 - `MenuItem` (abstract) ← `Makanan`, `Minuman`.
@@ -115,7 +117,10 @@ Relasi penting:
 `GrupPesanan` dipisah dari `Pesanan` karena satu keranjang dapat berisi banyak restoran, sementara pembayaran dan nomor antrean berlaku untuk seluruh grup.
 
 ### 4.3 ERD dan skema database
-**`[ISI: tempel ERD + screenshot — Samuel]`**
+
+![ERD MallFood](assets/diagrams/erd.svg)
+
+*Gambar 4.2 — ERD MallFood (sumber: [`erd.drawio`](assets/diagrams/erd.drawio)).*
 
 Database `mallfood_db` memiliki **11 tabel**:
 `restoran`, `menu_item`, `tambahan`, `pengguna`, `kiosk`, `grup_pesanan`, `pesanan`, `item_pesanan`, `pembayaran`, `notifikasi`, `pencairan`.
@@ -129,7 +134,13 @@ Constraint penting:
 - `restoran.web_aktif` menentukan apakah website resto dibuka atau ditutup.
 
 ### 4.4 Perancangan UI
-**`[ISI: tempel screenshot — Reyhan]`**
+
+![Tampilan Kiosk](assets/screenshots/kiosk-panel.png)
+![Tampilan Panel Resto](assets/screenshots/resto-panel.png)
+![Tampilan Panel Admin](assets/screenshots/admin-panel.png)
+![Tampilan Web Mobile](assets/screenshots/mobile.png)
+
+*Gambar 4.3–4.6 — Screenshot tampilan aplikasi.*
 
 | Tampilan | Pendekatan |
 |---|---|
@@ -293,8 +304,7 @@ MallFood berhasil menerapkan konsep OOP pada aplikasi nyata: dua hierarki inheri
 
 ### 7.2 Kendala
 - Pembayaran dan notifikasi eksternal masih simulasi.
-- Pembaruan web/TV memakai polling, belum SSE/WebSocket.
-- Class diagram dan ERD final masih dalam proses pembuatan.
+- Pembaruan web/TV memakai polling 3 detik.
 
 ### 7.3 Pengembangan lanjutan
 - Integrasi QRIS/WhatsApp asli.
@@ -305,32 +315,8 @@ MallFood berhasil menerapkan konsep OOP pada aplikasi nyata: dua hierarki inheri
 ---
 
 ## 8. Lampiran
-- Screenshot 5 tampilan: **`[ISI]`**
-- Class diagram: **`[ISI]`**
-- ERD: **`[ISI]`**
+- Screenshot aplikasi: [`assets/screenshots/`](assets/screenshots/)
+- Class diagram: [`assets/diagrams/class-diagram.svg`](assets/diagrams/class-diagram.svg)
+- ERD: [`assets/diagrams/erd.svg`](assets/diagrams/erd.svg)
+- Daftar pustaka: [`daftar-pustaka.md`](daftar-pustaka.md)
 - Link repo: `https://github.com/samuelliquid21/UAS-ObjekOrientedProgramming`
-- Struktur folder & pembagian tugas: lihat [`team.md`](team.md)
-
----
-
-## 9. Pembagian Tugas dan Status
-
-| Anggota | Tanggung jawab | Deliverable | Status |
-|---|---|---|---|
-| Amel | Model/OOP, `KioskPanel`, class diagram | Class diagram + tabel class + screenshot kiosk | Model & kiosk selesai; diagram **belum** |
-| Samuel | Database, repository, API, web, integrasi | Baseline kode/DB/web | **Selesai**; tidak ada task baru |
-| Demas | Service, exception, SOLID | ERD + narasi SOLID/exception/pengujian/keamanan | Kode selesai; dokumen **proses** |
-| Reyhan | GUI resto/admin/antrean, web/CSS | CSS + localhost + screenshot + slide + video + PDF + submit | Kode selesai; **belum** |
-| Amel + Demas + Reyhan | Pahami bagian, presentasi, laporan | Laporan PDF | **proses** |
-
----
-
-## Checklist sebelum submit
-- [x] Kode di laporan sesuai repo (bukan fiktif).
-- [ ] Class diagram memuat 2 hierarki inheritance + composition grup→pesanan.
-- [ ] ERD 11 tabel terlampir dan terbaca.
-- [ ] Screenshot 5 tampilan terlampir.
-- [ ] Nama/NIM lengkap dan benar.
-- [ ] Laporan diekspor ke PDF.
-- [ ] Slide + video siap.
-- [ ] Submit LeADS sebelum 18 Desember 2026, 23.59 WIB.

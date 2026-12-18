@@ -1,9 +1,8 @@
 # UI Design — MallFood
 
 Panduan desain antarmuka **Food Court** (self-order kiosk multi-restoran).
-**Sumber kebenaran visual: file Figma tim.** Dokumen ini merangkumnya + menjadi acuan implementasi.
+**Sumber acuan visual: desain Figma MallFood.** Dokumen ini merangkumnya dan menjadi acuan implementasi.
 
-**Pemilik desain:** Anggota 4 (Frontend + Figma)
 **Versi:** 4.0 — mengikuti desain Figma final
 **Aset:** `docs/resources/figma/`
 

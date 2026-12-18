@@ -1,7 +1,6 @@
 # Contributing — MallFood
 
-Terima kasih sudah ikut mengerjakan MallFood. Aturan ini dibuat agar kerja tim
-rapi, tidak saling menimpa, dan history Git mudah dibaca.
+Terima kasih sudah ikut mengerjakan MallFood. Aturan ini dibuat agar kolaborasi rapi, tidak saling menimpa, dan history Git mudah dibaca.
 
 ## 1. Persiapan
 
@@ -21,14 +20,12 @@ git checkout -b feat/<kode>-<nama>
 
 Contoh nama branch:
 
-| Tugas | Branch |
+| Tujuan perubahan | Branch |
 |---|---|
-| Amel — model/OOP/kiosk | `feat/a1-amel` |
-| Samuel — database/API/web | `feat/a2-samuel` |
-| Demas — service/exception | `feat/a3-demas` |
-| Reyhan — GUI/deliverable | `feat/a4-reyhan` |
-| Perbaikan kecil | `fix/<deskripsi-singkat>` |
+| Fitur baru | `feat/<nama-fitur>` |
+| Perbaikan bug | `fix/<deskripsi-singkat>` |
 | Dokumentasi | `docs/<deskripsi-singkat>` |
+| Refactor | `refactor/<deskripsi-singkat>` |
 
 ## 3. Commit
 
@@ -45,7 +42,7 @@ Contoh:
 ```bash
 git commit -m "feat(model): tambah class diagram OOP"
 git commit -m "fix(api): validasi stok saat checkout"
-git commit -m "docs(team): rapikan pembagian tugas"
+git commit -m "docs(readme): perbarui panduan instalasi"
 ```
 
 Aturan:
@@ -58,10 +55,10 @@ Aturan:
 
 1. Push branch: `git push -u origin <nama-branch>`.
 2. Buka Pull Request ke `main` dan isi template yang tersedia.
-3. Minta minimal satu anggota lain untuk review.
+3. Minta minimal satu reviewer untuk memeriksa perubahan.
 4. Setelah disetujui dan tidak ada konflik, baru merge.
 
-Jangan force-push ke `main` dan jangan merge PR milik sendiri tanpa review.
+Jangan force-push ke `main` dan jangan merge PR tanpa review.
 
 ## 5. Aturan Kode
 
@@ -85,11 +82,12 @@ Pastikan aplikasi desktop + web berjalan, lalu uji alur utama:
 - Panel Resto: login → pesanan masuk → ubah status.
 - Web/TV: `/r/R01`, `/antrean/R01`, `/status?nomor=A-001`.
 
-Jika relevan, jalankan `SmokeTest` dan `E2ETest` (lihat [`docs/team.md`](docs/team.md)).
+Jika relevan, jalankan `SmokeTest` dan `E2ETest` (lihat [`docs/deployment.md`](docs/deployment.md)).
 
 ## 7. Dokumentasi
 
-- Dokumentasi tim: [`docs/team.md`](docs/team.md).
+- Index dokumentasi: [`docs/README.md`](docs/README.md).
 - Spesifikasi: [`docs/technical-spec.md`](docs/technical-spec.md).
+- Panduan setup: [`docs/setup-dev.md`](docs/setup-dev.md).
 - Jangan menambah file Markdown baru di root tanpa alasan jelas; taruh di `docs/`.
 - Perbarui dokumentasi terkait bila ada perubahan perilaku atau konfigurasi.

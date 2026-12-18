@@ -3,8 +3,9 @@
 **Self-order food court multi-restoran** — satu keranjang lintas resto, satu pembayaran,
 satu nomor antrean. Aplikasi self-order food court untuk satu mall dengan banyak restoran.
 
-Pelanggan memesan lewat **kiosk** atau **web**, membayar sekali, lalu mengambil pesanan
-di **counter restoran** masing-masing. Tanpa kurir, tanpa akun pelanggan.
+Pelanggan memesan lewat **kiosk**, membayar sekali, lalu mengambil pesanan
+di **counter restoran** masing-masing. Web menyediakan katalog, pelacakan status,
+dan papan antrean. Tanpa kurir, tanpa akun pelanggan.
 
 ![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?logo=openjdk&logoColor=white)
 ![Swing](https://img.shields.io/badge/UI-Swing%20%2B%20FlatLaf-1F5FD0)
@@ -17,8 +18,8 @@ di **counter restoran** masing-masing. Tanpa kurir, tanpa akun pelanggan.
 - **Kiosk 5 langkah**: tipe pesanan → resto & menu → keranjang → bayar → nomor antrean.
 - **Keranjang lintas resto** dengan pajak 10% dan satu pembayaran per grup.
 - **Panel Resto**: dashboard, kanban pesanan, kasir POS, kelola menu, toggle website resto.
-- **Panel Admin**: statistik, kelola restoran/akun, buka-tutup website resto.
-- **Web**: katalog, halaman per resto (`/r/{kode}`), tracking, dan papan antrean TV (`/antrean/{kode}`).
+- **Panel Admin**: statistik, kelola restoran/akun, operasional kiosk, pencairan, laporan penjualan, buka-tutup website resto.
+- **Web**: katalog, halaman per resto (`/r/{kode}`), tracking status, dan papan antrean TV (`/antrean/{kode}`).
 - **Database PostgreSQL 11 tabel** dengan seed 20 restoran, 400 menu, dan 21 akun.
 
 ## Arsitektur
@@ -71,30 +72,23 @@ Setup lengkap: [`docs/setup-dev.md`](docs/setup-dev.md) · Deployment: [`docs/de
 └── web/         HTML/CSS/JS + Tailwind lokal
 ```
 
-## Tim
+## Kontribusi
 
-| Anggota | Fokus |
-|---|---|
-| **Amel** | Model, OOP, Kiosk |
-| **Demas** | Service, Exception, SOLID |
-| **Reyhan** | GUI Resto/Admin/Antrean, deliverable |
-| **Samuel** | Database, Repository, API, Web |
-
-Panduan kerja, pembagian tugas, akun, dan alur branch: [`docs/team.md`](docs/team.md).
-Aturan kontribusi: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Aturan branch, commit, dan Pull Request: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Dokumentasi
 
 | Dokumen | Isi |
 |---|---|
 | [`docs/README.md`](docs/README.md) | Index dokumentasi |
-| [`docs/team.md`](docs/team.md) | Panduan tim & pembagian tugas |
 | [`docs/prd.md`](docs/prd.md) | Kebutuhan produk |
 | [`docs/technical-spec.md`](docs/technical-spec.md) | Arsitektur & desain teknis |
 | [`docs/database.md`](docs/database.md) | Skema database |
 | [`docs/ui-design.md`](docs/ui-design.md) | Design system & wireframe |
-| [`docs/wbs.md`](docs/wbs.md) | Rencana kerja |
-| [`docs/laporan.md`](docs/laporan.md) | Template laporan |
+| [`docs/deployment.md`](docs/deployment.md) | Deployment & demo |
+| [`docs/setup-dev.md`](docs/setup-dev.md) | Setup environment |
+| [`docs/daftar-pustaka.md`](docs/daftar-pustaka.md) | Daftar pustaka |
+| [`docs/laporan.md`](docs/laporan.md) | Laporan proyek |
 
 ## Catatan Keamanan
 

@@ -1,8 +1,9 @@
 # database/ — Panduan Database
 
-Folder ini **tidak** berisi SQL siap pakai. Anggota 2 menulis:
+Folder ini berisi SQL implementasi database:
 - `schema.sql` — DDL **11 tabel**, constraint, index, trigger `pg_notify`, trigger `updated_at`.
 - `seed.sql` — data fiktif (tanpa PII), password **sudah di-hash**.
+- `setup-db.sh` — helper pembuatan role, database, schema, dan seed.
 
 Tabel: `restoran`, `menu_item`, `tambahan`, `pengguna`, `kiosk`, `grup_pesanan`, `pesanan`, `item_pesanan`, `pembayaran`, `notifikasi`, `pencairan`.
 

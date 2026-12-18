@@ -1,6 +1,6 @@
 # Database Design — MallFood
 
-Rancangan database lengkap (tabel, kolom, relasi, aturan). **Ini dokumen arahan**, bukan file SQL siap pakai — **Anggota 2 yang menulis** `database/schema.sql` dan `database/seed.sql` mengikuti dokumen ini.
+Rancangan database lengkap (tabel, kolom, relasi, aturan). Implementasi SQL tersedia di `database/schema.sql` dan `database/seed.sql` serta mengikuti dokumen ini.
 
 **Database:** PostgreSQL 14+
 **Versi:** 4.0 — mengikuti desain Figma final
@@ -376,18 +376,17 @@ CHECK (periode_selesai >= periode_mulai)
 
 ## 5. Rencana Seed Data (tanpa PII)
 
-`database/seed.sql` harus berisi:
+`database/seed.sql` berisi:
 
 | Data | Jumlah | Contoh |
 |---|---|---|
-| Restoran | 6 | `R01` Geprek Bu Rina (counter 2), `R02` Mie Sedap (counter 3), `R03` Bakso Kita (counter 4), `R04` Kopi Senja (counter 5), `R05` Es Teler Segar (counter 6), `R06` Martabak Manis (counter 7) |
-| Menu | ±24 | 4 menu per resto, campuran `MAKANAN` & `MINUMAN` |
-| Tambahan | ±10 | Telur +4.000, Keju +5.000, Extra sambal +2.000 |
+| Restoran | 20 | `R01` Muyami Sushi, `R02` Sakura Ramen, ... `R20` Salad Bar |
+| Menu | 400 | 20 menu per resto, campuran `MAKANAN` & `MINUMAN` |
+| Tambahan | 7 | Pilihan ekstra per menu (lihat `seed.sql`) |
 | Akun admin | 1 | `admin_mallfood` / password di-hash |
 | Akun resto | 20 | `muyami_sushi`–`salad_bar` (lihat `AKUN_BARU.md`), masing-masing terikat satu resto |
-| Unit kiosk | 2 | `KIOSK-01` Lobby Utara, `KIOSK-02` Depan Lift |
-| Grup pesanan contoh | 3 | Mengisi dashboard, panel resto, TV |
-| Pencairan contoh | 2 | Periode 1–7 Nov |
+| Unit kiosk | 3 | `KIOSK-01`–`KIOSK-03` (lihat `seed.sql`) |
+| Transaksi contoh | 0 | Tanpa data dummy; transaksi dibuat dari alur aplikasi |
 
 **Aturan seed:**
 - Nomor HP fiktif: `0812-0000-0001` dst.

@@ -2,9 +2,9 @@
 
 **Nama Produk:** MallFood (working title)
 **Status:** Final untuk implementasi
-**Pemilik:** Tim MallFood (4 anggota)
-**Versi:** 4.0 — mengikuti desain Figma final
-**Dokumen terkait:** `docs/technical-spec.md`, `docs/database.md`, `docs/ui-design.md`, `docs/wbs.md`
+**Pemilik:** Tim Pengembang MallFood
+**Versi:** 4.0 — mengikuti desain final
+**Dokumen terkait:** `docs/technical-spec.md`, `docs/database.md`, `docs/ui-design.md`, `docs/deployment.md`
 
 ---
 
@@ -415,11 +415,11 @@ Detail lengkap di `docs/technical-spec.md`.
 
 | Risiko | Dampak | Mitigasi |
 |---|---|---|
-| Scope 4 klien + 10 layar kiosk | Tidak selesai | Fase: kiosk → resto → mobile/TV → admin (lihat `wbs.md`) |
+| Scope 4 klien + 10 layar kiosk | Tidak selesai | Fase: kiosk → resto → mobile/TV → admin |
 | Web mobile butuh server | Kompleksitas naik | `HttpServer` bawaan JDK, 0 dependency |
 | Notifikasi WhatsApp tidak nyata | Demo dianggap gagal | Jujur: disimulasikan + dibuktikan lewat tabel `notifikasi` dan log |
 | Realtime rewel | Demo gagal | Fallback polling 3 detik + tombol refresh manual |
-| 4 orang menyentuh file sama | Konflik git | Satu folder satu orang, branch terpisah |
+| Perubahan kode bersamaan | Konflik git | Branch terpisah dan review Pull Request |
 | Password bocor di repo | Kualitas keamanan turun | Hash + `.env` tidak di-commit |
 
 ---
@@ -441,4 +441,4 @@ Detail lengkap di `docs/technical-spec.md`.
 | Panel Admin | 5 layar | **4 layar (+ Pencairan Dana)** |
 | Tabel database | 7 | **11** |
 
-**Konsekuensi:** `README.md`, `technical-spec.md`, `database.md`, `wbs.md`, `deployment.md`, `open-decisions.md`, `laporan.md`, `slide-outline.md` **wajib** mengikuti v4.0. Semua sudah disinkronkan.
+**Konsekuensi:** `README.md`, `technical-spec.md`, `database.md`, `deployment.md`, `open-decisions.md`, `laporan.md`, `slide-outline.md` mengikuti v4.0.

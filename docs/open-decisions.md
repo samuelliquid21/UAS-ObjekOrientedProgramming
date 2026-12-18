@@ -38,7 +38,7 @@ Catatan keputusan desain yang **sudah final** maupun **belum final**. Tujuannya:
 | D-24 | **Layar Antrean TV** read-only, hanya data publik | DIPUTUSKAN | Privasi: tanpa nomor HP, tanpa total |
 | D-25 | Pajak & komisi sebagai konstanta `AppConfig` (`PAJAK_PERSEN`, `KOMISI_PERSEN`) | DIPUTUSKAN | Hindari angka ajaib `0.10` di controller |
 | D-26 | `GrupPesanan` sebagai komposisi `Pesanan` (bukan warisan) | DIPUTUSKAN | Menjaga "1 pesanan = 1 resto" tanpa mengorbankan satu keranjang |
-| D-27 | Aset web disimpan di folder **`web/`** di root, bukan di `resources` | DIPUTUSKAN | Memisahkan jelas **desktop (Java)** vs **web (HTML/CSS/JS)**; mudah dibuka tim |
+| D-27 | Aset web disimpan di folder **`web/`** di root, bukan di `resources` | DIPUTUSKAN | Memisahkan jelas **desktop (Java)** vs **web (HTML/CSS/JS)**; mudah dikelola |
 | D-28 | Web **read-only**: katalog, tracking, papan TV. Checkout tetap di Kiosk | DIPUTUSKAN | Menghindari duplikasi logika bisnis & menghemat waktu; web bonus |
 | D-29 | Seed: **20 restoran**, **20 menu per resto (400 total)**, 21 akun asli; **tanpa transaksi dummy** | DIPUTUSKAN | Data terlihat nyata, DB bersih, admin bisa menambah data |
 | D-30 | API + web jalan di **port 8080** dalam JVM yang sama dengan desktop | DIPUTUSKAN | Satu perintah `./run.sh`; semua bisa langsung pakai |
@@ -102,6 +102,6 @@ Catatan keputusan desain yang **sudah final** maupun **belum final**. Tujuannya:
 |---|---|---|
 | 2.0 | 1 aplikasi desktop, tanpa login, tanpa mobile | Scope awal |
 | 3.0 | 4 klien (kiosk, resto, admin, mobile), login resto/admin, notifikasi HP, Gate 1 | Konsep self-order kiosk multi-resto |
-| **4.0** | **Satu keranjang multi-resto, nomor antrean, QRIS/Kartu/Kasir, pajak 10%, counter per resto, layar TV, kasir POS, pencairan komisi 10%, 11 tabel** | **Mengikuti desain Figma final tim** |
+| **4.0** | **Satu keranjang multi-resto, nomor antrean, QRIS/Kartu/Kasir, pajak 10%, counter per resto, layar TV, kasir POS, pencairan komisi 10%, 11 tabel** | **Mengikuti desain Figma final** |
 
-> Perubahan 3.0 → 4.0 menyentuh **semua** dokumen: `prd.md`, `technical-spec.md`, `database.md`, `ui-design.md`, `wbs.md`, `README.md`, `deployment.md`, `setup-dev.md`, `laporan.md`, `slide-outline.md`, `git-workflow.md`, dan README tiap folder. Semua sudah disinkronkan.
+> Perubahan 3.0 → 4.0 menyentuh seluruh dokumen terkait: `prd.md`, `technical-spec.md`, `database.md`, `ui-design.md`, `README.md`, `deployment.md`, `setup-dev.md`, `laporan.md`, dan `slide-outline.md`.

@@ -20,4 +20,4 @@ Ekspor PNG hasil akhir Figma tiap layar (untuk lampiran laporan & slide).
 **Varian-2** — `varian-2/`
 - Versi alternatif 10 layar kiosk + dashboard. Simpan sebagai referensi; implementasi mengikuti versi utama.
 
-Acuan desain: `docs/ui-design.md` v4.0. File Figma sumber tetap di akun Figma tim.
+Acuan desain: `docs/ui-design.md` v4.0. File sumber desain tersimpan di Figma.

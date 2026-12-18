@@ -28,7 +28,7 @@ Sistem ini punya **5 tampilan** dalam **satu proses JVM**: **Java Swing** (Kiosk
 ### Opsi B — PostgreSQL cloud (Neon / Supabase / Railway)
 - Buat instance, salin URL JDBC + user/password.
 - Set `MALLFOOD_DB_URL`, `MALLFOOD_DB_USER`, `MALLFOOD_DB_PASSWORD`.
-- Cocok bila anggota demo dari laptop berbeda.
+- Cocok bila demo memakai laptop yang berbeda.
 - **Jangan** commit kredensial.
 
 ---
@@ -129,7 +129,7 @@ Daftar lengkap kredensial resto ada di [`../AKUN_BARU.md`](../AKUN_BARU.md).
 
 ### Bagian 2 — Panel Resto (2 menit)
 7. Tab **Panel Resto** → login `muyami_sushi` / `muyami_sushi12345678` (resto **Muyami Sushi**).
-8. Tunjukkan pesanan masuk di kolom **Baru** (madre memuat otomatis).
+8. Tunjukkan pesanan masuk di kolom **Baru** (data memuat otomatis).
 9. Tekan **Terima** → pindah ke **Diproses**; lalu **Tandai siap** → **Siap diambil**.
 10. (Opsional) Tunjukkan **Kasir (POS)** dan **Kelola Menu** (tambah/ubah/nonaktifkan).
 
@@ -200,6 +200,3 @@ Kiosk / web ──checkout──► grup_pesanan + pesanan (PostgreSQL)
 - [ ] Panel Resto menerima & mengubah status pesanan
 - [ ] TV + HP tracking terbukti
 - [ ] Admin dashboard & toggle web terbukti
-- [ ] Video demo direkam (lihat `slide-outline.md`)
-- [ ] Laporan & slide siap
-- [ ] Submit LeADS sebelum **18 Des 2026 23.59 WIB**
